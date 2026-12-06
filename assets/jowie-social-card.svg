@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8BBD0"/><stop offset="1" stop-color="#D982A7"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#E5DAD9" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="630" fill="#F7F2EF"/><rect width="1200" height="630" fill="url(#grid)" opacity=".45"/>
+<circle cx="1000" cy="290" r="265" fill="none" stroke="#D9B9C5" stroke-width="2"/><circle cx="1000" cy="290" r="210" fill="none" stroke="#D9B9C5" stroke-width="1.5" stroke-dasharray="5 10"/>
+<path d="M930 85C1058 40 1170 150 1152 290c-15 121-93 237-218 220-128-18-205-112-183-231C770 166 819 124 930 85Z" fill="url(#pink)"/>
+<text x="930" y="405" font-family="Georgia,serif" font-size="410" font-style="italic" fill="#A64D70" text-anchor="middle">j</text>
+<text x="86" y="100" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="8" fill="#A64D70">JOWIE</text>
+<text x="80" y="300" font-family="Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="-4" fill="#29232A">Joanna Osigbeme</text>
+<text x="86" y="370" font-family="Arial,sans-serif" font-size="38" fill="#756B72">Product Designer</text>
+<path d="M86 435H470" stroke="#A64D70" stroke-width="3"/>
+<text x="86" y="500" font-family="Arial,sans-serif" font-size="23" letter-spacing="2" fill="#756B72">CURIOUS BY NATURE. ALWAYS EXPLORING.</text>
+<text x="86" y="580" font-family="Arial,sans-serif" font-size="22" fill="#A64D70">jowie.xyz</text>
+</svg>
