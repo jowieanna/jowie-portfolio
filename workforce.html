@@ -1,0 +1,1036 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F2EF">
+<meta name="description" content="A workforce management concept designed across desktop and mobile by jowie">
+<title>Workforce Management System — Jowie</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#F7F2EF;
+  --surface:#FFFCFA;
+  --surface2:#F1EAE6;
+  --ink:#29232A;
+  --muted:#756B72;
+  --line:#E5DAD9;
+  --pink:#F8BBD0;
+  --berry:#A64D70;
+}
+
+[data-theme="dark"]{
+  --bg:#29232A;
+  --surface:#342C34;
+  --surface2:#403540;
+  --ink:#FFF7F8;
+  --muted:#C6B7C0;
+  --line:#514550;
+  --pink:#F8BBD0;
+  --berry:#F2A6C2;
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:30px;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Manrope",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  transition:background .25s,color .25s;
+}
+
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+.wrap{
+  width:min(1080px,calc(100% - 48px));
+  margin:auto;
+}
+
+.mono,.eyebrow,.meta{
+  font-family:"DM Mono",monospace;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.mono,.eyebrow,.meta{font-size:10px}
+.eyebrow{color:var(--berry)}
+
+/* Header */
+
+.top{
+  height:76px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand{
+  font:600 27px "Manrope",sans-serif;
+  letter-spacing:-.06em;
+}
+
+.brand span{color:var(--berry)}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.back{
+  font:10px "DM Mono",monospace;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--muted);
+}
+
+.back:hover{color:var(--berry)}
+
+.theme{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  cursor:pointer;
+  font-size:15px;
+}
+
+/* Editorial introduction */
+
+.hero{padding:85px 0 45px}
+
+h1{
+  font:600 clamp(46px,7vw,86px)/.98 "Manrope",sans-serif;
+  letter-spacing:-.05em;
+  max-width:950px;
+  margin:22px 0;
+}
+
+.lede{
+  font-size:17px;
+  line-height:1.8;
+  color:var(--muted);
+  max-width:700px;
+}
+
+.meta-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-top:40px;
+}
+
+.meta-cell{padding:18px 14px 18px 0}
+
+.meta-cell span{
+  display:block;
+  color:var(--muted);
+  font:9px "DM Mono",monospace;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+
+.meta-cell strong{
+  font-size:12px;
+  font-weight:600;
+  line-height:1.6;
+  display:block;
+}
+
+/* Hero visual */
+
+.hero-visual{
+  display:grid;
+  grid-template-columns:1.55fr .65fr;
+  align-items:center;
+  gap:16px;
+  background:var(--surface2);
+  padding:24px;
+  margin:35px 0 80px;
+  border-radius:4px;
+  overflow:hidden;
+}
+
+.hero-visual img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+
+.hero-visual .desktop-preview{
+  box-shadow:0 18px 45px #3a253022;
+}
+
+.hero-visual .mobile-preview{
+  max-height:490px;
+  object-fit:contain;
+}
+
+.visual-caption{
+  grid-column:1/-1;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding-top:15px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font:9px "DM Mono",monospace;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+/* Editorial body */
+
+.content{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:70px;
+  padding:0 0 80px;
+}
+
+.toc{
+  position:sticky;
+  top:30px;
+  align-self:start;
+}
+
+.toc-label{
+  font:9px "DM Mono",monospace;
+  color:var(--berry);
+  letter-spacing:.08em;
+  margin-bottom:12px;
+}
+
+.toc a{
+  display:block;
+  font:10px "DM Mono",monospace;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:9px 0;
+  transition:color .2s;
+}
+
+.toc a:hover{color:var(--berry)}
+
+.story section{
+  padding:0 0 52px;
+  margin-bottom:45px;
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:25px;
+}
+
+.story .eyebrow{margin-bottom:13px}
+
+.story h2{
+  font:500 34px "Manrope",sans-serif;
+  letter-spacing:-.03em;
+  margin:0 0 18px;
+  line-height:1.15;
+}
+
+.story h3{
+  font:600 20px "Manrope",sans-serif;
+  letter-spacing:-.03em;
+  margin:28px 0 10px;
+}
+
+.story p,.story li{
+  font-size:14px;
+  line-height:1.9;
+  color:var(--muted);
+}
+
+.story p strong,.story li strong{color:var(--ink)}
+
+.story ul{padding-left:20px}
+
+/* Editorial callouts */
+
+.callout,.note{
+  background:var(--surface2);
+  padding:23px;
+  border-left:3px solid var(--berry);
+  margin:24px 0;
+}
+
+.callout p,.note p{margin:0}
+
+.quote{
+  font:500 25px/1.4 "Manrope",sans-serif;
+  letter-spacing:-.035em;
+  color:var(--berry);
+  margin:30px 0 0;
+}
+
+/* Supporting information */
+
+.info-grid,.feature-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:25px;
+}
+
+.info-card,.feature-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:22px;
+  border-radius:3px;
+}
+
+.info-card .meta,.feature-card .meta{color:var(--berry)}
+
+.info-card h3,.feature-card h3{
+  font-size:18px;
+  margin:15px 0 9px;
+}
+
+.info-card p,.feature-card p{
+  font-size:12px;
+  line-height:1.8;
+  margin:0;
+}
+
+/* Interface showcases */
+
+.interface-block{margin-top:40px}
+
+.interface-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  border-top:1px solid var(--line);
+  padding-top:20px;
+  margin-bottom:18px;
+}
+
+.interface-top h3{
+  font:600 clamp(21px,3vw,30px) "Manrope",sans-serif;
+  letter-spacing:-.04em;
+  margin:0;
+}
+
+.interface-top span{
+  font:9px "DM Mono",monospace;
+  color:var(--berry);
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.interface-image{
+  background:var(--surface2);
+  padding:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-radius:3px;
+}
+
+.interface-image img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+
+.interface-description{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  margin-top:22px;
+}
+
+.interface-description h4{
+  font:600 16px "Manrope",sans-serif;
+  margin:0 0 10px;
+}
+
+.interface-description p,
+.interface-description li{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.interface-description ul{padding-left:17px;margin:0}
+.interface-description p{margin:0}
+
+/* Feature cards */
+
+.pillars{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:25px;
+}
+
+.pillar{
+  padding:20px;
+  background:var(--surface);
+  border:1px solid var(--line);
+}
+
+.pillar-number{
+  font:10px "DM Mono",monospace;
+  color:var(--berry);
+}
+
+.pillar h3{
+  font-size:17px;
+  margin:18px 0 7px;
+}
+
+.pillar p{
+  font-size:12px;
+  line-height:1.75;
+  margin:0;
+}
+
+/* Communication */
+
+.communication-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  margin-top:25px;
+}
+
+.communication-grid h3{
+  font:600 20px "Manrope",sans-serif;
+  letter-spacing:-.03em;
+  margin:0 0 12px;
+}
+
+.communication-grid p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.feature-list{list-style:none;padding:0;margin:20px 0 0}
+
+.feature-list li{
+  border-top:1px solid var(--line);
+  padding:13px 0;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.feature-list li span{
+  color:var(--berry);
+  margin-right:10px;
+  font-family:"DM Mono",monospace;
+}
+
+/* Decisions and process */
+
+.decision-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:25px;
+}
+
+.decision{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:22px;
+  border-radius:3px;
+}
+
+.decision .meta{color:var(--berry)}
+
+.decision h3{
+  font-size:18px;
+  margin:15px 0 9px;
+}
+
+.decision p{
+  font-size:12px;
+  line-height:1.8;
+  margin:0;
+}
+
+.process-item{
+  padding:20px 0;
+  border-top:1px solid var(--line);
+}
+
+.process-item .meta{color:var(--berry)}
+
+.process-item h3{
+  font-size:18px;
+  margin:12px 0 7px;
+}
+
+.process-item p{
+  font-size:13px;
+  margin:0;
+}
+
+/* Reflection */
+
+.reflection{
+  background:var(--surface);
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:3px;
+}
+
+.reflection p:first-child{margin-top:0}
+.reflection p:last-child{margin-bottom:0}
+
+/* Ending */
+
+.next{
+  padding:65px 0 75px;
+  text-align:center;
+}
+
+.next h2{
+  font:600 clamp(38px,6vw,65px)/1.05 "Manrope",sans-serif;
+  letter-spacing:-.05em;
+  margin:20px 0;
+}
+
+.next p{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+.button{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  background:var(--berry);
+  color:white;
+  padding:14px 18px;
+  font:10px "DM Mono",monospace;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-radius:3px;
+  transition:transform .2s,opacity .2s;
+}
+
+.button:hover{
+  transform:translateY(-2px);
+  opacity:.88;
+}
+
+/* Footer */
+
+.footer{
+  border-top:1px solid var(--line);
+  padding:25px 0 35px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font:9px "DM Mono",monospace;
+  text-transform:uppercase;
+}
+
+.footer a:hover{color:var(--berry)}
+
+/* Responsive */
+
+@media(max-width:760px){
+  .wrap{width:calc(100% - 36px)}
+  .hero{padding:60px 0 30px}
+  .meta-grid{grid-template-columns:1fr 1fr}
+  .meta-cell{padding:16px 10px 16px 0}
+  .hero-visual{
+    grid-template-columns:1fr;
+    padding:12px;
+    margin:25px 0 55px;
+  }
+  .hero-visual .mobile-preview{max-height:420px}
+  .visual-caption{font-size:8px}
+  .content{grid-template-columns:1fr;gap:25px}
+  .toc{
+    position:static;
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+    border-bottom:1px solid var(--line);
+    padding-bottom:10px;
+  }
+  .toc-label{display:none}
+  .toc a{white-space:nowrap;padding:9px 0}
+  .story h2{font-size:30px}
+  .info-grid,.feature-grid{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr 1fr}
+  .interface-image{padding:12px}
+  .interface-description{grid-template-columns:1fr;gap:20px}
+  .communication-grid{grid-template-columns:1fr;gap:20px}
+  .decision-grid{grid-template-columns:1fr}
+  .footer{gap:15px;flex-wrap:wrap}
+}
+
+@media(max-width:420px){
+  .header-actions{gap:12px}
+  .back{font-size:9px}
+  .pillars{grid-template-columns:1fr}
+  .interface-top{align-items:flex-start;flex-direction:column}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="index.html">jowie</a>
+  <div class="header-actions">
+    <a class="back" href="index.html#work">← Back to selected work</a>
+    <button class="theme" id="theme" aria-label="Switch to dark theme" title="Toggle theme">☾</button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- Project introduction -->
+  <section class="hero">
+    <div class="eyebrow">PRODUCT DESIGN · 2025</div>
+    <h1>A workforce experience designed for every environment.</h1>
+    <p class="lede">
+      A workforce management concept connecting organizational oversight,
+      field operations and team communication across desktop and mobile.
+      The experience considers the different realities of administrators
+      and field workers, including unreliable network conditions.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-cell">
+        <span>ROLE</span>
+        <strong>Product Designer</strong>
+      </div>
+      <div class="meta-cell">
+        <span>PROJECT</span>
+        <strong>Product Design Concept</strong>
+      </div>
+      <div class="meta-cell">
+        <span>PLATFORMS</span>
+        <strong>Desktop &amp; Mobile</strong>
+      </div>
+      <div class="meta-cell">
+        <span>TOOLS</span>
+        <strong>Figma</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero visual -->
+  <div class="hero-visual">
+    <img class="desktop-preview" src="assets/workforce-overview.png" alt="Work Force Super Admin desktop dashboard">
+    <img class="mobile-preview" src="assets/workforce-mobile.png" alt="Work Force field worker mobile app screens">
+    <div class="visual-caption">
+      <span>SUPER ADMIN DASHBOARD</span>
+      <span>FIELD WORKER EXPERIENCE</span>
+    </div>
+  </div>
+
+  <!-- Editorial content -->
+  <div class="content">
+
+    <aside class="toc">
+      <div class="toc-label">ON THIS PAGE</div>
+      <a href="#context">The challenge</a>
+      <a href="#solution">The solution</a>
+      <a href="#administrator">Admin experience</a>
+      <a href="#field">Field experience</a>
+      <a href="#communication">Communication</a>
+      <a href="#decisions">Design decisions</a>
+      <a href="#reflection">Key learnings</a>
+    </aside>
+
+    <article class="story">
+
+      <!-- 01: Challenge -->
+      <section id="context">
+        <div class="eyebrow">01 / THE CHALLENGE</div>
+        <h2>One workforce. Very different realities.</h2>
+
+        <p>
+          Organizations with distributed teams need to coordinate people,
+          tasks and communication across different environments. But the
+          needs of an executive in an office are not the same as those of
+          a field worker on a construction site.
+        </p>
+
+        <p>
+          The challenge was to bring these experiences together in one
+          connected system without compromising the needs of either user.
+        </p>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <div class="meta">ADMINISTRATORS</div>
+            <h3>Visibility across the organization.</h3>
+            <p>Executives need a consolidated view of workforce distribution, attendance and activity across multiple departments and locations.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="meta">FIELD WORKERS</div>
+            <h3>Tools that work on the move.</h3>
+            <p>Field workers need to access tasks, check in at job sites and stay informed, including when network access is unreliable.</p>
+          </article>
+        </div>
+
+        <div class="quote">
+          “One connected system shouldn't mean one identical experience.”
+        </div>
+      </section>
+
+      <!-- 02: Solution -->
+      <section id="solution">
+        <div class="eyebrow">02 / THE SOLUTION</div>
+        <h2>One system, three connected experiences.</h2>
+
+        <p>
+          I approached the concept as a connected workforce experience,
+          with interfaces adapted to different responsibilities and
+          working contexts.
+        </p>
+
+        <p>
+          The design brings together organizational oversight, field
+          operations and team communication while allowing each experience
+          to prioritize the information and actions most relevant to its users.
+        </p>
+
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar-number">01</div>
+            <h3>Organizational oversight</h3>
+            <p>A desktop dashboard for monitoring workforce activity and navigating organizational structures.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-number">02</div>
+            <h3>Field operations</h3>
+            <p>A mobile experience for task access, job-site check-ins and essential work information.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-number">03</div>
+            <h3>Team communication</h3>
+            <p>Communication patterns designed to make message and delivery status easier to understand.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-number">04</div>
+            <h3>Offline awareness</h3>
+            <p>Visible feedback for queued actions and information that needs to synchronise when connectivity returns.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03: Admin experience -->
+      <section id="administrator">
+        <div class="eyebrow">03 / DESKTOP EXPERIENCE</div>
+        <h2>Designed for organizational visibility.</h2>
+
+        <p>
+          The Super Admin dashboard is designed to give administrators
+          a consolidated view of workforce activity. Its information
+          hierarchy prioritizes key indicators before allowing users
+          to explore more detailed operational information.
+        </p>
+
+        <div class="interface-block">
+          <div class="interface-top">
+            <h3>Super Admin Dashboard</h3>
+            <span>Desktop interface</span>
+          </div>
+
+          <div class="interface-image">
+            <img src="assets/workforce-overview.png" alt="Work Force Super Admin dashboard showing workforce overview">
+          </div>
+        </div>
+
+        <div class="interface-description">
+          <div>
+            <h4>Organizational overview</h4>
+            <p>
+              The dashboard brings workforce distribution, attendance
+              and productivity information into a central administrative
+              view, with navigation across companies and departments.
+            </p>
+          </div>
+
+          <div>
+            <h4>Key design decisions</h4>
+            <ul>
+              <li>Multi-tenant navigation for organizational switching.</li>
+              <li>KPI cards positioned prominently above the fold.</li>
+              <li>Charts and progress indicators for quick data interpretation.</li>
+              <li>Information hierarchy designed for desktop scanning.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04: Field experience -->
+      <section id="field">
+        <div class="eyebrow">04 / MOBILE EXPERIENCE</div>
+        <h2>Designed for work on the move.</h2>
+
+        <p>
+          Field workers operate in environments where time, movement
+          and connectivity can all be constraints. The mobile experience
+          prioritizes essential actions and makes task information easier
+          to access without navigating a dense administrative interface.
+        </p>
+
+        <div class="interface-block">
+          <div class="interface-top">
+            <h3>Field Worker App</h3>
+            <span>Mobile interface</span>
+          </div>
+
+          <div class="interface-image">
+            <img src="assets/workforce-mobile.png" alt="Work Force field worker mobile application screens">
+          </div>
+        </div>
+
+        <div class="interface-description">
+          <div>
+            <h4>Essential actions, within reach</h4>
+            <p>
+              The experience focuses on task completion, job-site
+              check-ins and access to essential information while
+              workers are away from a desk.
+            </p>
+          </div>
+
+          <div>
+            <h4>Key design decisions</h4>
+            <ul>
+              <li>Offline-first task completion with background synchronisation in mind.</li>
+              <li>GPS-aware check-ins and location-based task filtering.</li>
+              <li>Large, touch-friendly task cards.</li>
+              <li>Clear task states for completed, queued and ready actions.</li>
+              <li>Visible queued-to-sync feedback when offline.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+          The offline-first approach is a design consideration in this concept. This case study documents the intended experience, not a verified production implementation.
+        </div>
+      </section>
+
+      <!-- 05: Communication -->
+      <section id="communication">
+        <div class="eyebrow">05 / TEAM COMMUNICATION</div>
+        <h2>Keeping teams connected, even offline.</h2>
+
+        <p>
+          Communication needed to remain understandable even when
+          messages could not be delivered immediately. Rather than
+          leaving users guessing, the experience makes message status
+          part of the interface.
+        </p>
+
+        <div class="communication-grid">
+          <div>
+            <h3>Visibility builds confidence.</h3>
+            <p>
+              The design distinguishes between sent, queued and received
+              messages, helping users understand what has happened and
+              what is still pending.
+            </p>
+            <p>
+              Messages can be represented as queued for delivery and
+              ready to synchronise when connectivity returns.
+            </p>
+          </div>
+
+          <div>
+            <h3>More than text messaging.</h3>
+            <p>
+              Different work situations call for different ways to
+              communicate. Voice notes and attachments can support
+              workers who may not always be able to type.
+            </p>
+
+            <ul class="feature-list">
+              <li><span>01</span> Text messaging</li>
+              <li><span>02</span> Voice note recording</li>
+              <li><span>03</span> Photo and document attachments</li>
+              <li><span>04</span> Queued and delivered message states</li>
+              <li><span>05</span> Offline status awareness</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06: Design decisions -->
+      <section id="decisions">
+        <div class="eyebrow">06 / DESIGN DECISIONS</div>
+        <h2>Designing around real working conditions.</h2>
+
+        <p>
+          The experience needed to respond to the context in which people
+          work, not simply the device they use. Four principles shaped
+          the design direction.
+        </p>
+
+        <div class="decision-grid">
+          <article class="decision">
+            <div class="meta">01 / OFFLINE-FIRST</div>
+            <h3>Design for imperfect connectivity.</h3>
+            <p>
+              Offline functionality is considered from the start.
+              Actions should have clear queued states and a predictable
+              path to synchronisation when a connection returns.
+            </p>
+          </article>
+
+          <article class="decision">
+            <div class="meta">02 / FEEDBACK</div>
+            <h3>Make system status visible.</h3>
+            <p>
+              Clear status indicators help users understand what has
+              happened, what is pending and what still needs attention.
+            </p>
+          </article>
+
+          <article class="decision">
+            <div class="meta">03 / CONTEXT</div>
+            <h3>Adapt information to the user.</h3>
+            <p>
+              Desktop users need information density and organizational
+              visibility. Mobile users need quick actions and simplified
+              navigation.
+            </p>
+          </article>
+
+          <article class="decision">
+            <div class="meta">04 / COMMUNICATION</div>
+            <h3>Support different ways of working.</h3>
+            <p>
+              Voice notes, attachments and clear message states account
+              for hands-busy situations and changing work environments.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 07: Reflection -->
+      <section id="reflection">
+        <div class="eyebrow">07 / KEY LEARNINGS</div>
+        <h2>What this project reinforced.</h2>
+
+        <p>
+          This project reinforced the importance of designing for the
+          realities of different user contexts. A connected product
+          does not have to give everyone the same interface; it needs
+          to give each person the right information and actions for
+          their responsibilities.
+        </p>
+
+        <div class="reflection">
+          <p>
+            <strong>Design for reality, not ideal conditions.</strong>
+            Reliable connectivity cannot always be assumed. The experience
+            needs to account for interruptions rather than treating them
+            as unusual edge cases.
+          </p>
+
+          <p>
+            <strong>Visual feedback reduces uncertainty.</strong>
+            Users need to understand whether an action is complete,
+            pending or waiting to synchronise.
+          </p>
+
+          <p>
+            <strong>Information density should follow context.</strong>
+            The same system can have different interface expressions
+            depending on the needs of desktop and mobile users.
+          </p>
+
+          <p>
+            <strong>Communication should adapt to the environment.</strong>
+            Different input methods can make collaboration more practical
+            for people working with their hands occupied.
+          </p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+  <!-- Case study ending -->
+  <section class="next">
+    <div class="eyebrow" style="justify-content:center">END OF CASE STUDY</div>
+    <h2>Curious by nature.<br>Always building.</h2>
+    <p>Thanks for spending time with this project.</p>
+    <a class="button" href="index.html#work">BACK TO MY PORTFOLIO ↗</a>
+  </section>
+
+</main>
+
+<footer class="wrap footer">
+  <span>© <span id="year"></span> JOWIE · PRODUCT DESIGNER</span>
+  <a href="#top">BACK TO TOP ↑</a>
+</footer>
+
+<script>
+const themeButton=document.getElementById("theme");
+const root=document.documentElement;
+
+function setTheme(theme){
+  root.dataset.theme=theme;
+  themeButton.textContent=theme==="dark"?"☀":"☾";
+  themeButton.setAttribute(
+    "aria-label",
+    theme==="dark"?"Switch to light theme":"Switch to dark theme"
+  );
+  localStorage.setItem("jowie-theme",theme);
+}
+
+const savedTheme=localStorage.getItem("jowie-theme");
+
+if(savedTheme==="dark"||savedTheme==="light"){
+  setTheme(savedTheme);
+}else{
+  setTheme("light");
+}
+
+themeButton.addEventListener("click",()=>{
+  setTheme(root.dataset.theme==="dark"?"light":"dark");
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>

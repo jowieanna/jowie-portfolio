@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F2EF">
+<meta name="description" content="Anime After Hours — a social discovery and entertainment experience for anime fans, designed and built as an independent product experiment.">
+<title>Anime After Hours — Jowie</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#F7F2EF;
+  --surface:#FFFCFA;
+  --surface2:#F1EAE6;
+  --ink:#29232A;
+  --muted:#756B72;
+  --line:#E5DAD9;
+  --pink:#F8BBD0;
+  --berry:#A64D70;
+  --sage:#D9E3D5;
+}
+
+[data-theme="dark"] {
+  --bg:#29232A;
+  --surface:#342C34;
+  --surface2:#403540;
+  --ink:#FFF7F8;
+  --muted:#C6B7C0;
+  --line:#514550;
+  --pink:#F8BBD0;
+  --berry:#F2A6C2;
+  --sage:#667965;
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:30px;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Manrope",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:inherit;text-decoration:none}
+
+.wrap{
+  width:min(1080px,calc(100% - 48px));
+  margin:auto;
+}
+
+.mono,.eyebrow,.meta{
+  font-family:"DM Mono",monospace;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.mono,.eyebrow,.meta{font-size:10px}
+
+.top{
+  height:76px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand{
+  font:600 27px "Manrope",sans-serif;
+  letter-spacing:-.06em;
+}
+
+.brand span{color:var(--berry)}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.back{
+  font:10px "DM Mono",monospace;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--muted);
+}
+
+.back:hover{color:var(--berry)}
+
+.theme{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.hero{padding:85px 0 45px}
+
+.eyebrow{color:var(--berry)}
+
+h1{
+  font:600 clamp(46px,7vw,86px)/.98 "Manrope",sans-serif;
+  letter-spacing:-.05em;
+  max-width:900px;
+  margin:22px 0;
+}
+
+.lede{
+  font-size:17px;
+  line-height:1.8;
+  color:var(--muted);
+  max-width:700px;
+}
+
+.meta-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-top:40px;
+}
+
+.meta-cell{padding:18px 14px 18px 0}
+
+.meta-cell span{
+  display:block;
+  color:var(--muted);
+  font:9px "DM Mono",monospace;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+
+.meta-cell strong{
+  font-size:12px;
+  font-weight:600;
+  line-height:1.6;
+  display:block;
+}
+
+.hero-image{
+  background:var(--pink);
+  padding:32px;
+  margin:35px 0 80px;
+  border-radius:4px;
+}
+
+.hero-image img{
+  width:100%;
+  display:block;
+  box-shadow:0 18px 45px #3a253022;
+}
+
+.content{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:70px;
+  padding:0 0 80px;
+}
+
+.toc{
+  position:sticky;
+  top:30px;
+  align-self:start;
+}
+
+.toc-label{
+  font:9px "DM Mono",monospace;
+  color:var(--berry);
+  letter-spacing:.08em;
+  margin-bottom:12px;
+}
+
+.toc a{
+  display:block;
+  font:10px "DM Mono",monospace;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:9px 0;
+  transition:color .2s;
+}
+
+.toc a:hover{color:var(--berry)}
+
+.story section{
+  padding:0 0 52px;
+  margin-bottom:45px;
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:25px;
+}
+
+.story .eyebrow{margin-bottom:13px}
+
+.story h2{
+  font:500 34px "Manrope",sans-serif;
+  letter-spacing:-.03em;
+  margin:0 0 18px;
+  line-height:1.15;
+}
+
+.story h3{
+  font:600 20px "Manrope",sans-serif;
+  letter-spacing:-.03em;
+  margin:28px 0 10px;
+}
+
+.story p,.story li{
+  font-size:14px;
+  line-height:1.9;
+  color:var(--muted);
+}
+
+.story p strong,.story li strong{color:var(--ink)}
+
+.story ul{padding-left:20px}
+
+.callout,.note{
+  background:var(--surface2);
+  padding:23px;
+  border-left:3px solid var(--berry);
+  margin:24px 0;
+}
+
+.callout p,.note p{margin:0}
+
+.quote{
+  font:500 25px/1.4 "Manrope",sans-serif;
+  letter-spacing:-.035em;
+  color:var(--berry);
+  margin:30px 0 0;
+}
+
+.info-grid,.feature-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:25px;
+}
+
+.info-card,.feature-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:22px;
+  border-radius:3px;
+}
+
+.info-card .meta,.feature-card .meta{color:var(--berry)}
+
+.info-card h3,.feature-card h3{
+  font-size:18px;
+  margin:15px 0 9px;
+}
+
+.info-card p,.feature-card p{
+  font-size:12px;
+  line-height:1.8;
+  margin:0;
+}
+
+.pillars{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:25px;
+}
+
+.pillar{
+  padding:18px;
+  background:var(--surface);
+  border:1px solid var(--line);
+}
+
+.pillar-number{
+  font:10px "DM Mono",monospace;
+  color:var(--berry);
+}
+
+.pillar h3{
+  font-size:17px;
+  margin:20px 0 7px;
+}
+
+.pillar p{
+  font-size:12px;
+  line-height:1.75;
+  margin:0;
+}
+
+.loop{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:30px 0 12px;
+}
+
+.loop-step{
+  padding:12px 15px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  font-size:11px;
+  border-radius:3px;
+}
+
+.loop-step:nth-child(1),
+.loop-step:nth-child(5){color:var(--berry)}
+
+.loop-arrow{color:var(--muted)}
+
+.loop-caption{
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.process-item{
+  padding:20px 0;
+  border-top:1px solid var(--line);
+}
+
+.process-item .meta{color:var(--berry)}
+
+.process-item h3{
+  font-size:18px;
+  margin:12px 0 7px;
+}
+
+.process-item p{
+  font-size:13px;
+  margin:0;
+}
+
+.demo-frame{
+  border:1px solid var(--line);
+  border-radius:3px;
+  overflow:hidden;
+  background:var(--surface2);
+  margin:25px 0 15px;
+}
+
+.demo-bar{
+  height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+  border-bottom:1px solid var(--line);
+  background:var(--surface2);
+}
+
+.demo-dots{display:flex;gap:6px}
+
+.demo-dots i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--berry);
+  opacity:.65;
+}
+
+.demo-label{
+  font:9px "DM Mono",monospace;
+  color:var(--muted);
+  letter-spacing:.07em;
+}
+
+.demo-frame iframe{
+  display:block;
+  width:100%;
+  height:650px;
+  border:0;
+  background:var(--bg);
+}
+
+.demo-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-top:12px;
+}
+
+.demo-footer p{
+  font-size:11px;
+  margin:0;
+}
+
+.demo-footer a{
+  font:10px "DM Mono",monospace;
+  color:var(--berry);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  white-space:nowrap;
+}
+
+.test-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:25px 0;
+}
+
+.stat{
+  padding:18px 14px;
+  background:var(--surface);
+  border:1px solid var(--line);
+}
+
+.stat strong{
+  display:block;
+  font-size:29px;
+  letter-spacing:-.05em;
+  color:var(--berry);
+  margin-bottom:7px;
+}
+
+.stat span{
+  font:9px "DM Mono",monospace;
+  color:var(--muted);
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  line-height:1.6;
+  display:block;
+}
+
+.reflection{
+  background:var(--surface);
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:3px;
+}
+
+.reflection p:first-child{margin-top:0}
+.reflection p:last-child{margin-bottom:0}
+
+.next{
+  padding:65px 0 75px;
+  text-align:center;
+}
+
+.next h2{
+  font:600 clamp(38px,6vw,65px)/1.05 "Manrope",sans-serif;
+  letter-spacing:-.05em;
+  margin:20px 0;
+}
+
+.next p{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+.button{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  background:var(--berry);
+  color:white;
+  padding:14px 18px;
+  font:10px "DM Mono",monospace;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-radius:3px;
+  transition:transform .2s,opacity .2s;
+}
+
+.button:hover{
+  transform:translateY(-2px);
+  opacity:.88;
+}
+
+.footer{
+  border-top:1px solid var(--line);
+  padding:25px 0 35px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font:9px "DM Mono",monospace;
+  text-transform:uppercase;
+}
+
+.footer a:hover{color:var(--berry)}
+
+@media(max-width:760px){
+  .wrap{width:calc(100% - 36px)}
+  .hero{padding:60px 0 30px}
+  .meta-grid{grid-template-columns:1fr 1fr}
+  .meta-cell{padding:16px 10px 16px 0}
+  .hero-image{padding:12px;margin:25px 0 55px}
+  .content{grid-template-columns:1fr;gap:25px}
+  .toc{
+    position:static;
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+    border-bottom:1px solid var(--line);
+    padding-bottom:10px;
+  }
+  .toc-label{display:none}
+  .toc a{white-space:nowrap;padding:9px 0}
+  .story h2{font-size:30px}
+  .info-grid,.feature-grid{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr 1fr}
+  .test-stats{grid-template-columns:1fr}
+  .demo-frame iframe{height:600px}
+  .demo-footer{align-items:flex-start;flex-direction:column}
+  .footer{gap:15px;flex-wrap:wrap}
+}
+
+@media(max-width:420px){
+  .header-actions{gap:12px}
+  .back{font-size:9px}
+  .pillars{grid-template-columns:1fr}
+  .demo-label{font-size:7px}
+  .demo-frame iframe{height:520px}
+  .loop{gap:7px}
+  .loop-step{padding:10px;font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap top">
+<a class="brand" href="index.html">jowie</a>
+  <div class="header-actions">
+    <a class="back" href="index.html#work">← Back to selected work</a>
+    <button class="theme" id="theme" aria-label="Switch to dark theme" title="Toggle theme">☾</button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <div class="eyebrow">INDEPENDENT PRODUCT EXPERIMENT · 2026</div>
+    <h1>Building a social space for anime fans.</h1>
+    <p class="lede">
+      Anime After Hours began as an exploration of how discovery, community and playful experiences could come together in one connected product. I shaped the product direction, designed the experience and used AI-assisted development to bring the interactive prototype to life.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-cell">
+        <span>ROLE</span>
+        <strong>Product Designer</strong>
+      </div>
+      <div class="meta-cell">
+        <span>CONTRIBUTION</span>
+        <strong>Product direction, UX/UI & AI-assisted development</strong>
+      </div>
+      <div class="meta-cell">
+        <span>PLATFORM</span>
+        <strong>Responsive web experience</strong>
+      </div>
+      <div class="meta-cell">
+        <span>STATUS</span>
+        <strong>Interactive prototype</strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="hero-image">
+    <img src="assets/aah-home.png" alt="Anime After Hours homepage interface">
+  </div>
+
+  <div class="content">
+
+    <aside class="toc">
+      <div class="toc-label">ON THIS PAGE</div>
+      <a href="#demo">The product</a>
+      <a href="#opportunity">The opportunity</a>
+      <a href="#vision">Product vision</a>
+      <a href="#experiences">Key experiences</a>
+      <a href="#approach">Design & build</a>
+      <a href="#validation">Validation</a>
+      <a href="#reflection">Reflection</a>
+    </aside>
+
+    <article class="story">
+
+      <section id="demo">
+        <div class="eyebrow">01 / THE PRODUCT</div>
+        <h2>Don't just look. Explore it.</h2>
+        <p>
+          This is the actual deployed Anime After Hours prototype. Navigate the experience, explore its features and interact with the product.
+        </p>
+
+        <div class="demo-frame">
+          <div class="demo-bar">
+            <div class="demo-dots"><i></i><i></i><i></i></div>
+            <span class="demo-label">ANIME AFTER HOURS</span>
+            <span class="demo-label">PROTOTYPE</span>
+          </div>
+          <iframe
+            src="https://anime-after-hours.vercel.app"
+            title="Interactive Anime After Hours product demo"
+            loading="lazy"
+            allow="fullscreen"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="demo-footer">
+          <p>Having trouble with the embedded experience? Open the prototype separately.</p>
+          <a href="https://anime-after-hours.vercel.app" target="_blank" rel="noopener noreferrer">OPEN FULL EXPERIENCE ↗</a>
+        </div>
+
+        <div class="note">
+          Prototype note: This is an interactive front-end experiment. Some account, community and activity data is simulated or stored locally in the browser. It is not a production-backed multi-user service.
+        </div>
+      </section>
+
+      <section id="opportunity">
+        <div class="eyebrow">02 / THE OPPORTUNITY</div>
+        <h2>One interest. Many disconnected experiences.</h2>
+        <p>
+          Anime fans have different ways of engaging with what they love: discovering new titles, keeping track of what they watch, discussing characters and taking part in fan communities. These activities can feel fragmented across different experiences.
+        </p>
+        <p>
+          I explored a product hypothesis: what if fans had one place to discover anime, express their opinions and participate in playful community experiences?
+        </p>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <div class="meta">THE OBSERVATION</div>
+            <h3>Interest goes beyond watching.</h3>
+            <p>Being an anime fan can involve recommendations, conversations, debates, collecting favourites, quizzes and sharing opinions.</p>
+          </article>
+          <article class="info-card">
+            <div class="meta">THE PRODUCT OPPORTUNITY</div>
+            <h3>Make participation part of discovery.</h3>
+            <p>Bring discovery, identity and community activities into one experience, giving fans more reasons to return and engage.</p>
+          </article>
+        </div>
+
+        <div class="quote">“What if the anime experience didn't end when the episode did?”</div>
+      </section>
+
+      <section id="vision">
+        <div class="eyebrow">03 / PRODUCT VISION</div>
+        <h2>More than a watchlist. A place to belong.</h2>
+        <p>
+          The vision was to create a social discovery and entertainment platform where anime fans could build their identity, find new interests and participate in experiences beyond watching.
+        </p>
+
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar-number">01</div>
+            <h3>Discovery</h3>
+            <p>Explore anime titles, characters and new interests.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-number">02</div>
+            <h3>Community</h3>
+            <p>Share thoughts and engage with fan conversations.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-number">03</div>
+            <h3>Challenges</h3>
+            <p>Take part in interactive games and fan activities.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-number">04</div>
+            <h3>My Anime</h3>
+            <p>Keep track of personal anime interests and activity.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-number">05</div>
+            <h3>Identity & Rewards</h3>
+            <p>Build a profile and earn recognition through participation.</p>
+          </article>
+        </div>
+
+        <div class="loop">
+          <div class="loop-step">Discover</div>
+          <span class="loop-arrow">→</span>
+          <div class="loop-step">Participate</div>
+          <span class="loop-arrow">→</span>
+          <div class="loop-step">Earn</div>
+          <span class="loop-arrow">→</span>
+          <div class="loop-step">Return</div>
+        </div>
+        <p class="loop-caption">The intended engagement loop connecting the product's core experiences.</p>
+      </section>
+
+      <section id="experiences">
+        <div class="eyebrow">04 / KEY EXPERIENCES</div>
+        <h2>Designed around participation.</h2>
+        <p>
+          Rather than treating every feature as an isolated destination, the product brings different modes of fan engagement into one connected experience.
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="meta">01 / DISCOVERY</div>
+            <h3>Find your next obsession.</h3>
+            <p>Browse anime, explore titles and open detail pages to learn more about the stories and characters behind them.</p>
+          </article>
+          <article class="feature-card">
+            <div class="meta">02 / COMMUNITY</div>
+            <h3>There's always something to say.</h3>
+            <p>A social feed designed around sharing opinions, reacting to posts and joining conversations with other fans.</p>
+          </article>
+          <article class="feature-card">
+            <div class="meta">03 / CHARACTER COURT</div>
+            <h3>Settle the debate.</h3>
+            <p>A playful character-focused experience built around fan opinions, matchups and friendly disagreement.</p>
+          </article>
+          <article class="feature-card">
+            <div class="meta">04 / TRIVIA ARENA</div>
+            <h3>Put your knowledge to the test.</h3>
+            <p>An interactive trivia experience that turns anime knowledge into a reason to participate and return.</p>
+          </article>
+          <article class="feature-card">
+            <div class="meta">05 / MY ANIME</div>
+            <h3>Your personal anime space.</h3>
+            <p>A place to organise and revisit personal anime activity and interests.</p>
+          </article>
+          <article class="feature-card">
+            <div class="meta">06 / PROFILE & REWARDS</div>
+            <h3>Make your fandom visible.</h3>
+            <p>Personal identity and activity come together through profiles, progress and reward-oriented interactions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="approach">
+        <div class="eyebrow">05 / DESIGN & BUILD</div>
+        <h2>From product idea to working experience.</h2>
+        <p>
+          I approached the project as a product experiment: defining the experience, connecting its features, exploring interaction patterns and using AI-assisted development to bring the prototype to life.
+        </p>
+
+        <div class="process-item">
+          <div class="meta">01 / PRODUCT FRAMING</div>
+          <h3>Defining the experience</h3>
+          <p>Established the product opportunity, intended audience, core pillars and the relationship between discovery, community and participation.</p>
+        </div>
+        <div class="process-item">
+          <div class="meta">02 / EXPERIENCE DESIGN</div>
+          <h3>Connecting the journeys</h3>
+          <p>Worked through the key product areas and how users could move between browsing, interacting, playing and managing their personal activity.</p>
+        </div>
+        <div class="process-item">
+          <div class="meta">03 / PROTOTYPING</div>
+          <h3>Making it interactive</h3>
+          <p>Used AI-assisted development to translate product and interface decisions into a working responsive web prototype. I directed the product experience and iterated on the implementation.</p>
+        </div>
+        <div class="process-item">
+          <div class="meta">04 / ITERATION</div>
+          <h3>Testing the details</h3>
+          <p>Reviewed real interactions, corrected issues, improved search and content behaviour, and checked the experience across different viewport sizes.</p>
+        </div>
+      </section>
+
+      <section id="validation">
+        <div class="eyebrow">06 / VALIDATION</div>
+        <h2>Not just a pretty prototype.</h2>
+        <p>
+          I ran automated checks against the application and reviewed the experience manually, using the results to catch issues and guide further iterations.
+        </p>
+
+        <div class="test-stats">
+          <div class="stat">
+            <strong>117/117</strong>
+            <span>Automated app checks passed</span>
+          </div>
+          <div class="stat">
+            <strong>38/38</strong>
+            <span>Image asset paths resolved</span>
+          </div>
+          <div class="stat">
+            <strong>14/14</strong>
+            <span>Matching tests passed</span>
+          </div>
+        </div>
+
+        <div class="note">
+          These figures describe prototype validation, not user adoption or business outcomes. The project did not include formal user interviews or a production launch.
+        </div>
+      </section>
+
+      <section id="reflection">
+        <div class="eyebrow">07 / REFLECTION</div>
+        <h2>What building it made clearer.</h2>
+
+        <div class="reflection">
+          <p>
+            Anime After Hours pushed me to think beyond individual screens and consider how a collection of features can work together as a product. The challenge was not simply making each page look good, but creating a coherent experience with a reason for users to move from one activity to another.
+          </p>
+          <p>
+            Working with AI-assisted development also gave me a closer view of the relationship between design decisions and implementation. <strong>It reinforced the value of clear product direction, thoughtful interaction design and continuous testing.</strong>
+          </p>
+          <p>
+            The prototype still has important limitations. It does not have a production backend or real cross-device community infrastructure. Those are meaningful next steps, not things I want to disguise as finished work.
+          </p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+  <section class="next">
+    <div class="eyebrow" style="justify-content:center">END OF CASE STUDY</div>
+    <h2>Curious by nature.<br>Always building.</h2>
+    <p>Thanks for spending time with this project.</p>
+    <a class="button" href="index.html">BACK TO MY PORTFOLIO ↗</a>
+  </section>
+
+</main>
+
+<footer class="wrap footer">
+  <span>© <span id="year"></span> JOWIE · PRODUCT DESIGNER</span>
+  <a href="#top">BACK TO TOP ↑</a>
+</footer>
+
+<script>
+const themeButton = document.getElementById("theme");
+const root = document.documentElement;
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  themeButton.textContent = theme === "dark" ? "☀" : "☾";
+  themeButton.setAttribute(
+    "aria-label",
+    theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+  );
+  localStorage.setItem("jowie-theme", theme);
+}
+
+const savedTheme = localStorage.getItem("jowie-theme");
+if (savedTheme === "dark" || savedTheme === "light") {
+  setTheme(savedTheme);
+} else {
+  setTheme("light");
+}
+
+themeButton.addEventListener("click", () => {
+  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
