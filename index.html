@@ -137,7 +137,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
 .cap p{font-size:13px;line-height:1.8;color:var(--muted)}
 .cap ul{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cap li{font-size:11px;color:var(--muted)}
-.cap li:before{content:"↗";color:var(--berry);margin-right:8px}
+.cap li:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--berry);margin:0 10px 1px 0;vertical-align:middle}
 /* Lab */
 .lab{padding:clamp(76px,9vw,112px) 0;background:var(--surface)}
 .lab-intro{display:grid;grid-template-columns:1fr .8fr;gap:45px;align-items:end;margin:28px 0 38px}
