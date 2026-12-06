@@ -228,21 +228,6 @@ async function copyEmail(button){
  if(copied){const original=button.innerHTML;button.textContent="EMAIL COPIED";button.setAttribute("aria-live","polite");window.setTimeout(()=>{button.innerHTML=original},2200)}
 }
 document.querySelectorAll("[data-copy-email]").forEach(button=>button.addEventListener("click",e=>{e.preventDefault();copyEmail(button)}));
-const cursor=document.createElement("div");cursor.className="jowie-cursor";cursor.setAttribute("aria-hidden","true");cursor.textContent="✳";document.body.appendChild(cursor);
-if(window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches){
- let cursorX=0,cursorY=0,targetX=0,targetY=0;
- document.addEventListener("pointermove",e=>{targetX=e.clientX;targetY=e.clientY;cursor.style.display="block"});
- function moveCursor(){cursorX+=(targetX-cursorX)*.22;cursorY+=(targetY-cursorY)*.22;cursor.style.left=cursorX+"px";cursor.style.top=cursorY+"px";requestAnimationFrame(moveCursor)}
- requestAnimationFrame(moveCursor);
- document.querySelectorAll("a,button").forEach(el=>{el.addEventListener("pointerenter",()=>cursor.classList.add("is-hover"));el.addEventListener("pointerleave",()=>cursor.classList.remove("is-hover"))});
-}
-
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
-function dismissSplash(){if(!splash||splash.classList.contains("is-gone"))return;splash.classList.add("is-gone");document.body.classList.remove("intro-active")}
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){splash.classList.add("is-gone")}else{window.setTimeout(dismissSplash,2100)}
- 
-document.getElementById("year").textContent=new Date().getFullYear();
-
 const jowieCursor=document.createElement("div");
 jowieCursor.className="jowie-cursor";
 jowieCursor.setAttribute("aria-hidden","true");
