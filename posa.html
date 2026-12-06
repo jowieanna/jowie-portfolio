@@ -4,7 +4,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="How Jowie helped design POSA's retail management platform, from merchant workflows to web and mobile experiences.">
+<meta name="description" content="A retail management platform designed around the everyday needs of merchants.">
+<meta property="og:title" content="POSA — Joanna Osigbeme, Product Designer">
+<meta property="og:description" content="A retail management platform designed around the everyday needs of merchants.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jowie.xyz/assets/jowie-social-card.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POSA — Joanna Osigbeme, Product Designer">
+<meta name="twitter:description" content="A retail management platform designed around the everyday needs of merchants.">
+<meta name="twitter:image" content="https://jowie.xyz/assets/jowie-social-card.svg">
 <title>POSA — Jowie</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -354,6 +364,13 @@ h1{
   .screen-gallery{grid-template-columns:1fr}
   .footer{gap:15px;flex-wrap:wrap}
 }
+
+/* Shared Jowie cursor: same interaction on homepage and case studies */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body,a,button{cursor:none}.jowie-cursor{display:block}}
+.jowie-cursor{position:fixed;left:0;top:0;width:28px;height:28px;z-index:9999;pointer-events:none;display:none;transform:translate(-50%,-50%);color:var(--berry);font-size:25px;line-height:1;text-shadow:0 2px 12px rgba(166,77,112,.22);transition:transform .18s ease,color .18s ease}
+.jowie-cursor.is-hover{transform:translate(-50%,-50%) scale(1.45);color:var(--pink)}
+@media(max-width:700px),(prefers-reduced-motion:reduce){.jowie-cursor{display:none!important}body,a,button{cursor:auto}}
+
 </style>
 </head>
 
@@ -674,6 +691,23 @@ b.onclick = () => {
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
+const jowieCursor=document.createElement("div");
+jowieCursor.className="jowie-cursor";
+jowieCursor.setAttribute("aria-hidden","true");
+jowieCursor.textContent="✳";
+document.body.appendChild(jowieCursor);
+if(window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches){
+ let cx=0,cy=0,tx=0,ty=0;
+ document.addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;jowieCursor.style.display="block"});
+ function followCursor(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;jowieCursor.style.left=cx+"px";jowieCursor.style.top=cy+"px";requestAnimationFrame(followCursor)}
+ requestAnimationFrame(followCursor);
+ document.querySelectorAll("a,button,[role=button]").forEach(el=>{
+  el.addEventListener("pointerenter",()=>jowieCursor.classList.add("is-hover"));
+  el.addEventListener("pointerleave",()=>jowieCursor.classList.remove("is-hover"));
+ });
+}
+
 </script>
 
 </body>
