@@ -142,15 +142,13 @@
 }
 
 
-/* The hero keeps one clear message; the words arrive in a quiet sequence. */
-.hero-editorial .hero-title{max-width:660px}
-.hero-editorial .hero-word{display:inline-block;opacity:0;transform:translateY(18px);animation:heroWordIn .65s cubic-bezier(.2,.75,.25,1) forwards}
-.hero-editorial .hero-word:nth-child(1){animation-delay:.12s}
-.hero-editorial .hero-word:nth-child(2){animation-delay:.22s}
-.hero-editorial .hero-word:nth-child(3){animation-delay:.32s}
-.hero-editorial .hero-word:nth-child(4){animation-delay:.42s}
-@keyframes heroWordIn{to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.hero-editorial .hero-word{opacity:1;transform:none;animation:none}}
+/* One natural sentence; only the phrase changes, using the exact ideas in the intro copy. */
+.hero-editorial .hero-headlines{display:block;max-width:660px}
+.hero-editorial .hero-prefix{display:inline}
+.hero-editorial .hero-phrase{display:none;animation:heroPhraseIn .55s cubic-bezier(.2,.75,.25,1) both}
+.hero-editorial .hero-phrase.is-active{display:inline}
+@keyframes heroPhraseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hero-editorial .hero-phrase{animation:none}.hero-editorial .hero-phrase:not(:first-of-type){display:none}}
 </style>
 </head>
 <body>
@@ -175,7 +173,7 @@
 <main>
   <section class="wrap hero hero-editorial">
     <div class="hero-content">
-      <h1 class="hero-title" aria-label="Digital products, thoughtfully designed."><span class="hero-word">Digital</span> <span class="hero-word">products,</span> <span class="pink hero-word">thoughtfully</span> <span class="hero-word">designed.</span></h1>
+      <h1 class="hero-headlines" aria-label="I enjoy making sense of complex problems, shaping useful digital experiences and thinking beyond the interface."><span class="hero-prefix">I enjoy</span> <span class="hero-phrase is-active" aria-hidden="true"><span class="pink">making sense</span> of complex problems.</span><span class="hero-phrase" aria-hidden="true"><span class="pink">shaping</span> useful digital experiences.</span><span class="hero-phrase" aria-hidden="true"><span class="pink">thinking</span> beyond the interface.</span></h1>
       <div class="actions">
         <a class="btn" href="#work">EXPLORE SELECTED WORK <span>↘</span></a>
         <a class="underlink" href="#about">A LITTLE ABOUT ME</a>
@@ -218,7 +216,16 @@
 <footer class="wrap footer"><div><div class="footer-name">Joanna Osigbeme</div><div class="footer-role">Product Designer</div></div><small>© <span id="year"></span> JOWIE</small><a href="#top">BACK TO TOP ↑</a></footer>
 <script>
 
-/* The original headline arrives word by word; the wording stays still and readable. */
+/* Cycle through the three ideas already stated in the introduction. */
+const heroPhrases=[...document.querySelectorAll(".hero-editorial .hero-phrase")];
+if(heroPhrases.length>1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ let phraseIndex=0;
+ window.setInterval(()=>{
+  heroPhrases[phraseIndex].classList.remove("is-active");
+  phraseIndex=(phraseIndex+1)%heroPhrases.length;
+  heroPhrases[phraseIndex].classList.add("is-active");
+ },4200);
+}
 
 const root=document.documentElement;
 const themeToggle=document.getElementById("themeToggle");
