@@ -102,8 +102,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
 .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:22px}
 .tag{font-size:9px;border:1px solid var(--line);padding:8px 10px;color:var(--muted);border-radius:2px}
 .project-link{display:inline-flex;align-items:center;gap:12px;font:500 10px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;margin-top:30px;width:fit-content}
-.project-link span{font-size:19px;color:var(--berry);transition:transform .2s}
-.project-link:hover span{transform:translate(4px,-4px)}
+.arrow-icon{display:inline-block;width:13px;height:13px;position:relative;flex:0 0 13px}
+.arrow-icon:before{content:"";position:absolute;width:8px;height:8px;right:1px;top:1px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+.arrow-icon:after{content:"";position:absolute;width:11px;height:1.5px;background:currentColor;right:1px;top:6px;transform:rotate(-45deg);transform-origin:right center}
+.project-link .arrow-icon{color:var(--berry);transition:transform .2s}
+.project-link:hover .arrow-icon{transform:translate(3px,-3px)}
+.btn .arrow-icon{color:currentColor}
 .project-visual{background:var(--surface);padding:clamp(20px,3vw,38px);display:flex;align-items:center;justify-content:center;position:relative;min-height:360px;overflow:hidden}
 .project-visual img{display:block;width:100%;height:100%;max-height:390px;object-fit:contain;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
 .project:hover .project-visual img{transform:scale(1.045)}
@@ -142,8 +146,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
 .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .lab-card{min-height:245px;padding:30px;border:1px solid var(--line);background:var(--bg);position:relative;overflow:hidden;transition:transform .25s}
 .lab-card:hover{transform:translateY(-5px)}
-.lab-card:after{content:"✳";position:absolute;right:22px;bottom:-42px;font-size:150px;color:var(--pink);opacity:.42;transition:transform .4s}
-.lab-card:hover:after{transform:rotate(24deg) scale(1.08)}
 .lab-card h3{font-size:25px;letter-spacing:-.055em;margin:28px 0 10px;position:relative;z-index:1}
 .lab-card p{font-size:12px;line-height:1.8;color:var(--muted);max-width:390px;position:relative;z-index:1}
 /* Contact */
@@ -163,11 +165,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
 .footer small{font-size:9px}
 .footer a{font:9px "DM Mono",monospace;letter-spacing:.08em}
 /* Motion and pointer */
-.jowie-cursor{position:fixed;left:0;top:0;width:28px;height:28px;z-index:2000;pointer-events:none;display:none;transform:translate(-50%,-50%);color:var(--berry);font-size:25px;line-height:1;text-shadow:0 2px 12px rgba(166,77,112,.22);transition:transform .18s ease,color .18s ease}
-.jowie-cursor.is-hover{transform:translate(-50%,-50%) scale(1.45);color:var(--lime)}
 .jowie-reveal{opacity:0;transform:translateY(22px);filter:blur(2px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease;will-change:opacity,transform}
 .jowie-reveal.is-visible{opacity:1;transform:translateY(0);filter:blur(0)}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body,a,button{cursor:none}.jowie-cursor{display:block}}
 @media(max-width:900px){
  .hero{grid-template-columns:1fr .72fr;gap:32px;min-height:480px}
  .hero h1{font-size:clamp(56px,7.3vw,78px)}
@@ -276,7 +275,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
 <header class="wrap topbar" id="top">
   <a class="brand" href="#top" aria-label="Jowie home">jowie</a>
   <nav class="nav" id="nav" aria-label="Main navigation">
-    <a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#capabilities">WHAT I DO</a><a href="#lab">THE LAB</a><a class="contact-link" href="#contact" data-copy-email>LET’S TALK ↗</a>
+    <a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#capabilities">WHAT I DO</a><a href="#lab">THE LAB</a><a class="contact-link" href="#contact" data-copy-email>LET’S TALK</a>
   </nav>
   <div class="nav-tools">
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">☾</button>
@@ -288,7 +287,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
     <div class="hero-content">
       <h1 class="hero-headlines" aria-label="I enjoy making sense of complex problems, shaping useful digital experiences and thinking beyond the interface."><span class="hero-prefix">I enjoy</span> <span class="hero-phrase is-active" aria-hidden="true"><span class="pink">making sense</span> of complex problems.</span><span class="hero-phrase" aria-hidden="true"><span class="pink">shaping</span> useful digital experiences.</span><span class="hero-phrase" aria-hidden="true"><span class="pink">thinking</span> beyond the interface.</span></h1>
       <div class="actions">
-        <a class="btn" href="#work">EXPLORE SELECTED WORK <span>↘</span></a>
+        <a class="btn" href="#work">EXPLORE SELECTED WORK <span class="arrow-icon" aria-hidden="true"></span></a>
         <a class="underlink" href="#about">A LITTLE ABOUT ME</a>
       </div>
     </div>
@@ -302,15 +301,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
     <div class="section-head"><span class="section-label">01 / SELECTED WORK</span><span class="section-note mono">PRODUCTS, EXPERIENCES & EXPLORATIONS</span></div>
     <div class="work-list">
       <article class="project">
-        <div class="project-copy"><div><div class="eyebrow">FEATURED CASE STUDY · POSA</div><h2>Making everyday business tasks easier to manage.</h2><p>Working on an early retail management product as it grew into a broader business platform. I designed merchant workflows and interfaces for the everyday work of running a business.</p><div class="tags"><span class="tag">PRODUCT DESIGN</span><span class="tag">SAAS</span><span class="tag">MERCHANT TOOLS</span></div></div><a class="project-link" href="posa.html">EXPLORE THE CASE STUDY <span>↗</span></a></div>
+        <div class="project-copy"><div><div class="eyebrow">FEATURED CASE STUDY · POSA</div><h2>Making everyday business tasks easier to manage.</h2><p>Working on an early retail management product as it grew into a broader business platform. I designed merchant workflows and interfaces for the everyday work of running a business.</p><div class="tags"><span class="tag">PRODUCT DESIGN</span><span class="tag">SAAS</span><span class="tag">MERCHANT TOOLS</span></div></div><a class="project-link" href="posa.html">EXPLORE THE CASE STUDY <span class="arrow-icon" aria-hidden="true"></span></a></div>
         <a class="project-visual" href="posa.html" aria-label="View POSA case study"><img src="assets/dashboard.png" alt="Original POSA merchant dashboard interface" loading="lazy"><span class="visual-label">POSA / MERCHANT DASHBOARD</span></a>
       </article>
       <article class="project">
-        <div class="project-copy"><div><div class="eyebrow">INDEPENDENT PRODUCT EXPERIMENT</div><h2>A social space for anime fans to discover, debate and play.</h2><p>Exploring how anime discovery, community conversations and playful challenges can come together in one interactive experience.</p><div class="tags"><span class="tag">PRODUCT DESIGN</span><span class="tag">PRODUCT THINKING</span><span class="tag">AI-ASSISTED BUILD</span></div></div><a class="project-link" href="anime-after-hours.html">EXPLORE THE CASE STUDY <span>↗</span></a></div>
+        <div class="project-copy"><div><div class="eyebrow">INDEPENDENT PRODUCT EXPERIMENT</div><h2>A social space for anime fans to discover, debate and play.</h2><p>Exploring how anime discovery, community conversations and playful challenges can come together in one interactive experience.</p><div class="tags"><span class="tag">PRODUCT DESIGN</span><span class="tag">PRODUCT THINKING</span><span class="tag">AI-ASSISTED BUILD</span></div></div><a class="project-link" href="anime-after-hours.html">EXPLORE THE CASE STUDY <span class="arrow-icon" aria-hidden="true"></span></a></div>
         <a class="project-visual" href="anime-after-hours.html" aria-label="View Anime After Hours case study"><img src="assets/aah-home.png" alt="Anime After Hours product interface" loading="lazy"><span class="visual-label">ANIME AFTER HOURS / PROTOTYPE</span></a>
       </article>
       <article class="project">
-        <div class="project-copy"><div><div class="eyebrow">WORKFORCE MANAGEMENT · CONCEPT</div><h2>One workforce. Different ways of working.</h2><p>A connected workforce experience across desktop and mobile, designed around the needs of administrators and people working in the field.</p><div class="tags"><span class="tag">PRODUCT DESIGN</span><span class="tag">DESKTOP & MOBILE</span><span class="tag">WORKFLOW DESIGN</span></div></div><a class="project-link" href="workforce.html">EXPLORE THE CASE STUDY <span>↗</span></a></div>
+        <div class="project-copy"><div><div class="eyebrow">WORKFORCE MANAGEMENT · CONCEPT</div><h2>One workforce. Different ways of working.</h2><p>A connected workforce experience across desktop and mobile, designed around the needs of administrators and people working in the field.</p><div class="tags"><span class="tag">PRODUCT DESIGN</span><span class="tag">DESKTOP & MOBILE</span><span class="tag">WORKFLOW DESIGN</span></div></div><a class="project-link" href="workforce.html">EXPLORE THE CASE STUDY <span class="arrow-icon" aria-hidden="true"></span></a></div>
         <a class="project-visual" href="workforce.html" aria-label="View Workforce case study"><img src="assets/workforce-overview.png" alt="Workforce management desktop dashboard concept" loading="lazy"><span class="visual-label">WORKFORCE / ADMIN VIEW</span></a>
       </article>
     </div>
@@ -324,9 +323,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
     <article class="lab-card"><div class="meta">BUILDING / EXPERIMENTS</div><h3>Vibe-coded experiments</h3><p>Small tools and product ideas built with AI-assisted workflows. A place to try things, learn and make ideas work.</p></article>
     <article class="lab-card"><div class="meta">EXPLORING / PROCESS</div><h3>AI in the design process</h3><p>Exploring how AI can support research, design, prototyping and the jump from an idea to something people can interact with.</p></article>
   </div></div></section>
-  <section class="wrap contact" id="contact"><div class="eyebrow">05 / GET IN TOUCH</div><h2>Have something <span>interesting</span> in mind?</h2><p class="contact-copy">I'm interested in thoughtful teams, interesting product challenges and opportunities to do good work. If you have something worth figuring out, I'd love to hear about it.</p><div class="contact-bottom"><a class="btn" href="#contact" data-copy-email>LET’S TALK <span>↗</span></a><div class="contact-social"><a href="mailto:joannaosigbeme@gmail.com">EMAIL ↗</a><a href="https://www.linkedin.com/in/joanna-osigbeme" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="https://github.com/jowieanna" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div></div></section>
+  <section class="wrap contact" id="contact"><div class="eyebrow">05 / GET IN TOUCH</div><h2>Have something <span>interesting</span> in mind?</h2><p class="contact-copy">I'm interested in thoughtful teams, interesting product challenges and opportunities to do good work. If you have something worth figuring out, I'd love to hear about it.</p><div class="contact-bottom"><a class="btn" href="#contact" data-copy-email>LET’S TALK <span class="arrow-icon" aria-hidden="true"></span></a><div class="contact-social"><a href="mailto:joannaosigbeme@gmail.com">EMAIL</a><a href="https://www.linkedin.com/in/joanna-osigbeme" target="_blank" rel="noopener noreferrer">LINKEDIN</a><a href="https://github.com/jowieanna" target="_blank" rel="noopener noreferrer">GITHUB</a></div></div></section>
 </main>
-<footer class="wrap footer"><div><div class="footer-name">Joanna Osigbeme</div><div class="footer-role">Product Designer</div></div><small>© <span id="year"></span> JOWIE</small><a href="#top">BACK TO TOP ↑</a></footer>
+<footer class="wrap footer"><div><div class="footer-name">Joanna Osigbeme</div><div class="footer-role">Product Designer</div></div><small>© <span id="year"></span> JOWIE</small><a href="#top">BACK TO TOP</a></footer>
 <script>
 
 /* Cycle through the three ideas already stated in the introduction. */
@@ -364,21 +363,7 @@ async function copyEmail(button){
  if(copied){const original=button.innerHTML;button.textContent="EMAIL COPIED";button.setAttribute("aria-live","polite");window.setTimeout(()=>{button.innerHTML=original},2200)}
 }
 document.querySelectorAll("[data-copy-email]").forEach(button=>button.addEventListener("click",e=>{e.preventDefault();copyEmail(button)}));
-const jowieCursor=document.createElement("div");
-jowieCursor.className="jowie-cursor";
-jowieCursor.setAttribute("aria-hidden","true");
-jowieCursor.textContent="✳";
-document.body.appendChild(jowieCursor);
-if(window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches){
- let cx=0,cy=0,tx=0,ty=0;
- document.addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;jowieCursor.style.display="block"});
- function followCursor(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;jowieCursor.style.left=cx+"px";jowieCursor.style.top=cy+"px";requestAnimationFrame(followCursor)}
- requestAnimationFrame(followCursor);
- document.querySelectorAll("a,button,[role=button]").forEach(el=>{
-  el.addEventListener("pointerenter",()=>jowieCursor.classList.add("is-hover"));
-  el.addEventListener("pointerleave",()=>jowieCursor.classList.remove("is-hover"));
- });
-}
+
 
 
 if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
