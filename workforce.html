@@ -624,6 +624,10 @@ h1{
  .jowie-reveal.is-visible{opacity:1;transform:translateY(0)}
 }
 
+
+/* Keep the case-study contents list in sync with the section being read. */
+.toc a.is-active{color:var(--berry);border-left:2px solid var(--berry);padding-left:10px}
+@media(max-width:760px){.toc a.is-active{border-left:0;border-bottom:2px solid var(--berry);padding-left:0}}
 </style>
 </head>
 
@@ -1098,6 +1102,39 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "Intersecti
  },{threshold:.12});
  revealTargets.forEach((element,index)=>{element.classList.add("jowie-reveal");element.style.transitionDelay=(Math.min(index%4,3)*70)+"ms";revealObserver.observe(element)});
 }
+
+/* Scroll-aware table of contents: highlight the section nearest the reading line. */
+const tocItems=[...document.querySelectorAll(".toc a[href^='#']")];
+const tocSections=tocItems
+ .map(link=>document.getElementById(decodeURIComponent(link.hash.slice(1))))
+ .filter(Boolean);
+function syncActiveToc(){
+ if(!tocSections.length)return;
+ const readingLine=window.innerHeight*.34;
+ let current=tocSections[0];
+ for(const section of tocSections){
+  if(section.getBoundingClientRect().top<=readingLine)current=section;
+  else break;
+ }
+ if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
+  current=tocSections[tocSections.length-1];
+ }
+ tocItems.forEach(link=>{
+  const active=link.hash==="#"+current.id;
+  link.classList.toggle("is-active",active);
+  if(active)link.setAttribute("aria-current","location");
+  else link.removeAttribute("aria-current");
+ });
+}
+let tocFramePending=false;
+window.addEventListener("scroll",()=>{
+ if(tocFramePending)return;
+ tocFramePending=true;
+ requestAnimationFrame(()=>{syncActiveToc();tocFramePending=false});
+},{passive:true});
+window.addEventListener("resize",syncActiveToc,{passive:true});
+tocItems.forEach(link=>link.addEventListener("click",()=>window.setTimeout(syncActiveToc,80)));
+syncActiveToc();
 </script>
 
 </body>
