@@ -6,9 +6,16 @@
 <meta name="theme-color" content="#F7F2EF">
 <meta name="description" content="Joanna Osigbeme is a Product Designer creating clear, useful digital experiences.">
 <meta property="og:title" content="Joanna Osigbeme — Product Designer">
-<meta property="og:description" content="Product design, product thinking and the work in between.">
+<meta property="og:description" content="Curious by nature. Product Designer by practice. A look at the products, ideas and experiments I care about.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jowie.xyz">
+<meta property="og:image" content="https://jowie.xyz/assets/jowie-social-card.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Joanna Osigbeme — Product Designer">
+<meta name="twitter:description" content="Curious by nature. Product Designer by practice.">
+<meta name="twitter:image" content="https://jowie.xyz/assets/jowie-social-card.svg">
 <title>Joanna Osigbeme — Product Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,6 +82,58 @@
 .jowie-cursor.is-hover{transform:translate(-50%,-50%) scale(1.45);color:var(--accent)}
 @media(max-width:700px),(prefers-reduced-motion:reduce){.jowie-cursor{display:none!important}body,a,button{cursor:auto}}
 
+
+/* Creative direction refinements */
+.hero{align-items:center;min-height:620px}
+.hero-content{max-width:610px}
+.hero h1{max-width:640px;font-size:clamp(58px,7.5vw,100px);line-height:.99;letter-spacing:-.075em}
+.hero-copy{max-width:440px;font-size:16px;line-height:1.75}
+.hero-art{height:500px;overflow:visible}
+.art-orbit{width:410px;height:410px;border:1px solid rgba(166,77,112,.22);animation:orbit-drift 18s linear infinite}
+.art-orbit:before,.art-orbit:after{border-color:rgba(166,77,112,.28)}
+.art-sun{position:absolute;width:320px;height:320px;border-radius:48% 52% 57% 43%/46% 42% 58% 54%;background:linear-gradient(145deg,#F8BBD0 5%,#EFA5BF 54%,#D982A7 100%);transform:rotate(-18deg);box-shadow:0 28px 80px rgba(166,77,112,.18);animation:sun-wobble 9s ease-in-out infinite}
+.art-sun:before{content:"";position:absolute;inset:22px;border:1px solid rgba(255,255,255,.6);border-radius:inherit;transform:rotate(25deg)}
+.art-poster{position:relative;z-index:2;width:260px;height:345px;background:#FFFCFA;border:1px solid rgba(41,35,42,.1);box-shadow:0 25px 65px rgba(56,36,47,.18);padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(5deg);animation:poster-float 6s ease-in-out infinite}
+.poster-kicker,.poster-foot{font:9px "DM Mono",monospace;letter-spacing:.09em;color:#756B72}
+.art-poster strong{font:italic 300 260px/.8 Georgia,serif;letter-spacing:-.12em;color:#A64D70;align-self:center;transform:translateX(-12px)}
+.art-note{position:absolute;z-index:3;padding:11px 15px;background:#29232A;color:#FFF7F8;font:9px "DM Mono",monospace;letter-spacing:.09em;box-shadow:0 12px 25px rgba(41,35,42,.14)}
+.art-note-one{top:75px;left:0;transform:rotate(-8deg);animation:note-float 5s ease-in-out infinite}
+.art-note-two{right:-2px;bottom:88px;transform:rotate(5deg);background:#FFFCFA;color:#A64D70;border:1px solid #E5DAD9;animation:note-float 6s ease-in-out infinite reverse}
+.art-spark{z-index:4;font-size:55px;right:40px;top:52px;color:#A64D70;animation:spark-turn 16s linear infinite}
+.art-caption{left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;font:10px "DM Mono",monospace;letter-spacing:.04em;color:var(--muted)}
+.hero-strip{justify-content:space-between;align-items:center}
+.availability:before{display:inline-block!important}
+.global-availability{margin-left:auto;text-align:right}
+.about h2{max-width:800px}
+.contact-bottom{justify-content:space-between}
+.contact-social{margin-left:auto;justify-content:flex-end;align-items:center}
+@keyframes orbit-drift{to{transform:rotate(335deg)}}
+@keyframes sun-wobble{0%,100%{border-radius:48% 52% 57% 43%/46% 42% 58% 54%;transform:rotate(-18deg) scale(1)}50%{border-radius:55% 45% 45% 55%/50% 56% 44% 50%;transform:rotate(-10deg) scale(1.035)}}
+@keyframes poster-float{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes note-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes spark-turn{to{rotate:360deg}}
+/* The custom cursor travels with the visitor across every page */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body,a,button{cursor:none}.jowie-cursor{display:block}}
+@media(max-width:700px){
+ .hero{min-height:0;padding-top:60px}
+ .hero h1{font-size:clamp(54px,12vw,76px);line-height:1.01}
+ .hero-copy{font-size:14px}
+ .hero-art{height:370px;margin-top:10px}
+ .art-orbit{width:290px;height:290px}
+ .art-sun{width:235px;height:235px}
+ .art-poster{width:190px;height:255px;padding:15px}
+ .art-poster strong{font-size:195px}
+ .art-note-one{left:0;top:45px}
+ .art-note-two{right:0;bottom:50px}
+ .art-caption{font-size:8px;bottom:0}
+ .hero-strip{align-items:center;gap:12px}
+ .availability,.global-availability{font-size:9px}
+ .global-availability{margin-left:auto}
+ .contact-social{margin-left:auto}
+}
+@media(max-width:390px){.hero-strip{gap:7px}.availability,.global-availability{font-size:8px;letter-spacing:.02em}}
+@media(prefers-reduced-motion:reduce){.art-orbit,.art-sun,.art-poster,.art-note,.art-spark{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -85,7 +144,7 @@
     <span class="splash-mark" aria-hidden="true"></span>
     <p class="splash-surname">Osigbeme</p>
     <p class="splash-role">Product Designer</p>
-    <button class="splash-skip" id="skipIntro" type="button">Skip intro ↗</button>
+     
   </div>
 </div>
 <header class="wrap topbar" id="top">
@@ -101,17 +160,21 @@
 <main>
   <section class="wrap hero">
     <div class="hero-content">
-      <h1>I make <span class="pink">complex things</span> feel simple.</h1>
-      <p class="hero-copy">I’m Joanna, a Product Designer focused on making digital products clearer and easier to use.</p>
+      <h1>I get a little <span class="pink">obsessed</span> with making things make sense.</h1>
+      <p class="hero-copy">I’m Joanna, a Product Designer who loves asking why, spotting what’s missing and turning tangled ideas into experiences people enjoy using.</p>
       <div class="actions"><a class="btn" href="#work">EXPLORE SELECTED WORK <span>↘</span></a><a class="underlink" href="#contact" data-copy-email>LET’S TALK</a></div>
     </div>
-    <div class="hero-art" aria-label="Abstract J monogram composition">
+    <div class="hero-art" aria-label="A playful editorial composition about curiosity and product design">
       <div class="art-orbit" aria-hidden="true"></div>
-      <div class="art-card"><div class="art-top"><span>JOWIE / 01</span><span>2026</span></div><div class="art-monogram">J</div><div class="art-bottom"><span>PRODUCT</span><span>DESIGNER</span></div></div>
-      <span class="art-spark" aria-hidden="true">✳</span><span class="art-caption">Curious by nature / always exploring</span>
+      <div class="art-sun" aria-hidden="true"></div>
+      <div class="art-poster"><span class="poster-kicker">A MIND THAT WON’T SIT STILL</span><strong>J</strong><span class="poster-foot">IDEAS IN MOTION / 2026</span></div>
+      <span class="art-note art-note-one">WHAT IF...?</span>
+      <span class="art-note art-note-two">MAKE IT MAKE SENSE</span>
+      <span class="art-spark" aria-hidden="true">✳</span>
+      <span class="art-caption">Curiosity looks good on you.</span>
     </div>
   </section>
-  <div class="wrap hero-strip"><span class="availability mono">Open to Product Design opportunities</span><span class="mono">Open to global teams</span></div>
+  <div class="wrap hero-strip"><span class="availability mono">Open to Product Design opportunities</span><span class="mono global-availability">Open to global teams</span></div>
   <section class="wrap section" id="work">
     <div class="section-head"><span class="section-label">01 / SELECTED WORK</span><span class="section-note mono">PRODUCTS, EXPERIENCES & EXPLORATIONS</span></div>
     <div class="work-list">
@@ -129,7 +192,7 @@
       </article>
     </div>
   </section>
-  <section class="about" id="about"><div class="wrap about-grid"><div class="eyebrow">02 / A LITTLE ABOUT ME</div><div><h2>I like understanding how products work, and finding ways to make them work better.</h2><p class="about-copy">I'm Joanna Osigbeme, a Product Designer interested in how people use technology and how businesses build products around their needs. I enjoy getting into the details of a problem, untangling complicated workflows and figuring out how to make an experience clearer.</p><p class="about-copy">My work goes beyond designing screens. I've worked with product requirements, explored feature ideas, identified gaps in user flows and collaborated with developers through implementation. I enjoy understanding the decisions behind a product, not just how it looks when it's finished.</p></div></div></section>
+  <section class="about" id="about"><div class="wrap about-grid"><div class="eyebrow">02 / A LITTLE ABOUT ME</div><div><h2>I'm happiest when curiosity turns into something real.</h2><p class="about-copy">I'm Joanna Osigbeme, a Product Designer with a curious mind and a soft spot for figuring things out. I like getting close to a problem, understanding the people behind it and finding the small decisions that can change how a product feels.</p><p class="about-copy">My work goes beyond designing screens. I've worked with product requirements, explored feature ideas, identified gaps in user flows and collaborated with developers through implementation.</p></div></div></section>
   <section class="wrap section" id="capabilities"><div class="eyebrow">03 / WHAT I DO</div><div class="capabilities">
     <div class="cap"><h3>Product design</h3><p>Turning user needs, business context and complex workflows into clear, considered digital experiences.</p><ul><li>UX & interaction design</li><li>Information architecture</li><li>Visual interface design</li><li>Prototyping</li><li>Reusable components</li><li>Responsive experiences</li></ul></div>
     <div class="cap"><h3>Product thinking & delivery</h3><p>Working through product requirements, exploring feature ideas and helping translate decisions into clear tasks and deliverables.</p><ul><li>Problem exploration</li><li>Requirements & user stories</li><li>Feature ideation</li><li>Prioritisation support</li><li>Acceptance criteria</li><li>QA & delivery coordination</li></ul></div>
@@ -147,7 +210,7 @@ const themeToggle=document.getElementById("themeToggle");
 const menuToggle=document.getElementById("menuToggle");
 const nav=document.getElementById("nav");
 const splash=document.getElementById("splash");
-const skipIntro=document.getElementById("skipIntro");
+ 
 function setTheme(theme){root.dataset.theme=theme;themeToggle.textContent=theme==="dark"?"☀":"☾";themeToggle.setAttribute("aria-label",theme==="dark"?"Switch to light theme":"Switch to dark theme");try{localStorage.setItem("jowie-theme",theme)}catch(e){}}
 try{const saved=localStorage.getItem("jowie-theme");if(saved==="dark"||saved==="light")root.dataset.theme=saved}catch(e){}
 setTheme(root.dataset.theme||"light");
@@ -177,8 +240,25 @@ if(window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-moti
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 function dismissSplash(){if(!splash||splash.classList.contains("is-gone"))return;splash.classList.add("is-gone");document.body.classList.remove("intro-active")}
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){splash.classList.add("is-gone")}else{window.setTimeout(dismissSplash,2100)}
-skipIntro.addEventListener("click",dismissSplash);
+ 
 document.getElementById("year").textContent=new Date().getFullYear();
+
+const jowieCursor=document.createElement("div");
+jowieCursor.className="jowie-cursor";
+jowieCursor.setAttribute("aria-hidden","true");
+jowieCursor.textContent="✳";
+document.body.appendChild(jowieCursor);
+if(window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches){
+ let cx=0,cy=0,tx=0,ty=0;
+ document.addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;jowieCursor.style.display="block"});
+ function followCursor(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;jowieCursor.style.left=cx+"px";jowieCursor.style.top=cy+"px";requestAnimationFrame(followCursor)}
+ requestAnimationFrame(followCursor);
+ document.querySelectorAll("a,button,[role=button]").forEach(el=>{
+  el.addEventListener("pointerenter",()=>jowieCursor.classList.add("is-hover"));
+  el.addEventListener("pointerleave",()=>jowieCursor.classList.remove("is-hover"));
+ });
+}
+
 </script>
 </body>
 </html>
