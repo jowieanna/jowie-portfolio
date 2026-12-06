@@ -142,18 +142,20 @@
 }
 
 
-/* Connected rotating hero statements — each line echoes the introduction beside it. */
-.hero-editorial .hero-headlines{display:grid;max-width:660px}
-.hero-editorial .hero-headline{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1),visibility .65s}
-.hero-editorial .hero-headline.is-active{opacity:1;visibility:visible;transform:translateY(0)}
-.hero-editorial .hero-headline.is-leaving{opacity:0;visibility:hidden;transform:translateY(-22px)}
-@media(prefers-reduced-motion:reduce){.hero-editorial .hero-headline{transition:none}.hero-editorial .hero-headline:not(:first-child){display:none}}
+/* The hero keeps one clear message; the words arrive in a quiet sequence. */
+.hero-editorial .hero-title{max-width:660px}
+.hero-editorial .hero-word{display:inline-block;opacity:0;transform:translateY(18px);animation:heroWordIn .65s cubic-bezier(.2,.75,.25,1) forwards}
+.hero-editorial .hero-word:nth-child(1){animation-delay:.12s}
+.hero-editorial .hero-word:nth-child(2){animation-delay:.22s}
+.hero-editorial .hero-word:nth-child(3){animation-delay:.32s}
+.hero-editorial .hero-word:nth-child(4){animation-delay:.42s}
+@keyframes heroWordIn{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hero-editorial .hero-word{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
 <div class="splash" id="splash" aria-label="Portfolio introduction">
   <div class="splash-inner">
-    <span class="splash-kicker">A PORTFOLIO BY</span>
     <h1 class="splash-name" aria-label="Joanna"><span style="--i:0">J</span><span style="--i:1">o</span><span style="--i:2">a</span><span style="--i:3">n</span><span style="--i:4">n</span><span style="--i:5">a</span></h1>
     <p class="splash-surname">Osigbeme</p>
     <p class="splash-role">Product Designer</p>
@@ -173,7 +175,7 @@
 <main>
   <section class="wrap hero hero-editorial">
     <div class="hero-content">
-      <h1 class="hero-headlines" aria-label="Digital products, thoughtfully designed."><span class="hero-headline is-active" aria-hidden="true">Digital products, <span class="pink">thoughtfully</span> designed.</span><span class="hero-headline" aria-hidden="true">Complex problems, <span class="pink">clearly</span> understood.</span><span class="hero-headline" aria-hidden="true">Ideas, turned into <span class="pink">working products.</span></span></h1>
+      <h1 class="hero-title" aria-label="Digital products, thoughtfully designed."><span class="hero-word">Digital</span> <span class="hero-word">products,</span> <span class="pink hero-word">thoughtfully</span> <span class="hero-word">designed.</span></h1>
       <div class="actions">
         <a class="btn" href="#work">EXPLORE SELECTED WORK <span>↘</span></a>
         <a class="underlink" href="#about">A LITTLE ABOUT ME</a>
@@ -216,21 +218,7 @@
 <footer class="wrap footer"><div><div class="footer-name">Joanna Osigbeme</div><div class="footer-role">Product Designer</div></div><small>© <span id="year"></span> JOWIE</small><a href="#top">BACK TO TOP ↑</a></footer>
 <script>
 
-/* Rotate only the hero statements; the supporting introduction stays fixed. */
-const heroHeadlines=[...document.querySelectorAll(".hero-editorial .hero-headline")];
-if(heroHeadlines.length>1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
- let headlineIndex=0;
- window.setInterval(()=>{
-  const current=heroHeadlines[headlineIndex];
-  headlineIndex=(headlineIndex+1)%heroHeadlines.length;
-  const next=heroHeadlines[headlineIndex];
-  current.classList.remove("is-active");
-  current.classList.add("is-leaving");
-  next.classList.remove("is-leaving");
-  next.classList.add("is-active");
-  window.setTimeout(()=>current.classList.remove("is-leaving"),700);
- },4200);
-}
+/* The original headline arrives word by word; the wording stays still and readable. */
 
 const root=document.documentElement;
 const themeToggle=document.getElementById("themeToggle");
