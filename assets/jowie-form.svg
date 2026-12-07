@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" fill="none">
+  <defs>
+    <linearGradient id="petalA" x1="82" y1="66" x2="432" y2="432" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8A6B8"/><stop offset=".52" stop-color="#C77C91"/><stop offset="1" stop-color="#843E5B"/>
+    </linearGradient>
+    <linearGradient id="petalB" x1="106" y1="430" x2="422" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F1ED"/><stop offset=".55" stop-color="#D9B4B7"/><stop offset="1" stop-color="#843E5B"/>
+    </linearGradient>
+    <linearGradient id="petalC" x1="65" y1="190" x2="460" y2="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8D9D1"/><stop offset=".55" stop-color="#E8A6B8"/><stop offset="1" stop-color="#A85F7B"/>
+    </linearGradient>
+    <filter id="softShadow" x="10" y="10" width="500" height="500" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <ellipse cx="270" cy="278" rx="165" ry="166" fill="#843E5B" opacity=".12" filter="url(#softShadow)"/>
+  <g class="form-core">
+    <path d="M263 66C331 80 390 143 399 216C408 287 364 364 300 402C238 438 160 421 113 371C66 321 61 245 92 177C124 107 194 52 263 66Z" fill="url(#petalA)"/>
+    <path d="M263 66C226 122 220 177 251 229C278 274 331 299 399 216C408 287 364 364 300 402C273 331 249 279 208 252C162 223 115 224 92 177C124 107 194 52 263 66Z" fill="url(#petalB)" opacity=".94"/>
+    <path d="M92 177C151 170 205 191 251 229C298 268 322 329 300 402C238 438 160 421 113 371C149 335 172 291 161 250C150 211 126 187 92 177Z" fill="url(#petalC)" opacity=".88"/>
+    <path d="M263 66C252 124 273 173 314 199C346 220 376 224 399 216" stroke="#FFF7F2" stroke-opacity=".58" stroke-width="2"/>
+    <path d="M92 177C159 194 200 238 208 290C215 336 191 383 160 411" stroke="#FFF7F2" stroke-opacity=".46" stroke-width="2"/>
+    <path d="M251 229C228 281 239 340 300 402" stroke="#FFF7F2" stroke-opacity=".42" stroke-width="2"/>
+  </g>
+  <g class="form-fold" opacity=".9">
+    <path d="M263 66C299 125 311 179 314 199C346 220 376 224 399 216C392 150 337 87 263 66Z" fill="#F7F1ED" fill-opacity=".22"/>
+    <path d="M92 177C127 180 150 202 161 250C172 291 149 335 113 371C66 321 61 245 92 177Z" fill="#302832" fill-opacity=".08"/>
+  </g>
+</svg>
