@@ -1,0 +1,94 @@
+/* Jowie 2.0 — shared design foundation
+   Modern Muse: softness with depth.
+   Project-specific compositions remain in each case-study stylesheet. */
+
+:root {
+  color-scheme: light;
+  --bg: #F7F1ED;
+  --surface: #FFFCF9;
+  --surface2: #E8D9D1;
+  --ink: #302832;
+  --muted: #6F626A;
+  --line: #D9C9C2;
+  --berry: #843E5B;
+  --rose: #C77C91;
+  --pink: #E8A6B8;
+  --plum: #302832;
+  --plum-surface: #403541;
+  --sage: #A9B8A5;
+  --nav: rgba(247, 241, 237, .9);
+  --shadow: 0 14px 42px rgba(48, 40, 50, .09);
+  --display-font: "Instrument Serif", Georgia, serif;
+  --body-font: "Manrope", Arial, sans-serif;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #29232D;
+  --surface: #352D37;
+  --surface2: #403541;
+  --ink: #F8F1EF;
+  --muted: #D0C1C8;
+  --line: #5B4C59;
+  --berry: #E8A6B8;
+  --rose: #D99AAF;
+  --pink: #E8A6B8;
+  --plum: #29232D;
+  --plum-surface: #403541;
+  --sage: #A9B8A5;
+  --nav: rgba(41, 35, 45, .9);
+  --shadow: 0 14px 42px rgba(0, 0, 0, .24);
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--body-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+h1, h2, h3, h4,
+.hero h1,
+.project-copy h2,
+.lab-intro h2,
+.contact h2,
+.story h2,
+.story h3 {
+  font-family: var(--display-font);
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+
+.mono, .eyebrow, .meta,
+.nav a, .back, .toc a,
+.footer small, .footer a,
+.section-label, .section-note {
+  font-family: var(--body-font);
+  letter-spacing: .09em;
+}
+
+a:focus-visible, button:focus-visible,
+input:focus-visible, textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: #FFFCF9;
+  background: var(--berry);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
