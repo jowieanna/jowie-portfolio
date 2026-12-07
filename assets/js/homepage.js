@@ -14,7 +14,7 @@
     hero.addEventListener("pointermove", wake, { passive: true });
     hero.addEventListener("touchstart", wake, { passive: true, once: true });
     hero.addEventListener("focusin", wake, { once: true });
-    window.setTimeout(() => hero.classList.add("is-awake"), 1600);
+    hero.addEventListener("click", wake, { once: true });
   }
 
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
