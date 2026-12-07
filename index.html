@@ -187,9 +187,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
  .hero{padding:54px 0 34px;grid-template-columns:1fr;gap:18px;min-height:0}
  .hero h1{font-size:clamp(43px,11.2vw,62px);line-height:1.02;letter-spacing:-.078em;margin-top:15px}
  .hero-copy-column{padding:0;max-width:540px}
- 
+ .hero-copy:first-child{display:none}
  .hero-copy{font-size:13px;line-height:1.75;margin:0}
- .actions{gap:16px;margin-top:24px}
+ .actions{gap:16px;margin-top:24px;flex-wrap:wrap;align-items:center}
  .btn{padding:14px 15px;gap:14px;font-size:9px}
  .underlink{font-size:11px}
  .hero-strip{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:8px 18px;padding:13px 0}
@@ -236,7 +236,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
 @media(max-width:390px){
  .wrap{width:calc(100% - 32px)}
  .hero h1{font-size:clamp(41px,11.2vw,48px)}
- .actions{gap:12px}
+ .actions{gap:12px;flex-wrap:wrap}
  .btn{padding:13px 12px;gap:11px;font-size:8px}
  .project-copy{padding:21px 19px}
  .project-copy h2{font-size:31px}
