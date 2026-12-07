@@ -27,3 +27,8 @@ html[data-theme="dark"] .case-workforce .hero-visual{background:linear-gradient(
 html[data-theme="dark"] .case-workforce .visual-caption{color:#D2D8D1;border-color:#4B5551}
 @media(max-width:800px){.case-workforce .hero{display:block}.case-workforce .hero:after{display:block;writing-mode:horizontal-tb;transform:none;border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:24px}.case-workforce .content{grid-template-columns:1fr;gap:26px}.case-workforce .toc{border-top:1px solid var(--line);padding-top:14px}}
 @media(max-width:600px){.case-workforce .hero{padding-top:76px}.case-workforce .hero h1{font-size:clamp(56px,13vw,80px)}.case-workforce .hero-visual{grid-template-columns:1fr}.case-workforce .hero-visual .mobile-preview{max-height:320px}.case-workforce .story section{padding-bottom:34px;margin-bottom:34px}}
+
+
+.case-workforce .hero{display:block;position:relative;padding-right:220px}
+.case-workforce .hero:after{position:absolute;right:12px;top:42%;height:170px;display:flex;align-items:center;justify-content:center;grid-column:auto;grid-row:auto;align-self:auto;justify-self:auto}
+@media(max-width:800px){.case-workforce .hero{padding-right:0}.case-workforce .hero:after{position:static;height:auto;display:block}}
