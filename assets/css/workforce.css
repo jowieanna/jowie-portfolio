@@ -1,1 +1,29 @@
 body.case-workforce{--bg:#F0EEE8;--surface:#F8F6F0;--surface-2:#E2DED5;--ink:#252A2B;--muted:#697170;--line:#D5D1C7;--berry:#B75D3D;--rose:#A9B8A5}.case-workforce .hero-visual{background:#E2DED5}html[data-theme="dark"] body.case-workforce{--bg:#1E2425;--surface:#2B3333;--surface-2:#37403F;--ink:#F8F6F0;--muted:#B9C0BB;--line:#4B5551;--berry:#E28A68;--rose:#A9B8A5}html[data-theme="dark"] .case-workforce .hero-visual,html[data-theme="dark"] .case-workforce .interface-block{background:#303938}html[data-theme="dark"] .case-workforce .info-card,html[data-theme="dark"] .case-workforce .decision,html[data-theme="dark"] .case-workforce .pillar,html[data-theme="dark"] .case-workforce .process-item{background:#2B3333;border-color:#4B5551}html[data-theme="dark"] .case-workforce .hero-visual img{filter:drop-shadow(0 18px 35px rgba(0,0,0,.35))}
+
+/* WORKFORCE — architectural systems / field operations */
+.case-workforce{--page-accent:#B75D3D}
+.case-workforce .hero{padding-top:112px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);column-gap:56px;align-items:end}
+.case-workforce .hero .eyebrow,.case-workforce .hero h1,.case-workforce .hero .lede{grid-column:1}
+.case-workforce .hero h1{font-size:clamp(60px,8vw,104px);max-width:780px}
+.case-workforce .hero .lede{max-width:620px}
+.case-workforce .hero .meta-grid{grid-column:1/-1;width:100%}
+.case-workforce .hero:after{content:"ONE SYSTEM / THREE CONNECTED CONTEXTS";grid-column:2;grid-row:2/4;align-self:center;justify-self:end;writing-mode:vertical-rl;transform:rotate(180deg);font:700 9px var(--body);letter-spacing:.2em;color:var(--muted);padding:20px 0;border-left:1px solid var(--line)}
+.case-workforce .hero-visual{margin-top:22px;padding:clamp(18px,4vw,42px);border-radius:4px;background:linear-gradient(135deg,#E2DED5,#C9C8BD);grid-template-columns:1.55fr .65fr;gap:26px}
+.case-workforce .hero-visual .desktop-preview{border-radius:3px}
+.case-workforce .hero-visual .mobile-preview{border-radius:0;max-height:460px}
+.case-workforce .visual-caption{font:700 9px var(--body);letter-spacing:.16em;color:#4F5753;border-color:#B8B8AE}
+.case-workforce .content{grid-template-columns:170px minmax(0,1fr);gap:84px}
+.case-workforce .toc{border-top:3px solid var(--berry);padding-top:16px}
+.case-workforce .story section{padding-bottom:50px;margin-bottom:50px;border-bottom:1px solid var(--line)}
+.case-workforce .story h2{max-width:700px}
+.case-workforce .info-card,.case-workforce .decision,.case-workforce .pillar,.case-workforce .process-item{border-radius:3px;background:var(--surface);border-top:2px solid var(--berry)}
+.case-workforce .interface-block{border-radius:3px;background:var(--surface-2);border:1px solid var(--line)}
+.case-workforce .interface-top{font-size:9px;letter-spacing:.17em}
+.case-workforce .feature-list li{display:flex;gap:14px}
+.case-workforce .feature-list li:before{content:"";flex:0 0 6px;height:6px;margin-top:9px;background:var(--berry)}
+.case-workforce .reflection{border-radius:3px;border-left:3px solid var(--berry)}
+.case-workforce .next{border-top:3px solid var(--berry)}
+html[data-theme="dark"] .case-workforce .hero-visual{background:linear-gradient(135deg,#303938,#252D2D)}
+html[data-theme="dark"] .case-workforce .visual-caption{color:#D2D8D1;border-color:#4B5551}
+@media(max-width:800px){.case-workforce .hero{display:block}.case-workforce .hero:after{display:block;writing-mode:horizontal-tb;transform:none;border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:24px}.case-workforce .content{grid-template-columns:1fr;gap:26px}.case-workforce .toc{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:600px){.case-workforce .hero{padding-top:76px}.case-workforce .hero h1{font-size:clamp(56px,13vw,80px)}.case-workforce .hero-visual{grid-template-columns:1fr}.case-workforce .hero-visual .mobile-preview{max-height:320px}.case-workforce .story section{padding-bottom:34px;margin-bottom:34px}}
