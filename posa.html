@@ -1,758 +1,175 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A retail management platform designed around the everyday needs of merchants.">
+<meta name="description" content="A closer look at designing POSA's merchant-facing business management platform.">
 <meta property="og:title" content="POSA — Joanna Osigbeme, Product Designer">
-<meta property="og:description" content="A retail management platform designed around the everyday needs of merchants.">
+<meta property="og:description" content="The business behind the interface.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://jowie.xyz/assets/jowie-social-card.svg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="POSA — Joanna Osigbeme, Product Designer">
-<meta name="twitter:description" content="A retail management platform designed around the everyday needs of merchants.">
-<meta name="twitter:image" content="https://jowie.xyz/assets/jowie-social-card.svg">
 <title>POSA — Jowie</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --bg:#F5EFE8;
-  --surface:#FFFCF8;
-  --surface2:#EDE4DD;
-  --ink:#29232A;
-  --muted:#746A70;
-  --line:#DCD0C9;
-  --pink:#F2B5CB;
-  --berry:#A74470;
-  --sage:#D9E3D5;
-  --nav:rgba(245,239,232,.9);
-  --shadow:0 14px 42px rgba(45,31,39,.09);
-}
-
-[data-theme=dark]{
-  --bg:#29232A;
-  --surface:#342C34;
-  --surface2:#403540;
-  --ink:#FFF7F8;
-  --muted:#C6B7C0;
-  --line:#514550;
-  --pink:#F2B5CB;
-  --berry:#F2A6C2;
-  --sage:#667965;
-  --nav:rgba(41,35,42,.9);
-  --shadow:0 14px 42px rgba(0,0,0,.25);
-}
-
-*{box-sizing:border-box}
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:100px;
-}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:"Manrope",sans-serif;
-  transition:background .25s,color .25s;
-  overflow-x:hidden;
-}
-
-a{color:inherit;text-decoration:none}
-
-.wrap{
-  width:min(1180px,calc(100% - 64px));
-  margin:auto;
-}
-
-.mono,.eyebrow,.meta{
-  font:10px "DM Mono",monospace;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-}
-
-.top{width:min(1120px,calc(100% - 40px));height:68px;margin:18px auto 0;padding:0 23px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:999px;position:sticky;top:14px;z-index:30;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
-
-.brand{
-  font:600 27px Manrope,sans-serif;
-}
-
-.brand span{color:var(--berry)}
-
-.back{
-  font:10px "DM Mono",monospace;
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  color:var(--muted);
-}
-
-.back:hover{color:var(--berry)}
-
-.theme{
-  border:1px solid var(--line);
-  background:var(--surface);
-  color:var(--ink);
-  border-radius:50%;
-  width:36px;
-  height:36px;
-  cursor:pointer;
-}
-
-.hero{padding:85px 0 45px}
-
-.eyebrow{color:var(--berry)}
-
-h1{
-  font:600 clamp(46px,7vw,86px)/.98 Manrope,sans-serif;
-  letter-spacing:-.05em;
-  max-width:900px;
-  margin:22px 0;
-}
-
-.lede{
-  font-size:17px;
-  line-height:1.8;
-  color:var(--muted);
-  max-width:700px;
-}
-
-.meta-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  margin-top:40px;
-}
-
-.meta-cell{padding:18px 14px 18px 0}
-
-.meta-cell span{
-  display:block;
-  color:var(--muted);
-  font:9px "DM Mono",monospace;
-  letter-spacing:.07em;
-  text-transform:uppercase;
-  margin-bottom:8px;
-}
-
-.meta-cell strong{
-  font-size:12px;
-  font-weight:600;
-}
-
-.hero-image{
-  background:var(--pink);
-  padding:32px;
-  margin:35px 0 80px;
-  border-radius:4px;
-}
-
-.hero-image img{
-  width:100%;
-  display:block;
-  box-shadow:0 18px 45px #3a253022;
-}
-
-.content{
-  display:grid;
-  grid-template-columns:220px 1fr;
-  gap:70px;
-  padding:0 0 80px;
-}
-
-.toc{
-  position:sticky;
-  top:100px;
-  align-self:start;
-}
-
-.toc a{
-  display:block;
-  font:10px "DM Mono",monospace;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  color:var(--muted);
-  padding:9px 0;
-}
-
-.toc a:hover{color:var(--berry)}
-
-.story section{
-  padding:0 0 52px;
-  margin-bottom:45px;
-  border-bottom:1px solid var(--line);
-}
-
-.story h2{
-  font:500 34px Manrope,sans-serif;
-  letter-spacing:-.03em;
-  margin:0 0 18px;
-}
-
-.story h3{
-  font:500 22px Manrope,sans-serif;
-  margin:28px 0 10px;
-}
-
-.story p,.story li{
-  font-size:14px;
-  line-height:1.9;
-  color:var(--muted);
-}
-
-.story p strong,.story li strong{color:var(--ink)}
-
-.story ul{padding-left:20px}
-
-.callout{
-  background:var(--surface2);
-  padding:23px;
-  border-left:3px solid var(--berry);
-  margin:24px 0;
-}
-
-.callout p{margin:0}
-
-/* SCREEN PRESENTATION */
-
-.screen{
-  margin:30px 0 38px;
-}
-
-.screen img{
-  width:100%;
-  display:block;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:3px;
-}
-
-.screen figcaption{
-  font:9px "DM Mono",monospace;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--muted);
-  margin-top:10px;
-}
-
-.screen-description{
-  font-size:13px!important;
-  line-height:1.8!important;
-  color:var(--muted);
-  margin:13px 0 0;
-}
-
-.screen-gallery{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:34px 18px;
-  margin:30px 0 38px;
-}
-
-.screen-card{
-  min-width:0;
-}
-
-.screen-card figure{
-  margin:0;
-}
-
-.screen-card img{
-  width:100%;
-  display:block;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:3px;
-}
-
-.screen-card figcaption{
-  font:9px "DM Mono",monospace;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--muted);
-  margin-top:10px;
-}
-
-.screen-card p{
-  font-size:12px;
-  line-height:1.8;
-  color:var(--muted);
-  margin:12px 0 0;
-}
-
-/* END OF CASE STUDY */
-
-.next{
-  padding:65px 0 75px;
-  text-align:center;
-}
-
-.next .eyebrow{
-  justify-content:center;
-}
-
-.next h2{
-  font:600 clamp(38px,6vw,65px)/1.05 "Manrope",sans-serif;
-  letter-spacing:-.05em;
-  margin:20px 0;
-}
-
-.next p{
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:25px;
-}
-
-.button{
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  background:var(--berry);
-  color:white;
-  padding:14px 18px;
-  font:10px "DM Mono",monospace;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  border-radius:3px;
-  transition:transform .2s,opacity .2s;
-}
-
-.button:hover{
-  transform:translateY(-2px);
-  opacity:.88;
-}
-
-/* FOOTER */
-
-.footer{
-  border-top:1px solid var(--line);
-  padding:25px 0 35px;
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font:9px "DM Mono",monospace;
-  text-transform:uppercase;
-}
-
-.footer a:hover{color:var(--berry)}
-
-@media(max-width:760px){
-  .wrap{width:calc(100% - 36px)}
-  .top{width:calc(100% - 24px);height:58px;margin:10px auto 0;padding:0 15px;top:8px}
-  .brand{font-size:24px}
-  .theme{width:34px;height:34px;flex:0 0 34px}
-  .header-actions{gap:10px}
-  .back{font-size:9px}
-  .hero{padding:60px 0 30px}
-  .meta-grid{grid-template-columns:1fr 1fr}
-  .hero-image{padding:12px;margin:25px 0 55px}
-  .content{grid-template-columns:1fr;gap:25px}
-  .toc{
-    position:static;
-    display:flex;
-    gap:15px;
-    overflow:auto;
-    border-bottom:1px solid var(--line);
-    padding-bottom:10px;
-  }
-  .toc a{white-space:nowrap}
-  .story h2{font-size:30px}
-  .screen-gallery{grid-template-columns:1fr}
-  .footer{gap:15px;flex-wrap:wrap}
-}
-
-/* Shared Jowie cursor: same interaction on homepage and case studies */
-
-
-/* Gentle entrance motion keeps long pages feeling alive */
-@media(prefers-reduced-motion:no-preference){
- .jowie-reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
- .jowie-reveal.is-visible{opacity:1;transform:translateY(0)}
-}
-
-
-/* Keep the case-study contents list in sync with the section being read. */
-.toc a.is-active{color:var(--berry);border-left:2px solid var(--berry);padding-left:10px}
-@media(max-width:760px){.toc a.is-active{border-left:0;border-bottom:2px solid var(--berry);padding-left:0}}
-</style>
 <link rel="stylesheet" href="assets/css/foundation.css">
+<link rel="stylesheet" href="assets/css/posa.css">
 </head>
-
 <body>
-
-<header class="wrap top">
-  <a class="brand" href="index.html">jowie</a>
-
-  <div style="display:flex;align-items:center;gap:12px">
-    <a class="back" href="index.html#work">Back to selected work</a>
-    <button class="theme" id="theme" aria-label="Toggle theme">☾</button>
-  </div>
+<header class="case-nav">
+  <a class="case-brand" href="index.html" aria-label="Jowie home">jowie</a>
+  <div class="case-nav-right"><a href="index.html#work">Back to selected work</a><button class="theme" id="theme" aria-label="Switch to dark theme">☾</button></div>
 </header>
+<main>
+  <section class="posa-hero page-wrap">
+    <div class="hero-kicker"><span>SELECTED WORK / 01</span><span>PRODUCT DESIGN · POSA</span></div>
+    <div class="hero-heading">
+      <p class="hero-overline">THE BUSINESS BEHIND THE INTERFACE</p>
+      <h1>Making everyday<br><em>business</em> easier to manage.</h1>
+      <p class="hero-intro">POSA is a business management platform for merchants. I worked across its web and mobile product, shaping the workflows and interfaces behind the day-to-day running of a business.</p>
+    </div>
+    <div class="hero-meta">
+      <div><span>MY ROLE</span><strong>Product Designer</strong></div>
+      <div><span>TEAM</span><strong>1 Product Owner · 2 Developers</strong></div>
+      <div><span>PLATFORMS</span><strong>Web & mobile</strong></div>
+      <div><span>CONTRIBUTION</span><strong>50+ product screens</strong></div>
+    </div>
+    <figure class="hero-product">
+      <div class="image-topline"><span>POSA / MERCHANT DASHBOARD</span><span>01 — PRODUCT OVERVIEW</span></div>
+      <img src="assets/dashboard.png" alt="Original POSA merchant dashboard design">
+      <figcaption>The merchant dashboard — a central view across the business.</figcaption>
+    </figure>
+    <div class="hero-footnote"><span>01 — CASE STUDY</span><span>WEB APPLICATION · HISTORICAL DESIGN WORK</span></div>
+  </section>
 
-<main class="wrap">
-
-  <section class="hero">
-    <div class="eyebrow">SELECTED WORK / PRODUCT DESIGN / POSA</div>
-
-    <h1>Designing a retail platform around the everyday needs of merchants.</h1>
-
-    <p class="lede">
-      POSA was growing beyond its original set of features. I worked on the product's web and mobile experiences, designing the workflows and interfaces merchants needed to manage their businesses.
-    </p>
-
-    <div class="meta-grid">
-      <div class="meta-cell">
-        <span>Role</span>
-        <strong>Product Designer</strong>
-      </div>
-
-      <div class="meta-cell">
-        <span>Team</span>
-        <strong>Product Owner + 2 Developers</strong>
-      </div>
-
-      <div class="meta-cell">
-        <span>Platform</span>
-        <strong>Web & Mobile</strong>
-      </div>
-
-      <div class="meta-cell">
-        <span>Scope</span>
-        <strong>Product design & delivery</strong>
-      </div>
+  <section class="intro-band">
+    <div class="page-wrap intro-grid">
+      <p class="section-index">A PRODUCT THAT WAS GROWING</p>
+      <div><h2>More features.<br><em>One connected</em> experience.</h2>
+      <p>As POSA expanded, the challenge was not simply adding more screens. It was making sure the growing set of business tools felt understandable as one product — from recording a sale to managing products, staff and an online shop.</p></div>
     </div>
   </section>
 
-  <div class="hero-image">
-    <img src="assets/dashboard.png" alt="Original POSA merchant dashboard interface">
-  </div>
-
-  <div class="content">
-
-    <aside class="toc">
-      <div class="eyebrow">ON THIS PAGE</div>
-      <a href="#overview">Overview</a>
-      <a href="#challenge">The challenge</a>
-      <a href="#role">My role</a>
-      <a href="#decisions">Product decisions</a>
-      <a href="#experience">The experience</a>
-      <a href="#system">Design system</a>
-      <a href="#collaboration">Working with developers</a>
-      <a href="#reflection">Reflection</a>
+  <div class="page-wrap case-layout">
+    <aside class="case-toc" aria-label="Case study sections">
+      <p>IN THIS STORY</p>
+      <a href="#context">01 / Context</a>
+      <a href="#my-role">02 / My role</a>
+      <a href="#decisions">03 / Product thinking</a>
+      <a href="#experience">04 / In the product</a>
+      <a href="#system">05 / Design foundations</a>
+      <a href="#delivery">06 / Working together</a>
+      <a href="#reflection">07 / Reflection</a>
     </aside>
+    <article class="case-story">
+      <section id="context" class="story-section">
+        <div class="section-heading"><span>01</span><p>CONTEXT</p></div>
+        <h2>A growing toolkit for<br><em>everyday commerce.</em></h2>
+        <p>POSA brings essential business activities into one place. Merchants need to keep track of sales, products, customers, expenses and the people who help run their business. The platform was evolving to support more of those activities.</p>
+        <p>The Product Owner shared feature requirements and business priorities. My part was to understand what each feature needed to do, explore how similar products approached those tasks, and translate the requirements into clear user flows and interfaces.</p>
+        <aside class="pull-quote"><span>THE DESIGN QUESTION</span><p>How might the different tools a merchant needs feel like parts of one coherent business platform?</p></aside>
+      </section>
 
-    <article class="story">
+      <section id="my-role" class="story-section">
+        <div class="section-heading"><span>02</span><p>MY ROLE & CONTRIBUTION</p></div>
+        <h2>From requirements<br><em>to working interfaces.</em></h2>
+        <p>I was the Product Designer on a four-person product team: one Product Owner, two developers and me. I worked across the merchant-facing product, contributing to more than 50 screens across its web and mobile experiences.</p>
+        <div class="contribution-grid">
+          <div><b>01</b><h3>Explore</h3><p>Reviewed competitor products and interface patterns to understand possible approaches to common merchant tasks.</p></div>
+          <div><b>02</b><h3>Structure</h3><p>Mapped user flows, organised product areas and considered how merchants would move between related features.</p></div>
+          <div><b>03</b><h3>Design</h3><p>Translated requirements into screen layouts, interactions and reusable interface components.</p></div>
+          <div><b>04</b><h3>Collaborate</h3><p>Worked with the Product Owner and developers to clarify feature behaviour and prepare designs for implementation.</p></div>
+        </div>
+        <p>Beyond the application, I also worked on POSA's marketing website, merchant storefront templates for different business types, and email templates including sign-up and weekly sales summaries. The original files for those pieces are no longer available, so the visuals in this case study focus on the product screens I could recover.</p>
+      </section>
 
-      <section id="overview">
-        <div class="eyebrow">01 / OVERVIEW</div>
-        <h2>Building beyond the basics.</h2>
+      <section id="decisions" class="story-section">
+        <div class="section-heading"><span>03</span><p>PRODUCT THINKING</p></div>
+        <h2>Designing for the<br><em>whole business.</em></h2>
+        <p>I approached the work by looking at the tasks merchants needed to complete and how those tasks related to one another. A sale connects to products and transactions. Products need categories. A merchant's online shop sits alongside the tools used to manage the business.</p>
+        <p>That meant thinking about more than an individual screen: what information belongs together, what a merchant needs to see first, and how the next step in a workflow should be made clear. I worked through these questions alongside the requirements and priorities set with the Product Owner.</p>
+        <div class="decision-strip"><span>THE LENS</span><p>Business needs <i>+</i> merchant tasks <i>+</i> clear product structure</p></div>
+      </section>
 
-        <p>
-          POSA is a business management platform that helps merchants handle everyday tasks like processing sales, managing products, tracking transactions and organising staff.
-        </p>
+      <section id="experience" class="story-section product-chapter">
+        <div class="section-heading"><span>04</span><p>INSIDE THE PRODUCT</p></div>
+        <h2>Different tasks.<br><em>One merchant workspace.</em></h2>
+        <p>These selected screens come from an earlier version of POSA's web application. They are original design screenshots from the period I worked on the product, not representations of the current live product.</p>
 
-        <p>
-          When I joined, the product had a relatively small set of features. As the team worked on expanding it, I helped design the new experiences and organise how different parts of the platform worked together.
-        </p>
+        <div class="feature-lead">
+          <div class="feature-copy"><span>01 / POINT OF SALE</span><h3>Taking an order.</h3><p>The Take Order flow is where a merchant records a sale. The interface brings the order-building task into focus, keeping the workflow centred on the transaction.</p></div>
+          <figure><img src="assets/posa-take-order.png" alt="Original POSA Take Order interface"><figcaption>TAKE ORDER / RECORDING A SALE</figcaption></figure>
+        </div>
 
-        <div class="callout">
-          <p>
-            <strong>My focus:</strong> make the product easier to use by giving its growing set of features a clearer structure and more straightforward workflows.
-          </p>
+        <div class="chapter-divider"><span>02 — PRODUCT CATALOGUE</span><p>Keeping the catalogue in order.</p></div>
+        <div class="screen-pair">
+          <figure><img src="assets/posa-all-products.png" alt="Original POSA all products interface"><figcaption>ALL PRODUCTS</figcaption><p>A dedicated view for managing the items in a merchant's catalogue.</p></figure>
+          <figure><img src="assets/posa-all-categories.png" alt="Original POSA all categories interface"><figcaption>ALL CATEGORIES</figcaption><p>Category organisation gives products a clearer structure.</p></figure>
+        </div>
+
+        <div class="chapter-divider"><span>03 — SELLING ONLINE</span><p>Extending the business beyond the counter.</p></div>
+        <div class="feature-lead reverse">
+          <div class="feature-copy"><span>ONLINE PRESENCE</span><h3>A shop alongside the shop.</h3><p>The online shop area gives merchants a place to manage their digital storefront as part of the wider business toolkit.</p></div>
+          <figure><img src="assets/posa-online-shop.png" alt="Original POSA online shop interface"><figcaption>ONLINE SHOP / STOREFRONT MANAGEMENT</figcaption></figure>
+        </div>
+        <div class="subscription-feature">
+          <figure><img src="assets/posa-subscription.png" alt="Original POSA subscription interface"><figcaption>SUBSCRIPTION / PLAN INFORMATION</figcaption></figure>
+          <div><span>ACCOUNT MANAGEMENT</span><h3>Understanding the plan.</h3><p>The subscription area surfaces plan information within the merchant workspace, alongside the tools used to run the business.</p></div>
         </div>
       </section>
 
-      <section id="challenge">
-        <div class="eyebrow">02 / THE CHALLENGE</div>
-        <h2>Making a growing product easier to use.</h2>
-
-        <p>
-          The product was still taking shape. The Product Owner shared business needs and feature requirements, and I worked on turning them into experiences that made sense for merchants.
-        </p>
-
-        <p>
-          I looked at similar products, explored different approaches and thought through how merchants would move between features. The goal was to make everyday tasks easier to understand and complete, even as the platform grew.
-        </p>
+      <section id="system" class="story-section">
+        <div class="section-heading"><span>05</span><p>DESIGN FOUNDATIONS</p></div>
+        <h2>Consistency as the<br><em>product expanded.</em></h2>
+        <p>Working within POSA's existing brand identity, I created reusable design foundations for the product. This included colour and typography styles, spacing rules, buttons and variants, input fields, interaction states and reusable components.</p>
+        <p>The intention was to give the growing set of screens a shared visual and interaction language, while making it easier to extend patterns across different parts of the product.</p>
+        <div class="system-note"><span>DESIGN SYSTEM / PRODUCT UI</span><p>Shared styles · Components · Form controls · Interaction states · Layout patterns</p></div>
       </section>
 
-      <section id="role">
-        <div class="eyebrow">03 / MY ROLE</div>
-        <h2>What I worked on.</h2>
-
-        <p>
-          I was the Product Designer on a small team with a Product Owner and two developers. I worked across the merchant-facing web application, mobile experience, marketing website and email templates.
-        </p>
-
-        <p>
-          My work involved understanding requirements, exploring feature ideas, mapping user flows and designing the interfaces. I also worked with the team to clarify how features should behave and what needed to happen before they could be implemented.
-        </p>
-
-        <ul>
-          <li>Explored competitor products and references to understand common patterns and possible improvements.</li>
-          <li>Organised product areas and mapped user flows for key features.</li>
-          <li>Designed more than 50 screens across the product.</li>
-          <li>Worked with the Product Owner to clarify feature requirements and expected behaviour.</li>
-          <li>Created a reusable design system and component library to keep the experience consistent.</li>
-          <li>Worked with developers through implementation, design reviews, testing and iteration.</li>
-        </ul>
-
-        <p>
-          Outside the application, I also designed the POSA marketing website and email templates for new-user sign-up and weekly sales summaries. I no longer have access to those original design files, so this case study focuses on the product screens I was able to recover.
-        </p>
+      <section id="delivery" class="story-section">
+        <div class="section-heading"><span>06</span><p>COLLABORATION & DELIVERY</p></div>
+        <h2>Design was a team<br><em>conversation.</em></h2>
+        <p>I worked with the Product Owner to clarify requirements and feature expectations, then collaborated with the two developers as designs moved towards implementation. Our working rhythm included stand-ups and sprint planning, with Google Meet, Slack and Linear supporting day-to-day communication and task tracking.</p>
+        <p>My contribution was to make design intent clear, discuss interaction details and help resolve questions that came up as the team worked through the features.</p>
+        <p class="evidence-note"><strong>A note on outcomes:</strong> I did not have access to product analytics or a verified set of post-launch metrics. This case study focuses on the work I can substantiate: the product areas, design decisions, screens and collaboration involved.</p>
       </section>
 
-      <section id="decisions">
-        <div class="eyebrow">04 / PRODUCT DECISIONS</div>
-        <h2>Bringing the features together.</h2>
-
-        <p>
-          As POSA grew, I had to think about how its different features would fit together. I worked on the dashboard and navigation around the areas merchants needed to access, including orders, expenses, transactions, customers, staff, products and store settings.
-        </p>
-
-        <p>
-          I studied similar products to understand how they handled common business tasks, then considered what made sense for POSA. I worked with the Product Owner on requirements and priorities, and turned the agreed direction into user flows, screen layouts and interactions.
-        </p>
+      <section id="reflection" class="story-section final-reflection">
+        <div class="section-heading"><span>07</span><p>REFLECTION</p></div>
+        <h2>Thinking beyond<br><em>the individual screen.</em></h2>
+        <p>POSA strengthened the way I think about connected product experiences. It pushed me to consider how requirements, workflows, information structure and interface decisions influence one another — and how design work continues through conversations with the people building the product.</p>
+        <p>It also taught me to be comfortable with a product that is still changing. Not every decision starts with a perfect brief; part of the work is asking better questions, making the next step clearer and keeping the wider experience in view.</p>
       </section>
-
-      <section id="experience">
-        <div class="eyebrow">05 / THE EXPERIENCE</div>
-        <h2>Working through the merchant experience.</h2>
-
-        <p>
-          The screens below are from an earlier version of the web application. They show the design direction I worked on while the product was growing. POSA has changed since then, with features added and removed after my time working on this version. These are historical design screenshots, not images of the current product.
-        </p>
-
-        <figure class="screen screen-feature">
-          <img src="assets/posa-take-order.png" alt="POSA Take Order interface">
-          <figcaption>01 — Take Order / recording a merchant sale</figcaption>
-          <p class="screen-description">The Take Order screen shows the point-of-sale workflow merchants used to record an order.</p>
-        </figure>
-
-        <div class="screen-gallery">
-
-          <div class="screen-card">
-            <figure>
-              <img src="assets/posa-all-products.png" alt="POSA all products screen">
-              <figcaption>02 — All Products / managing the product catalogue</figcaption>
-            </figure>
-            <p>
-              The products area gave merchants a place to view and manage the items in their catalogue.
-            </p>
-          </div>
-
-          <div class="screen-card">
-            <figure>
-              <img src="assets/posa-all-categories.png" alt="POSA all categories screen">
-              <figcaption>03 — All Categories / organising products</figcaption>
-            </figure>
-            <p>
-              Categories helped merchants group their products and keep the catalogue organised.
-            </p>
-          </div>
-
-          <div class="screen-card">
-            <figure>
-              <img src="assets/posa-online-shop.png" alt="POSA online shop screen">
-              <figcaption>04 — Online Shop / managing the digital storefront</figcaption>
-            </figure>
-            <p>
-              The online shop gave merchants a way to manage their digital storefront alongside their other business activities.
-            </p>
-          </div>
-
-          <div class="screen-card">
-            <figure>
-              <img src="assets/posa-subscription.png" alt="POSA subscription screen">
-              <figcaption>05 — Subscription / viewing plan information</figcaption>
-            </figure>
-            <p>
-              The subscription area brought plan information into the merchant dashboard, making it easier to view details about their plan.
-            </p>
-          </div>
-
-        </div>
-
-        <div class="callout">
-          <p>
-            <strong>Looking at the bigger picture:</strong> these screens cover different parts of running a business, from managing products and organising a catalogue to maintaining an online shop and viewing subscription details.
-          </p>
-        </div>
-      </section>
-
-      <section id="system">
-        <div class="eyebrow">06 / DESIGN SYSTEM</div>
-        <h2>Creating consistency across the product.</h2>
-
-        <p>
-          POSA already had a brand identity, including its logo, colours and typography. I worked within those existing guidelines and built a reusable design system for the product.
-        </p>
-
-        <p>
-          This included colour and typography styles, spacing rules, buttons and their variants, input fields, interaction states and reusable components. Having these elements in place made it easier to keep screens consistent as we worked on new features across web and mobile.
-        </p>
-      </section>
-
-      <section id="collaboration">
-        <div class="eyebrow">07 / COLLABORATION & DELIVERY</div>
-        <h2>Working with the developers.</h2>
-
-        <p>
-          I worked closely with the two developers to explain designs, clarify interactions and answer questions about how features should work. I also took part in sprint planning and stand-ups, and used Linear to create and follow up on tasks.
-        </p>
-
-        <p>
-          As features were implemented, I reviewed the screens, checked them against the designs and took part in testing. I also joined discussions about feedback and possible improvements after delivery.
-        </p>
-
-        <p>
-          I didn't have direct access to product analytics, but merchant feedback helped the team understand where the experience could be improved.
-        </p>
-      </section>
-
-      <section id="reflection">
-        <div class="eyebrow">08 / REFLECTION</div>
-        <h2>What I took away from POSA.</h2>
-
-        <p>
-          POSA taught me to look beyond individual screens and think about how an entire product works. I became more comfortable working with changing requirements, organising complex information and discussing design decisions with developers.
-        </p>
-
-        <p>
-          It also helped me understand how much goes into building a product: the decisions behind a feature, the workflows that connect it to everything else and the collaboration needed to get it into users' hands.
-        </p>
-
-        <div class="callout">
-          <p>
-            <strong>Note on the visuals:</strong> These are selected original screenshots from the earlier web application design. The product changed after this version, and I no longer have access to the original mobile app and marketing website design files.
-          </p>
-        </div>
-      </section>
-
     </article>
   </div>
 
-  <!-- END OF CASE STUDY -->
-
-  <section class="next">
-    <div class="eyebrow">END OF CASE STUDY</div>
-
-    <h2>
-      Curious by nature.<br>
-      Always building.
-    </h2>
-
-    <p>Thanks for spending time with this project.</p>
-
-    <a class="button" href="anime-after-hours.html">
-      NEXT CASE STUDY
-    </a>
+  <section class="case-end">
+    <div class="page-wrap"><span>END OF POSA / NEXT UP</span><h2>From business tools<br>to <em>community culture.</em></h2><a href="anime-after-hours.html">Explore Anime After Hours <span>↗</span></a></div>
   </section>
-
 </main>
-
-<footer class="wrap footer">
-  <span>© <span id="year"></span> JOWIE · POSA CASE STUDY</span>
-  <a href="index.html">BACK TO PORTFOLIO</a>
-</footer>
-
+<footer class="case-footer page-wrap"><a href="index.html">jowie</a><span>© <span id="year"></span> JOANNA OSIGBEME · PRODUCT DESIGNER</span><a href="index.html#work">BACK TO SELECTED WORK ↑</a></footer>
 <script>
-const root = document.documentElement;
-const b = document.getElementById("theme");
-
-function getSavedTheme(){
-  try{
-    return localStorage.getItem("jowie-theme");
-  }catch(error){
-    return null;
-  }
+const root=document.documentElement;
+const themeButton=document.getElementById("theme");
+function readTheme(){try{return localStorage.getItem("jowie-theme")}catch(e){return null}}
+function writeTheme(value){try{localStorage.setItem("jowie-theme",value)}catch(e){}}
+const savedTheme=readTheme();
+if(savedTheme==="dark"||savedTheme==="light")root.dataset.theme=savedTheme;
+function syncTheme(){const dark=root.dataset.theme==="dark";themeButton.textContent=dark?"☀":"☾";themeButton.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme")}
+syncTheme();
+themeButton.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";writeTheme(root.dataset.theme);syncTheme()});
+document.getElementById("year").textContent=new Date().getFullYear();
+const tocLinks=[...document.querySelectorAll(".case-toc a")];
+const sections=tocLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
+if("IntersectionObserver"in window&& !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12});
+ document.querySelectorAll(".story-section,.intro-grid,.hero-product,.feature-lead,.screen-pair,.subscription-feature").forEach(node=>{node.classList.add("reveal-on-scroll");revealObserver.observe(node)});
 }
-
-function saveTheme(theme){
-  try{
-    localStorage.setItem("jowie-theme",theme);
-  }catch(error){
-    // Theme still works for the current page session.
-  }
+if("IntersectionObserver"in window){
+ const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){tocLinks.forEach(link=>{const active=link.getAttribute("href")==="#"+entry.target.id;link.classList.toggle("is-active",active);if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current")})}}),{rootMargin:"-18% 0px -68% 0px"});
+ sections.forEach(section=>activeObserver.observe(section));
 }
-
-const saved = getSavedTheme();
-
-if(saved === "dark" || saved === "light"){
-  root.dataset.theme = saved;
-}
-
-function sync(){
-  b.textContent = root.dataset.theme === "dark" ? "☀" : "☾";
-  b.setAttribute(
-    "aria-label",
-    root.dataset.theme === "dark"
-      ? "Switch to light theme"
-      : "Switch to dark theme"
-  );
-}
-
-sync();
-
-b.onclick = () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  saveTheme(root.dataset.theme);
-  sync();
-};
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
- const revealTargets=document.querySelectorAll("main>.hero,main>.hero-image,main>.hero-visual,.content>section,.next");
- const revealObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}
-  });
- },{threshold:.12});
- revealTargets.forEach((element,index)=>{element.classList.add("jowie-reveal");element.style.transitionDelay=(Math.min(index%4,3)*70)+"ms";revealObserver.observe(element)});
-}
-
-/* Scroll-aware table of contents: highlight the section nearest the reading line. */
-const tocItems=[...document.querySelectorAll(".toc a[href^='#']")];
-const tocSections=tocItems
- .map(link=>document.getElementById(decodeURIComponent(link.hash.slice(1))))
- .filter(Boolean);
-function syncActiveToc(){
- if(!tocSections.length)return;
- const readingLine=window.innerHeight*.34;
- let current=tocSections[0];
- for(const section of tocSections){
-  if(section.getBoundingClientRect().top<=readingLine)current=section;
-  else break;
- }
- if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
-  current=tocSections[tocSections.length-1];
- }
- tocItems.forEach(link=>{
-  const active=link.hash==="#"+current.id;
-  link.classList.toggle("is-active",active);
-  if(active)link.setAttribute("aria-current","location");
-  else link.removeAttribute("aria-current");
- });
-}
-let tocFramePending=false;
-window.addEventListener("scroll",()=>{
- if(tocFramePending)return;
- tocFramePending=true;
- requestAnimationFrame(()=>{syncActiveToc();tocFramePending=false});
-},{passive:true});
-window.addEventListener("resize",syncActiveToc,{passive:true});
-tocItems.forEach(link=>link.addEventListener("click",()=>window.setTimeout(syncActiveToc,80)));
-syncActiveToc();
 </script>
-
 </body>
 </html>
