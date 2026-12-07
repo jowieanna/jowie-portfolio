@@ -1,1 +1,27 @@
 body.case-posa{--bg:#F7F1ED;--surface:#FFFBF8;--surface-2:#E8D9D1;--ink:#302832;--muted:#766B72;--line:#DED2CF;--berry:#843E5B;--rose:#C77C91}html[data-theme="dark"] body.case-posa{--bg:#211C23;--surface:#302832;--surface-2:#403541;--ink:#F7F0EE;--muted:#C5B8C0;--line:#514550;--berry:#E8A6B8;--rose:#D18AA1}.case-posa .hero-image{background:linear-gradient(135deg,#E8D9D1,#D5B7BD)}html[data-theme="dark"] .case-posa .hero-image{background:linear-gradient(135deg,#403541,#503746)}
+
+/* POSA — merchant operations editorial direction */
+.case-posa .hero{position:relative;padding-top:112px}
+.case-posa .hero:after{content:"MERCHANT OPERATIONS / WEB + MOBILE";display:block;margin-top:42px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:700 9px var(--body);letter-spacing:.18em;color:var(--muted)}
+.case-posa .hero h1{max-width:850px;font-size:clamp(64px,8.8vw,116px)}
+.case-posa .hero .lede{max-width:630px}
+.case-posa .hero-image{position:relative;margin-top:22px;padding:clamp(18px,4vw,48px);background:linear-gradient(145deg,#E9D8D0 0%,#D5B5B8 100%);border-radius:4px 4px 34px 4px}
+.case-posa .hero-image:before{content:"01 / THE MERCHANT VIEW";position:absolute;top:18px;left:22px;font:700 9px var(--body);letter-spacing:.16em;color:#604A50}
+.case-posa .hero-image img{margin-top:22px;border-radius:4px;box-shadow:0 28px 65px rgba(48,40,50,.18)}
+.case-posa .content{grid-template-columns:170px minmax(0,1fr);gap:88px}
+.case-posa .toc{border-left:2px solid var(--surface-2);padding-left:18px}
+.case-posa .toc a{padding:7px 0}
+.case-posa .story section{padding-bottom:54px;margin-bottom:54px;border-bottom:1px solid var(--line)}
+.case-posa .story section:last-child{border-bottom:0}
+.case-posa .story h2{max-width:680px}
+.case-posa .screen-card{border-radius:4px 4px 20px 4px;background:var(--surface);padding:16px}
+.case-posa .screen-card figure{margin:0}
+.case-posa .screen-card img{border-radius:3px;background:#F0ECE8}
+.case-posa .screen-card figcaption{margin-top:12px;font:700 9px/1.6 var(--body);letter-spacing:.08em;color:var(--berry)}
+.case-posa .callout,.case-posa .note{border-left:3px solid var(--berry);border-radius:0 14px 14px 0;background:var(--surface-2)}
+.case-posa .next{border-top:1px solid var(--line)}
+html[data-theme="dark"] .case-posa .hero-image{background:linear-gradient(145deg,#403541,#624553)}
+html[data-theme="dark"] .case-posa .hero-image:before{color:#F7F0EE}
+html[data-theme="dark"] .case-posa .screen-card img{background:#302832}
+@media(max-width:800px){.case-posa .content{grid-template-columns:1fr;gap:26px}.case-posa .toc{border-left:0;border-top:1px solid var(--line);padding:14px 0}.case-posa .hero h1{font-size:clamp(58px,12vw,88px)}}
+@media(max-width:600px){.case-posa .hero{padding-top:76px}.case-posa .hero-image{border-radius:3px 3px 20px 3px}.case-posa .story section{padding-bottom:36px;margin-bottom:36px}}
