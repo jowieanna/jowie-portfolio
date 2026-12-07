@@ -23,15 +23,17 @@
 
 <style>
 :root{
-  --bg:#F7F2EF;
-  --surface:#FFFCFA;
-  --surface2:#F1EAE6;
+  --bg:#F5EFE8;
+  --surface:#FFFCF8;
+  --surface2:#EDE4DD;
   --ink:#29232A;
-  --muted:#756B72;
-  --line:#E5DAD9;
-  --pink:#F8BBD0;
-  --berry:#A64D70;
+  --muted:#746A70;
+  --line:#DCD0C9;
+  --pink:#F2B5CB;
+  --berry:#A74470;
   --sage:#D9E3D5;
+  --nav:rgba(245,239,232,.9);
+  --shadow:0 14px 42px rgba(45,31,39,.09);
 }
 
 [data-theme=dark]{
@@ -41,9 +43,11 @@
   --ink:#FFF7F8;
   --muted:#C6B7C0;
   --line:#514550;
-  --pink:#F8BBD0;
+  --pink:#F2B5CB;
   --berry:#F2A6C2;
   --sage:#667965;
+  --nav:rgba(41,35,42,.9);
+  --shadow:0 14px 42px rgba(0,0,0,.25);
 }
 
 *{box-sizing:border-box}
@@ -59,12 +63,13 @@ body{
   color:var(--ink);
   font-family:"Manrope",sans-serif;
   transition:background .25s,color .25s;
+  overflow-x:hidden;
 }
 
 a{color:inherit;text-decoration:none}
 
 .wrap{
-  width:min(1080px,calc(100% - 48px));
+  width:min(1180px,calc(100% - 64px));
   margin:auto;
 }
 
@@ -74,13 +79,7 @@ a{color:inherit;text-decoration:none}
   text-transform:uppercase;
 }
 
-.top{
-  height:76px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
+.top{width:min(1120px,calc(100% - 40px));height:68px;margin:18px auto 0;padding:0 23px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:999px;position:sticky;top:14px;z-index:30;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
 
 .brand{
   font:600 27px Manrope,sans-serif;
@@ -347,6 +346,11 @@ h1{
 
 @media(max-width:760px){
   .wrap{width:calc(100% - 36px)}
+  .top{width:calc(100% - 24px);height:58px;margin:10px auto 0;padding:0 15px;top:8px}
+  .brand{font-size:24px}
+  .theme{width:34px;height:34px;flex:0 0 34px}
+  .header-actions{gap:10px}
+  .back{font-size:9px}
   .hero{padding:60px 0 30px}
   .meta-grid{grid-template-columns:1fr 1fr}
   .hero-image{padding:12px;margin:25px 0 55px}
@@ -386,7 +390,7 @@ h1{
 <header class="wrap top">
   <a class="brand" href="index.html">jowie</a>
 
-  <div style="display:flex;align-items:center;gap:20px">
+  <div style="display:flex;align-items:center;gap:12px">
     <a class="back" href="index.html#work">Back to selected work</a>
     <button class="theme" id="theme" aria-label="Toggle theme">☾</button>
   </div>
