@@ -316,10 +316,19 @@ function setTheme(theme) {
     "aria-label",
     theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
   );
-  localStorage.setItem("jowie-theme", theme);
+  try {
+    localStorage.setItem("jowie-theme", theme);
+  } catch (error) {
+    // Theme remains available for the current page session.
+  }
 }
 
-const savedTheme = localStorage.getItem("jowie-theme");
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem("jowie-theme");
+} catch (error) {
+  // Fall back to the default light theme.
+}
 if (savedTheme === "dark" || savedTheme === "light") {
   setTheme(savedTheme);
 } else {
