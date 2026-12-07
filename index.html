@@ -47,14 +47,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
 .eyebrow{font-size:10px;color:var(--berry);display:flex;align-items:center;gap:10px}
 .mono,.meta{font-size:10px;color:var(--muted)}
 /* Intro */
-.splash{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;transition:opacity .55s ease,visibility .55s ease}
-.splash.is-gone{opacity:0;visibility:hidden;pointer-events:none}
-.splash-inner{width:min(760px,calc(100% - 40px));text-align:center;position:relative}
-.splash-name{font:800 clamp(68px,14vw,150px)/.88 Manrope,sans-serif;letter-spacing:-.095em;margin:0;color:var(--ink);white-space:nowrap}
-.splash-name span{display:inline-block;animation:letterIn .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*65ms)}
 @keyframes letterIn{from{opacity:0;transform:translateY(35px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-.splash-surname{font:600 clamp(18px,2.5vw,25px)/1.1 Manrope,sans-serif;letter-spacing:-.045em;color:var(--ink);margin:17px 0 8px;opacity:0;animation:fadeUp .5s .72s forwards}
-.splash-role{font-size:12px;color:var(--muted);opacity:0;animation:fadeUp .5s .9s forwards}
 @keyframes fadeUp{to{opacity:1;transform:translateY(0)}from{opacity:0;transform:translateY(10px)}}
 /* Navigation */
 .topbar{width:min(1120px,calc(100% - 40px));height:68px;margin:18px auto 0;padding:0 23px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:999px;position:sticky;top:14px;z-index:30;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
@@ -231,7 +224,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
  .contact-social{gap:18px}
  .contact-social a{font-size:9px}
  .footer{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:14px;padding:20px 0 28px}
- .splash-name{font-size:clamp(58px,16vw,100px)}
 }
 @media(max-width:390px){
  .wrap{width:calc(100% - 32px)}
@@ -244,7 +236,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
  .cap ul{grid-template-columns:1fr 1fr}
  .contact h2{font-size:clamp(40px,11vw,44px)}
  .footer{flex-direction:column}
- .splash-name{font-size:58px}
 }
 @media(max-width:340px){
  .hero h1{font-size:46px}
@@ -266,14 +257,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--berry);outline-offs
 <link rel="stylesheet" href="assets/css/homepage.css">
 </head>
 <body>
-<div class="splash" id="splash" aria-label="Portfolio introduction">
-  <div class="splash-inner">
-    <h1 class="splash-name" aria-label="Joanna"><span style="--i:0">J</span><span style="--i:1">o</span><span style="--i:2">a</span><span style="--i:3">n</span><span style="--i:4">n</span><span style="--i:5">a</span></h1>
-    <p class="splash-surname">Osigbeme</p>
-    <p class="splash-role">Product Designer</p>
-     
-  </div>
-</div>
 <header class="wrap topbar" id="top">
   <a class="brand" href="#top" aria-label="Jowie home">jowie</a>
   <nav class="nav" id="nav" aria-label="Main navigation">
@@ -346,8 +329,6 @@ const root=document.documentElement;
 const themeToggle=document.getElementById("themeToggle");
 const menuToggle=document.getElementById("menuToggle");
 const nav=document.getElementById("nav");
-const splash=document.getElementById("splash");
-if(splash){window.setTimeout(()=>{splash.classList.add("is-gone");splash.setAttribute("aria-hidden","true")},1850)}
  
 function setTheme(theme){root.dataset.theme=theme;themeToggle.textContent=theme==="dark"?"☀":"☾";themeToggle.setAttribute("aria-label",theme==="dark"?"Switch to light theme":"Switch to dark theme");try{localStorage.setItem("jowie-theme",theme)}catch(e){}}
 try{const saved=localStorage.getItem("jowie-theme");if(saved==="dark"||saved==="light")root.dataset.theme=saved}catch(e){}
