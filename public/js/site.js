@@ -57,6 +57,19 @@
   var sysChange = function () { var s = saved(); if (s !== 'dark' && s !== 'light') setTheme(mqDark.matches, false); };
   if (mqDark.addEventListener) mqDark.addEventListener('change', sysChange); else if (mqDark.addListener) mqDark.addListener(sysChange);
 
+  /* ------------------------------------------------ internal navigation hand-off (keeps the splash for fresh arrivals only) */
+  function noteInternal() {
+    var t = String(Date.now());
+    try { sessionStorage.setItem('jowie-nav', t); } catch (e) {}
+    try { window.name = (window.name || '').replace(/\s*jowie-nav:\d+/g, '') + ' jowie-nav:' + t; } catch (e) {}
+  }
+  on(d, 'click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented && !a.hasAttribute('data-vt')) return;
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (u.origin === location.origin && !(u.pathname === location.pathname && u.hash)) noteInternal();
+  }, true);
+  window.jowieGo = function (href) { noteInternal(); window.location.href = href; };
+
   /* ------------------------------------------------ copy email (D1) */
   function hopJ() {
     $$('.nav .wm, .menu .wm').forEach(function (w) { w.classList.remove('hop'); void w.getBoundingClientRect(); if (!reduce()) w.classList.add('hop'); });
@@ -208,7 +221,6 @@
       s.className = 'splash'; s.setAttribute('aria-hidden', 'true');
       s.innerHTML = '<div class="sp-sheet"></div><div class="sp-mover"><span class="lw sp-wm"><span class="l lj">ȷ<i class="dt"></i></span><span class="l">o</span><span class="l">w</span><span class="l li">ı<i class="dt"></i></span><span class="l">e</span></span></div>';
       body.appendChild(s); root.classList.add('sp-live');
-      var markSeen = function () { if (d.visibilityState === 'visible') { try { sessionStorage.setItem('jowie-splash', '1'); } catch (e) {} } };
       if (desk) desk.style.setProperty('--deal', '2.05s');
       var place = function () {
         var target = $('.nav .nav-wm .wm'), wm = $('.sp-wm', s), mover = $('.sp-mover', s);
@@ -231,18 +243,23 @@
       if (d.fonts && d.fonts.ready) d.fonts.ready.then(place);
       var finished = false, t0 = performance.now();
       var end = function () {
-        if (finished) return; finished = true; markSeen();
+        if (finished) return; finished = true;
         s.classList.add('done');
         if (desk && performance.now() - t0 < 2050) {           // deal now instead of waiting for the full splash
           desk.style.setProperty('--deal', '0s'); desk.classList.add('no-deal'); void desk.offsetWidth; desk.classList.remove('no-deal');
         }
         setTimeout(function () { s.remove(); root.classList.remove('sp', 'sp-live'); }, 220);
-        ['pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) { window.removeEventListener(ev, skip, true); });
+        ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, skip, true); });
       };
-      var skip = function () { end(); };
-      ['pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, skip, { capture: true, passive: true }); });
-      setTimeout(function () { if (!finished) markSeen(); finished = true; s.remove(); root.classList.remove('sp', 'sp-live');
-        ['pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) { window.removeEventListener(ev, skip, true); }); }, 2500);
+      // Only a person ends it early: a click/tap, wheel or key that is trusted input. A 'scroll' event is NOT a skip —
+      // browsers and preview frames fire it by themselves (scroll restoration on reload, frame resizes), which used to
+      // end the splash before anyone saw it.
+      var skip = function (e) { if (e && e.isTrusted === false) return; end(); };
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, skip, { capture: true, passive: true }); });
+      setTimeout(function () { finished = true; s.remove(); root.classList.remove('sp', 'sp-live');
+        ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, skip, true); }); }, 2500);
     }());
     if (root.classList.contains('sp') && !$('.splash')) root.classList.remove('sp');
 
@@ -479,7 +496,7 @@
     on(field, 'pointerleave', function (e) { if (e.pointerType === 'mouse') { inside = false; hot = null; showTip(null); field.classList.remove('on-exp'); kick(); } });
     on(field, 'click', function (e) {
       if (e.target.closest && e.target.closest('.lab-tip')) return;      // the label's own link handles it
-      if (hot && hot.exp) window.location.href = hot.exp.href;
+      if (hot && hot.exp) window.jowieGo(hot.exp.href);
     });
     // touch: glow follows a dragging finger; a tap on an active dot shows its label (tap the label to open)
     var start = null;

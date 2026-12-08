@@ -117,7 +117,14 @@ def head(title, desc, path, og_image=None, og_title=None, og_alt='', og_type='we
              'if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";'
              'd.classList.add("t-root","js");if(t==="dark")d.classList.add("t-dark");'
              # Splash: home only, first visit per session, never under reduced motion.
-             'if(d.getAttribute("data-page")==="home"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var seen=null;try{seen=sessionStorage.getItem("jowie-splash")}catch(e){}if(!seen)d.classList.add("sp")}}())</script>',
+             # Splash: every fresh arrival at the home page, never after a link inside the site (or Back/Forward
+             # within it), never under reduced motion. No "already seen" memory: a long-lived tab or preview frame
+             # can't use it up. An internal link click leaves a 10-second hand-off note that the next page consumes.
+             'var n=0;try{n=+sessionStorage.getItem("jowie-nav")||0;sessionStorage.removeItem("jowie-nav")}catch(e){}'
+             'var m=/jowie-nav:(\\d+)/.exec(window.name||"");if(m){n=Math.max(n,+m[1]);window.name=window.name.replace(m[0],"")}'
+             'var nt=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type;'
+             'var internal=Date.now()-n<10000||nt==="back_forward";'
+             'if(d.getAttribute("data-page")==="home"&&!internal&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("sp")}())</script>',
              '<link rel="stylesheet" href="/css/site.css?v=%s">' % CSS_V,
              '<script src="/js/site.js?v=%s" defer></script>' % JS_V]
     if preload_lead:
@@ -169,7 +176,7 @@ def live_wm(cls, eyes=False):
         j = '<i class="dt" style="left:58%"></i>'
         i = '<i class="dt" style="left:50%"></i>'
     return ('<span class="%s"><span class="l lj">ȷ%s</span><span class="l">o</span><span class="l">w</span>'
-            '<span class="l li">ı%s</span><span class="l">e</span></span>' % (cls, j, i))
+            '<span class="l li">ı%s</span><span class="l">e</span>%s</span>' % (cls, j, i, '<i class="sig-caret" aria-hidden="true"></i>' if eyes else ''))
 
 
 def footer():
@@ -557,8 +564,28 @@ def write(rel, s):
     print('wrote', rel, len(s))
 
 
+def guard(home_html):
+    """Fail the build if the approved splash could be silently lost."""
+    js = open(os.path.join(ROOT, 'public', 'js', 'site.js'), encoding='utf-8').read()
+    css = open(os.path.join(ROOT, 'public', 'css', 'site.css'), encoding='utf-8').read()
+    checks = {
+        'home marked as home': 'data-page="home"' in home_html,
+        'splash bootstrap in <head>': 'd.classList.add("sp")' in home_html and 'jowie-nav' in home_html,
+        'splash builder in site.js': "s.className = 'splash'" in js and 'sp-wm' in js,
+        'internal-link hand-off in site.js': "'jowie-nav'" in js,
+        'splash styles in site.css': '.sp-sheet' in css and '@keyframes sp-toNav' in css,
+        'no "seen" memory for the splash': 'jowie-splash' not in home_html and 'jowie-splash' not in js,
+        'automatic scroll never skips the splash': "'keydown', 'scroll']" not in js,
+    }
+    bad = [k for k, ok in checks.items() if not ok]
+    if bad:
+        raise SystemExit('splash guard failed: ' + ', '.join(bad))
+
+
 if __name__ == '__main__':
-    write('index.html', home())
+    h = home()
+    guard(h)
+    write('index.html', h)
     for p in PROJECTS:
         write('work/%s.html' % p['slug'], case_study(p))
     write('lab.html', lab_page())

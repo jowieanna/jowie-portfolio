@@ -64,6 +64,24 @@ An intentional, scoped expansion beyond v1.2. Everything else in v1.2 is unchang
 - **Empty state:** while there are no published experiments, `/lab` shows "The Lab is warming up", "Something interesting is taking shape.", the supporting text, the categories "on the workbench" and "Come back soon. The interesting stuff is on its way." A slow wave keeps the grid quietly alive. It changes to the collection automatically with the first published entry.
 - **Content:** `src/content/lab.json`, with publishing steps in `LAB.md`. The previous temporary `/lab` → `/#lab` redirect is removed.
 
+## Splash root cause and permanent fix (8 Dec 2026)
+**Root cause (two faults working together):**
+1. The splash ended itself on any `scroll` event. Browsers and preview frames fire scroll events with no person involved — scroll restoration on reload, the viewer frame adjusting on load — so the splash could end the moment it appeared, on desktop and on phones.
+2. "Seen this session" memory (sessionStorage, and in the preview window.name) could be used up without the visitor seeing anything: by the chat's preview card loading the page, by an earlier view in the same long-lived preview frame, or by the instant self-skip above.
+
+**Fix:**
+- Only trusted input ends the splash early: a click/tap, wheel or key press. Scroll events are ignored, and the page starts at the top while the splash plays.
+- No "seen" memory. The splash plays on every fresh arrival at the home page: typed address, external link, new tab or reload. It doesn't play after a link inside the site or Back/Forward within it — an internal link leaves a 10-second hand-off note that the next page consumes, so stale state can never suppress a later visit. It never plays under reduced motion.
+- The preview now runs exactly the same logic as the real site (the preview-only override is removed).
+- Behaviour note: v1.0 said "first visit per session"; it is now "every fresh arrival, not internal navigation", so a reload replays it.
+
+**Regression protection:**
+- `src/build.py` refuses to build if the splash bootstrap, its script or styles go missing, if a "seen" memory comes back, or if scroll becomes a skip trigger again.
+- `src/tools/regression.py` is the Playwright suite (421 checks): the splash on fresh visits at desktop and 320/375/390/430, surviving an automatic scroll, no replay after internal links or Back, replay on reload, skip, cards dealt, reduced motion. Also: the mobile caret, no underlines, Get in touch, theme, active nav, /lab, gallery, lightbox, no pills, and no overflow or console errors on every page at 17 widths × 2 themes.
+
+## Mobile signature caret (8 Dec 2026)
+On touch screens a blinking caret sits right after the footer wordmark ("jowie"). It is the same blush as the eyes, the same caret as the case-study sign-off, absolutely positioned so it never shifts layout, and static under reduced motion. Desktop is unchanged (no caret, eyes follow the pointer). The footer is always on night, so the caret reads in both themes.
+
 ## QA run (local build, Chromium 1440/390 etc.)
 - **Responsive sweep:** 5 pages × 17 widths (320 … 2560, every breakpoint edge) × 2 themes — no horizontal overflow, no text under 11 px, no console errors (the 404 page logs its own expected 404).
 - **Interactions (scripted):** splash on first visit only, ended by any key; first Tab lands on "Skip to content"; theme toggle, persistence, announcement; Copy email (clipboard, "Copied ✓" 1.6 s, live region); active section Work → About → Work → Lab → none; nav clicks land on target with the dot locked; linked-sentence highlight and dimming; tap-to-light pill on touch; mobile menu open/Esc/focus return/inert page; gallery end states and counter; lightbox open, ← → Home End Esc, focus trap, inert page, focus return; rail tracking.
