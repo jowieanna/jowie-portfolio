@@ -113,7 +113,7 @@ def head(title, desc, path, og_image=None, og_title=None, og_alt='', og_type='we
              'if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";'
              'd.classList.add("t-root","js");if(t==="dark")d.classList.add("t-dark");'
              # Splash: home only, first visit per session, never under reduced motion.
-             'try{var p=location.pathname;if((p==="/"||p==="/index.html")&&!sessionStorage.getItem("jowie-splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("sp")}catch(e){}}())</script>',
+             'if(d.getAttribute("data-page")==="home"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var seen=null;try{seen=sessionStorage.getItem("jowie-splash")}catch(e){}if(!seen)d.classList.add("sp")}}())</script>',
              '<link rel="stylesheet" href="/css/site.css?v=%s">' % CSS_V,
              '<script src="/js/site.js?v=%s" defer></script>' % JS_V]
     if preload_lead:
@@ -185,12 +185,13 @@ def footer():
 
 def page(head_html, body_cls, inner, current=None, back=None):
     proj = ' data-project="%s"' % e(BY_ID[back]['name']) if back else ''
-    return ('<!doctype html>\n<html lang="en">\n<head>\n%s\n</head>\n<body class="%s"%s>\n%s\n'
+    hp = ' data-page="home"' if body_cls == 'home' else ''
+    return ('<!doctype html>\n<html lang="en"%s>\n<head>\n%s\n</head>\n<body class="%s"%s>\n%s\n'
             '<a class="skip" href="#main">Skip to content</a>\n%s\n%s\n%s\n'
             '<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>\n'
             '<p id="theme-status" class="sr-only" role="status" aria-live="polite"></p>\n'
             '<div class="cursor" aria-hidden="true"><span></span></div>\n</body>\n</html>\n'
-            % (head_html, body_cls, proj, SPRITE, nav(current, back), inner, menu_sheet(current)))
+            % (hp, head_html, body_cls, proj, SPRITE, nav(current, back), inner, menu_sheet(current)))
 
 
 # ---------------------------------------------------------------- home
@@ -324,7 +325,7 @@ def transform_sections(sec_html, slug):
         name, alt = img.group(1), img.group(2)
         cap = re.search(r'<figcaption class="cap"[^>]*>(.*?)</figcaption>', whole)
         cap_txt = html.unescape(cap.group(1)) if cap else ''
-        concept = 'class="chip"' in whole
+        concept = 'class="chip"' in whole and slug != 'work-force'  # v1.3: no Concept data tag on the Work Force case study
         n[0] += 1
         trig = lb_trigger(name, html.unescape(alt), '%s-fig%d' % (slug, n[0]), 0, cap_txt or html.unescape(alt),
                           concept=concept, img_cls='fig-img' + (' fig-narrow' if 'max-width:600px' in (img.group(3) or '') else ''))
@@ -430,7 +431,7 @@ def case_study(p):
         figs = []
         for i, ((img, alt), cap) in enumerate(zip(meta['lead_pair'], meta['lead_captions'])):
             figs.append('<figure class="lead-fig">%s<figcaption class="cap">%s</figcaption></figure>'
-                        % (lb_trigger(img, alt, 'wf-lead', i, html.unescape(re.sub('<[^>]+>', '', cap)), concept=(i == 0),
+                        % (lb_trigger(img, alt, 'wf-lead', i, html.unescape(re.sub('<[^>]+>', '', cap)), concept=False,
                                       img_cls='lead-img', loading='eager'), cap))
         lead = '<div class="lead lead-pair wrap">%s</div>' % ''.join(figs)
     else:

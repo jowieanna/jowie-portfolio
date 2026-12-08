@@ -154,7 +154,7 @@
 
   /* ------------------------------------------------ custom cursor (fine pointer only) */
   var cur = { el: $('.cursor'), x: -100, y: -100, tx: -100, ty: -100, target: null, active: false };
-  function cursorEnabled() { return mqFine.matches && window.innerWidth >= 900 && cur.el; }
+  function cursorEnabled() { return mqFine.matches && cur.el; }
   function cursorLabel(text) { if (cur.el) cur.el.firstChild.textContent = text; }
   function cursorMode(target) {
     var c = cur.el; if (!c) return;
@@ -276,7 +276,7 @@
     var names = { posa: 'POSA', aah: 'Anime After Hours', wf: 'Work Force' };
     var gutter = $('.gutter', spread), dots = gutter ? $$('.gd', gutter) : [], chip = gutter ? $('.gd-chip', gutter) : null;
     var lit = null;
-    var hoverMode = function () { return mqFine.matches && window.innerWidth >= 900; };
+    var hoverMode = function () { return mqFine.matches; };
     function placeDots() {
       if (!gutter || window.innerWidth < 900) return;
       var keys = lit === 'all' ? ['posa', 'aah', 'wf'] : (lit ? [lit] : []);

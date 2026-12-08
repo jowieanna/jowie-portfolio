@@ -213,7 +213,7 @@ h1,h2,h3,p,dl,dd,figure,blockquote,ol{margin:0}
   .intro-p{font-size:max(15px,calc(var(--cb,18)*var(--k)))}
   .avail{position:absolute;left:var(--m);right:var(--m);top:calc(var(--vy)*var(--k));margin:0;font-size:12px}
   .avail i{margin-right:12px;vertical-align:2px}
-  .stage{--W:768;--H:1080;--px:104;--py:96;--pw:560;--ph:200;--ax:48;--wx:396;--ty:716;--tw:324;--th:160;--tm:11;--cx:64;--cy:384;--cw:420;--cp:28;--cwm:58;--cb:17;--vy:990}
+  .stage{--W:768;--H:988;--px:104;--py:4;--pw:560;--ph:200;--ax:48;--wx:396;--ty:624;--tw:324;--th:160;--tm:11;--cx:64;--cy:292;--cw:420;--cp:28;--cwm:58;--cb:17;--vy:898}
   .deal{animation:deal .7s var(--ease-spring) backwards;animation-delay:var(--dd,0s)}
   .d-posa{--dd:calc(var(--deal,0s) + .05s);--fx:0;--fy:220}
   .d-aah{--dd:calc(var(--deal,0s) + .14s);--fx:330;--fy:-150}
@@ -221,10 +221,10 @@ h1,h2,h3,p,dl,dd,figure,blockquote,ol{margin:0}
 }
 @keyframes deal{from{transform:translate(calc(var(--fx)*var(--k)),calc(var(--fy)*var(--k))) scale(.86);opacity:0}}
 html:not(.js) .deal,.no-deal .deal{animation:none}
-@media (min-width:900px){.stage{--W:1024;--H:860;--px:282;--py:92;--pw:460;--ph:148;--ax:64;--wx:660;--ty:548;--tw:300;--th:150;--tm:11;--cx:322;--cy:300;--cw:380;--cp:28;--cwm:56;--cb:17;--vy:800}}
-@media (min-width:1200px){.stage{--W:1280;--H:940;--px:380;--py:92;--pw:520;--ph:160;--ax:120;--wx:830;--ty:584;--tw:330;--th:172;--tm:11;--cb:18;--cx:430;--cy:318;--cw:420;--cp:32;--cwm:62;--vy:870}}
+@media (min-width:900px){.stage{--W:1024;--H:768;--px:282;--py:0;--pw:460;--ph:148;--ax:64;--wx:660;--ty:456;--tw:300;--th:150;--tm:11;--cx:322;--cy:208;--cw:380;--cp:28;--cwm:56;--cb:17;--vy:708}}
+@media (min-width:1200px){.stage{--W:1280;--H:848;--px:380;--py:0;--pw:520;--ph:160;--ax:120;--wx:830;--ty:492;--tw:330;--th:172;--tm:11;--cb:18;--cx:430;--cy:226;--cw:420;--cp:32;--cwm:62;--vy:778}}
 @media (min-width:1366px){.stage{max-width:1440px;--W:1440;--H:908;--px:440;--py:0;--pw:560;--ph:170;--ax:168;--wx:912;--ty:520;--tw:360;--th:184;--tm:12;--cx:500;--cy:238;--cw:440;--cp:32;--cwm:68;--vy:830}}
-@media (min-width:1680px){.stage{max-width:1920px;--W:1920;--H:1080;--px:650;--py:104;--pw:620;--ph:196;--ax:300;--wx:1220;--ty:640;--tw:400;--th:212;--tm:11;--cb:19;--cx:720;--cy:352;--cw:480;--cp:32;--cwm:76;--vy:1008}}
+@media (min-width:1680px){.stage{max-width:1920px;--W:1920;--H:988;--px:650;--py:12;--pw:620;--ph:196;--ax:300;--wx:1220;--ty:548;--tw:400;--th:212;--tm:11;--cb:19;--cx:720;--cy:260;--cw:480;--cp:32;--cwm:76;--vy:916}}
 /* hover/focus straighten (fine pointer only); others drop to 55% */
 @media (hover:hover) and (pointer:fine) and (min-width:768px){
   .desk.hov .tz{opacity:.55}
@@ -243,6 +243,8 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 .about-body p{margin:0 0 18px}
 .s{transition:opacity .42s var(--ease-out),color .2s,background-size .24s var(--ease-out);background-image:linear-gradient(var(--hl),var(--hl));background-repeat:no-repeat;background-position:0 88%;background-size:0% 42%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lk{color:var(--text);text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+/* approved resting state: unlinked sentences carry the full highlighter; linked ones stay plain until lit */
+.about-body .s:not(.lk){background-size:100% 100%}
 .spread.lit .about-body .s,.spread.lit .bring{opacity:.4}
 .spread .about-body .s.on{opacity:1;background-size:100% 42%;color:var(--text)}
 .bring{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);transition:opacity .42s var(--ease-out)}
@@ -317,13 +319,12 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 @media (min-width:1366px){.spread{--sp-a:500fr;--sp-g:100fr;--sp-w:680fr}.about-body,.pj-sum{font-size:18px}.bring-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.win{aspect-ratio:600/430}.about-h{margin-bottom:32px}.about .eyebrow{margin-bottom:20px}}
 @media (min-width:1680px){.spread{--sp-a:600fr;--sp-g:120fr;--sp-w:880fr}.about-body,.pj-sum{font-size:19px}.win{aspect-ratio:800/520}}
 /* linked sentences: hover highlight with a fine pointer; dotted underline + tap pill otherwise */
-@media (hover:hover) and (pointer:fine) and (min-width:900px){
-  .lk{text-decoration:none;color:inherit}
-  .spread:not(.lit) .about-body .s{color:var(--text-3)}
-  .about-body .s:hover{color:var(--text)}
+@media (hover:hover) and (pointer:fine){
+  .lk{text-decoration:none;border-bottom:0;color:var(--text)}
+  .about-body .s:not(.lk):hover{color:var(--text)}
   .plate:hover .win img.pan{transform:translateY(var(--pan,0))}
 }
-@media (min-width:900px) and (hover:none),(min-width:900px) and (pointer:coarse){.lk{text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:4px;color:var(--text)}}
+@media (hover:none),(pointer:coarse){.lk{text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:4px;border-bottom:0;color:var(--text)}}
 
 /* =====================================================================
    HOME · Lab band
@@ -674,7 +675,7 @@ html.lb-open,html.menu-open{overflow:hidden}
 .cursor.night span{background:var(--night-accent);color:var(--night)}
 .cursor.night.arrow span{font-size:18px;padding:6px 14px}
 .cursor.hide span,.cursor.off span{opacity:0}
-@media (hover:hover) and (pointer:fine) and (min-width:900px){
+@media (hover:hover) and (pointer:fine){
   html.cur .cursor{display:block}
   html.cur body,html.cur a,html.cur button,html.cur .gal{cursor:none}
   html.cur .txt,html.cur .cs-lede,html.cur .about-body p{cursor:text}

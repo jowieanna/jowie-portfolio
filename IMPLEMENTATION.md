@@ -37,6 +37,13 @@ Redirects: `/index.html` → `/`; `/posa(.html)`, `/anime-after-hours(.html)`, `
 9. **Page transitions.** Cross-document View Transitions (`@view-transition`) give the 240 ms cross-fade and the plate-to-hero morph where supported (Chromium, Safari 18.2+). Firefox navigates normally — no extra script was added for a fallback.
 10. **Custom cursor and hover effects** run only with `(hover:hover) and (pointer:fine)`; the cursor also needs ≥ 900 px.
 
+## Review corrections (Jowie, 8 Dec 2026, from the preview)
+1. **Splash** — the home page is now detected by an attribute, not by URL path, and a browser that blocks sessionStorage still gets the splash (it can't remember the session there). Still once per session, and never under reduced motion.
+2. **Hero** — the 768, 1024, 1280 and 1920 desks sat 92 px lower than approved, so the cards and availability line fell below the fold. They now start directly under the nav, as in the approved hero.
+3. **Concept data tag** — removed from every image on the Work Force case study (lead pair, figures, lightbox) at Jowie's request. **This changes an approved decision, so it is to be recorded as a v1.3 change.** Kept for now pending confirmation: the tag on the home page and on the Work Force card in other pages' endings, and the words "Concept data" in the dashboard figure caption.
+4. **About highlight** — now matches the approved boards: unlinked sentences carry the highlighter at rest; linked sentences are plain until lit, then take the 42% highlighter.
+5. **Cursor and Selected Work hover** — the custom pink-dot cursor, the "Read the case study ↗" pill and the plate pan now run whenever a mouse is used, at any width (they were limited to 900 px and wider).
+
 ## QA run (local build, Chromium 1440/390 etc.)
 - **Responsive sweep:** 5 pages × 17 widths (320 … 2560, every breakpoint edge) × 2 themes — no horizontal overflow, no text under 11 px, no console errors (the 404 page logs its own expected 404).
 - **Interactions (scripted):** splash on first visit only, ended by any key; first Tab lands on "Skip to content"; theme toggle, persistence, announcement; Copy email (clipboard, "Copied ✓" 1.6 s, live region); active section Work → About → Work → Lab → none; nav clicks land on target with the dot locked; linked-sentence highlight and dimming; tap-to-light pill on touch; mobile menu open/Esc/focus return/inert page; gallery end states and counter; lightbox open, ← → Home End Esc, focus trap, inert page, focus return; rail tracking.

@@ -25,7 +25,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Fraunces-Variable.subset.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/InstrumentSans-Variable.subset.woff" as="font" type="font/woff" crossorigin>
-<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("jowie-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.classList.add("t-root","js");if(t==="dark")d.classList.add("t-dark");try{var p=location.pathname;if((p==="/"||p==="/index.html")&&!sessionStorage.getItem("jowie-splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("sp")}catch(e){}}())</script>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("jowie-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.classList.add("t-root","js");if(t==="dark")d.classList.add("t-dark");if(d.getAttribute("data-page")==="home"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var seen=null;try{seen=sessionStorage.getItem("jowie-splash")}catch(e){}if(!seen)d.classList.add("sp")}}())</script>
 <link rel="stylesheet" href="/css/site.css?v=1">
 <script src="/js/site.js?v=1" defer></script>
 <link rel="preload" as="image" href="/images/aah-home.avif" type="image/avif" fetchpriority="high">
