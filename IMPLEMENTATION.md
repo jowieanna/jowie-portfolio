@@ -19,7 +19,7 @@ Branch: `jowie-2-implementation`. Nothing is deployed. `main` and the live site 
 | `src/content/*.sections.html`, `*.meta.json` | Case-study copy extracted word for word from the approved boards by `src/tools/extract_case_studies.py`. |
 | `public/` | The site Vercel serves: HTML per route, `css/site.css`, `js/site.js` (12 KB gzipped), fonts, images, `og/`, icons, manifest. |
 | `src/tools/serve.py` | Local preview server mirroring `vercel.json` (clean URLs, redirects, real 404). `python3 src/tools/serve.py 8080`. |
-| `vercel.json` | `outputDirectory: public`, clean URLs, 301s from the 1.0 routes, cache headers; automatic deployments disabled for this branch. |
+| `vercel.json` | `outputDirectory: public`, clean URLs, 301s from the 1.0 routes, cache headers. Preview deployments for this branch enabled 8 Dec 2026 with Jowie's approval. |
 | `_legacy-1.0/` | Jowie 1.0 pages and original PNGs, moved, not deleted. Excluded from deployment by `.vercelignore` and the output directory. |
 
 Routes: `/`, `/work/posa`, `/work/anime-after-hours`, `/work/work-force`, `404.html` (served with HTTP 404 for unknown routes, including under `/work/`).
@@ -50,5 +50,4 @@ Redirects: `/index.html` → `/`; `/posa(.html)`, `/anime-after-hours(.html)`, `
 - Post-deployment: link-preview debuggers for the five share images; favicon / app icons in Chrome, Safari, Firefox, iOS and Android, light and dark, maskable preview; DNS, HTTPS and hosting for jowie.xyz; the 301 redirects on Vercel.
 
 ## Before merging to main
-- Remove the `git.deploymentEnabled` entry for this branch from `vercel.json` if branch previews become wanted.
 - Merging changes the Vercel output directory to `public/` — that is the production switch, and needs Jowie's explicit approval.
