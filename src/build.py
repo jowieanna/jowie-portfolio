@@ -120,8 +120,11 @@ def head(title, desc, path, og_image=None, og_title=None, og_alt='', og_type='we
              # Splash: every fresh arrival at the home page, never after a link inside the site (or Back/Forward
              # within it), never under reduced motion. No "already seen" memory: a long-lived tab or preview frame
              # can't use it up. An internal link click leaves a 10-second hand-off note that the next page consumes.
-             'var n=0;try{n=+sessionStorage.getItem("jowie-nav")||0;sessionStorage.removeItem("jowie-nav")}catch(e){}'
-             'var m=/jowie-nav:(\\d+)/.exec(window.name||"");if(m){n=Math.max(n,+m[1]);window.name=window.name.replace(m[0],"")}'
+             'var n=0,s=0;try{s=+sessionStorage.getItem("jowie-nav")||0;sessionStorage.removeItem("jowie-nav")}catch(e){}'
+             'var m=/jowie-nav:(\\d+)/.exec(window.name||"");if(m){n=+m[1];window.name=window.name.replace(m[0],"")}'
+             # window.name belongs to this tab only; sessionStorage is copied into tabs opened from it, so it only
+             # counts where window.name is unavailable (it is always set alongside it).
+             'try{if(!m&&s&&typeof window.name!=="string")n=s}catch(e){}'
              'var nt=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type;'
              'var internal=Date.now()-n<10000||nt==="back_forward";'
              'if(d.getAttribute("data-page")==="home"&&!internal&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("sp")}())</script>',

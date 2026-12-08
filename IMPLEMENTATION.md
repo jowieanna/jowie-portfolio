@@ -95,6 +95,9 @@ At normal speed the same build shows the splash at 1–2 s. So on a slow connect
 
 **Guards:** build.py checks that the splash waits for load. regression.py adds slow-load checks at 1440 and 390 (425 checks in total).
 
+## Splash rule, confirmed by Jowie (8 Dec 2026)
+Every fresh homepage document load shows the splash: first visit, reload, a new tab (typed, or a link opened in a new tab), a new session. Internal navigation in the same visit never does: a link from a case study or `/lab` back home, or Back/Forward. The internal-navigation note is kept per tab (in `window.name`), and links opened in a new tab or window don't leave one. The splash starts only once the page is loaded and painted, so slow fonts, images or network can't use it up. Only a deliberate click/tap, wheel or key press skips it.
+
 ## Mobile signature caret (8 Dec 2026)
 On touch screens a blinking caret sits right after the footer wordmark ("jowie"). It is the same blush as the eyes, the same caret as the case-study sign-off, absolutely positioned so it never shifts layout, and static under reduced motion. Desktop is unchanged (no caret, eyes follow the pointer). The footer is always on night, so the caret reads in both themes.
 

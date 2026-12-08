@@ -58,6 +58,20 @@ async def main():
             await pg.wait_for_timeout(900)
             check('cards dealt after skip @%d' % w, await pg.evaluate("[...document.querySelectorAll('.deal')].every(e=>getComputedStyle(e).opacity==='1')"))
             await c.close()
+        # Jowie's rule: every fresh homepage document load shows it; internal navigation in the same visit never does
+        c = await ctx(b, 1440); pg = await c.new_page()
+        await pg.goto(B + '/work/posa'); await pg.wait_for_timeout(300)
+        async with c.expect_page() as newtab:
+            await pg.click('.nav-wm', modifiers=['Control'])          # homepage opened in a new tab from inside the site
+        nt = await newtab.value; await nt.wait_for_load_state(); await nt.wait_for_timeout(500)
+        check('splash in a new tab opened from a link', await nt.evaluate("!!document.querySelector('.splash')"))
+        t2 = await c.new_page(); await t2.goto(B + '/'); await t2.wait_for_timeout(500)
+        check('splash in a new tab (typed address)', await t2.evaluate("!!document.querySelector('.splash')"))
+        await c.close()
+        c = await ctx(b, 1440); pg = await c.new_page(); await pg.goto(B + '/'); await pg.wait_for_timeout(500)
+        check('splash in a new browsing session', await pg.evaluate("!!document.querySelector('.splash')"))
+        await c.close()
+
         # slow connection: the splash must start only once the page has loaded, so it is still on screen afterwards
         for w, touch in [(1440, False), (390, True)]:
             c = await ctx(b, w, 844 if touch else 900, touch)

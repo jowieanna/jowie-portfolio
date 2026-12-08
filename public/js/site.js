@@ -65,6 +65,8 @@
   }
   on(d, 'click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented && !a.hasAttribute('data-vt')) return;
+    // a link opened in a new tab or window is a fresh homepage load there: no hand-off note
+    if (e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || (a.target && a.target !== '_self')) return;
     var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
     if (u.origin === location.origin && !(u.pathname === location.pathname && u.hash)) noteInternal();
   }, true);
