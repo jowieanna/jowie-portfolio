@@ -279,7 +279,8 @@
       } else {
         // Inside a host frame (the Claude preview): the host keeps the page hidden until its own loading is done
         // and sends no signal when it shows it. Start when the browser reports the frame is really on screen
-        // (Intersection Observer v2), or at the latest 1.5 s after the page has loaded.
+        // (Intersection Observer v2). That signal is reliable, so the safety cap is long (8 s after load): a short cap
+        // let the splash play unseen whenever the host took longer than that to show the page (a cold or slow open).
         var loaded = new Promise(function (res) { if (d.readyState === 'complete') res(); else on(window, 'load', res); });
         var onScreen = new Promise(function (res) {
           // Without Intersection Observer v2 (iPhone/iPad Safari and the iOS app) there is no visibility signal:
@@ -293,7 +294,7 @@
             if (en[en.length - 1].isVisible) { io.disconnect(); probe.remove(); res(); }
           }, { trackVisibility: true, delay: 100 });
           io.observe(probe);
-          loaded.then(function () { setTimeout(function () { io.disconnect(); probe.remove(); res(); }, 1500); });
+          loaded.then(function () { setTimeout(function () { io.disconnect(); probe.remove(); res(); }, 8000); });
         });
         Promise.all([tabShown, onScreen]).then(whenShown);
       }
