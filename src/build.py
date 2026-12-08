@@ -235,8 +235,8 @@ def teaser(p, cls):
     else:
         body = ('<span class="tz-img">%s%s</span><span class="tz-cap"><span class="tz-name">%s</span>'
                 '<span class="mono tz-meta">%s</span></span>' % (img, chip, e(p['name']), e(p['teaser_meta'])))
-    return ('<div class="deal %s"><a href="#%s" class="tz" data-teaser="%s" data-cursor="See %s ↓" aria-label="%s, jump to project">%s</a></div>'
-            % (cls, p['id'], p['id'], e(p['name']), e(p['name']), body))
+    return ('<div class="deal %s"><a href="#%s" class="tz" data-teaser="%s" data-cursor="See %s ↓">%s</a></div>'
+            % (cls, p['id'], p['id'], e(p['name']), body))
 
 
 ABOUT = [
@@ -450,22 +450,21 @@ def ending(p):
 
     def edge(q, side):
         lab = '← Previous' if side == 'prev' else 'Next →'
-        return ('<a href="/work/%s" class="edge edge-%s" data-edge="%s" data-cursor="%s" aria-label="%s case study: %s">'
+        return ('<a href="/work/%s" class="edge edge-%s" data-edge="%s" data-cursor="%s">'
                 '<span class="mono e-lab">%s</span><span class="e-name">%s</span><span class="mono e-desc">%s</span></a>'
-                % (q['slug'], side, side, '←' if side == 'prev' else '→', 'Previous' if side == 'prev' else 'Next',
-                   e(q['name']), lab, e(q['name']), e(q['descriptor'])))
+                % (q['slug'], side, side, '←' if side == 'prev' else '→', lab, e(q['name']), e(q['descriptor'])))
 
     def mcard(q, side):
         chip = '<span class="chip mono">Concept data</span>' if q['concept'] else ''
         lab = '← Previous' if side == 'prev' else 'Next →'
-        return ('<a href="/work/%s" class="m-card m-%s" aria-label="%s case study: %s"><span class="m-thumb">%s%s</span>'
+        return ('<a href="/work/%s" class="m-card m-%s"><span class="m-thumb">%s%s</span>'
                 '<span class="m-txt"><span class="mono m-lab">%s</span><span class="m-name">%s</span><span class="mono m-desc">%s</span></span></a>'
-                % (q['slug'], side, 'Previous' if side == 'prev' else 'Next', e(q['name']),
+                % (q['slug'], side,
                    pic(q['teaser_img'], '', 'm-img'), chip, lab, e(q['name']), e(q['descriptor'])))
 
     dots = ''.join('<i class="%s" title="%s"></i>' % ('on' if q is p else '', e(q['name'])) for q in PROJECTS)
     return ('<section class="ending t-night" aria-label="End of case study" data-ending>'
-            '<div class="e-lines"><p class="big" aria-label="Curious by nature."><span aria-hidden="true">Cur<span class="l">ı<i class="glance"></i></span>ous by nature.</span></p>'
+            '<div class="e-lines"><p class="big"><span class="sr-only">Curious by nature.</span><span aria-hidden="true">Cur<span class="l">ı<i class="glance"></i></span>ous by nature.</span></p>'
             '<p class="big">Always building.<i class="caret" aria-hidden="true"></i></p>'
             '<p class="e-thanks">Thanks for spending time with this project.</p></div>'
             '<div class="e-edges">%s%s</div>'
