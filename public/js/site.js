@@ -273,9 +273,29 @@
       var whenShown = function () { raf(function () { raf(start); }); };
       var fontsReady = (d.fonts && d.fonts.ready) ? d.fonts.ready : Promise.resolve();
       var loaded = new Promise(function (res) { if (d.readyState === 'complete') res(); else on(window, 'load', res); });
-      Promise.all([loaded, fontsReady]).then(whenShown);
+      // Loaded is not the same as seen: a host such as the Claude viewer can keep a loaded page hidden for a few more
+      // seconds. Wait until the browser reports the page is actually on screen: Intersection Observer v2 (isVisible:
+      // painted, unobscured, fully opaque) where supported, otherwise in the viewport, and the tab in front.
+      var onScreen = new Promise(function (res) {
+        if (!('IntersectionObserver' in window)) { res(); return; }
+        var v2 = 'isVisible' in IntersectionObserverEntry.prototype, done = false, intersecting = false;
+        var probe = d.createElement('i');
+        probe.setAttribute('aria-hidden', 'true');
+        probe.style.cssText = 'position:fixed;left:50%;top:50%;width:2px;height:2px;z-index:2147483646;pointer-events:none';
+        body.appendChild(probe);
+        var finish = function () { if (done) return; done = true; io.disconnect(); probe.remove(); res(); };
+        var io = new IntersectionObserver(function (en) {
+          var e = en[en.length - 1]; intersecting = e.isIntersecting;
+          if (d.visibilityState === 'visible' && (v2 ? e.isVisible : e.isIntersecting)) finish();
+        }, v2 ? { trackVisibility: true, delay: 100 } : {});
+        io.observe(probe);
+        on(d, 'visibilitychange', function () { if (d.visibilityState === 'visible' && intersecting && !v2) finish(); });
+        // never wait forever on a host that hides nothing but still reports "not visible" (e.g. a transformed frame)
+        setTimeout(function () { if (intersecting && d.visibilityState === 'visible') finish(); }, 12000);
+      });
+      Promise.all([loaded, fontsReady]).then(function () { return onScreen; }).then(whenShown);
       // A connection so slow that nothing has loaded after 7 s: drop the splash rather than hold the page back.
-      setTimeout(function () { if (!started) { started = true; root.classList.remove('sp'); } }, 7000);
+      setTimeout(function () { if (!started && d.readyState !== 'complete') { started = true; root.classList.remove('sp'); } }, 7000);
     }());
 
     /* teasers: hover dims the others; click scrolls to the project and highlights it */

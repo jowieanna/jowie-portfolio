@@ -579,7 +579,7 @@ def guard(home_html):
         'splash styles in site.css': '.sp-sheet' in css and '@keyframes sp-toNav' in css,
         'no "seen" memory for the splash': 'jowie-splash' not in home_html and 'jowie-splash' not in js,
         'automatic scroll never skips the splash': "'keydown', 'scroll']" not in js,
-        'splash waits for the page to load': "Promise.all([loaded, fontsReady]).then(whenShown)" in js,
+        'splash waits for the page to load and be on screen': "then(function () { return onScreen; }).then(whenShown)" in js and 'trackVisibility' in js,
     }
     bad = [k for k, ok in checks.items() if not ok]
     if bad:
