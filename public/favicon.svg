@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<style>.t{fill:#1E1A1F}.j{stroke:#F6F1EC}.d{fill:#F4A9C4}@media (prefers-color-scheme:dark){.t{fill:#F6F1EC}.j{stroke:#1E1A1F}.d{fill:#A3436B}}</style>
+<rect class="t" width="32" height="32" rx="7"/>
+<path class="j" d="M18.6 13.6v8c0 3.5-2.2 5.3-5.6 5" fill="none" stroke-width="3.9" stroke-linecap="round"/>
+<circle class="d" cx="18.6" cy="7.3" r="3.2"/>
+</svg>

@@ -1,0 +1,111 @@
+{
+  "site": {
+    "origin": "https://jowie.xyz",
+    "name": "Jowie",
+    "email": "joannaosigbeme@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/joanna-osigbeme",
+    "linkedin_label": "linkedin.com/in/joanna-osigbeme",
+    "linkedin_short": "joanna-osigbeme",
+    "github": "https://github.com/jowieanna",
+    "github_label": "github.com/jowieanna",
+    "github_short": "jowieanna",
+    "availability": "Open to product design opportunities · Based in Lagos, Nigeria · Open to global teams",
+    "intro": "I'm Jowie, a Product Designer who enjoys making sense of complex problems, shaping useful digital experiences and thinking beyond the interface."
+  },
+  "pages": {
+    "home": {
+      "title": "Jowie — Product Designer",
+      "og_title": "Jowie — Product Designer",
+      "description": "Jowie is a Product Designer based in Lagos, Nigeria, exploring thoughtful digital experiences, product strategy and creative technology.",
+      "path": "/",
+      "og_image": "/og/og-home.png",
+      "og_alt": "The jowie wordmark on night with two blush dots"
+    },
+    "lab": {
+      "title": "The Lab · Things I'm exploring — Jowie",
+      "description": "An experimental playground for design, visual culture and technology. Exploring graphic design, branding, motion, 3D, interactive experiences and creative code.",
+      "og_image": "/og/og-lab.png"
+    }
+  },
+  "projects": [
+    {
+      "id": "posa",
+      "slug": "posa",
+      "name": "POSA",
+      "n": 1,
+      "teaser_meta": "Product design · 2025",
+      "descriptor": "Product design · 2025",
+      "meta": "01 · Product design · 2025 · Web & mobile",
+      "title": "Helping shape a more complete business platform.",
+      "summary": "Working on an early retail management product as it grew into a broader business platform. I designed merchant workflows and interfaces for the everyday tasks involved in running a business.",
+      "tags": ["Product design", "SaaS", "Product thinking", "Design systems"],
+      "plate_img": "posa-dashboard",
+      "plate_alt": "POSA merchant dashboard",
+      "plate_pan": true,
+      "teaser_img": "posa-dashboard",
+      "teaser_alt": "POSA merchant dashboard",
+      "concept": false,
+      "page_title": "POSA · Product design case study — Jowie",
+      "og_title": "POSA · Product design case study",
+      "description": "How Jowie helped design POSA's retail management platform, from merchant workflows to web and mobile experiences.",
+      "og_image": "/og/og-posa.png",
+      "lead_img": "posa-dashboard"
+    },
+    {
+      "id": "aah",
+      "slug": "anime-after-hours",
+      "name": "Anime After Hours",
+      "n": 2,
+      "teaser_meta": "Independent product experiment",
+      "descriptor": "Independent product experiment",
+      "meta": "02 · Independent product experiment · 2026",
+      "title": "A social space for anime fans to discover, debate and play.",
+      "summary": "Exploring how anime discovery, community conversations and playful challenges can come together in one interactive experience.",
+      "tags": ["Product design", "Product thinking", "AI-assisted build", "Prototyping"],
+      "plate_img": "aah-home",
+      "plate_alt": "Anime After Hours home screen interface",
+      "plate_pan": false,
+      "teaser_img": "aah-teaser-ui",
+      "teaser_alt": "Anime After Hours home screen interface",
+      "concept": false,
+      "page_title": "Anime After Hours · Product experiment — Jowie",
+      "og_title": "Anime After Hours · Product experiment",
+      "description": "Anime After Hours — a social discovery and entertainment experience for anime fans, designed and built as an independent product experiment.",
+      "og_image": "/og/og-anime-after-hours.png",
+      "lead_img": "aah-home"
+    },
+    {
+      "id": "wf",
+      "slug": "work-force",
+      "name": "Work Force",
+      "n": 3,
+      "teaser_meta": "Workforce management system · concept",
+      "descriptor": "Workforce management system · concept",
+      "meta": "03 · Workforce management system · concept · 2025",
+      "title": "A connected workforce experience, built for real-world conditions.",
+      "summary": "Designing an interconnected workforce management experience across desktop and mobile — helping administrators oversee operations while enabling field workers to manage tasks and communicate, even in low-connectivity environments.",
+      "tags": ["Product design", "Desktop & mobile", "Low-connectivity UX", "Product thinking"],
+      "plate_img": "workforce-overview",
+      "plate_alt": "Work Force admin dashboard with concept data",
+      "plate_pan": true,
+      "teaser_img": "workforce-overview",
+      "teaser_alt": "Work Force admin dashboard with concept data",
+      "concept": true,
+      "page_title": "Work Force · Workforce management concept — Jowie",
+      "og_title": "Work Force · Workforce management concept",
+      "description": "A workforce management concept exploring how administrators and field workers can manage tasks, attendance and communication across desktop and mobile.",
+      "og_image": "/og/og-work-force.png",
+      "lead_img": "workforce-overview"
+    }
+  ],
+  "gallery": {
+    "posa": [
+      {"n": "01", "name": "Take Order", "sub": "", "cap": "", "img": "posa-take-order", "alt": "POSA Take Order screen"},
+      {"n": "02", "name": "All Products", "sub": " / managing the product catalogue", "cap": "The products area gave merchants a place to view and manage the items in their catalogue.", "img": "posa-all-products", "alt": "POSA All Products screen"},
+      {"n": "03", "name": "All Categories", "sub": " / organising products", "cap": "Categories helped merchants group their products and keep the catalogue organised.", "img": "posa-all-categories", "alt": "POSA Product Categories screen"},
+      {"n": "04", "name": "Online Shop", "sub": " / managing the digital storefront", "cap": "The online shop gave merchants a way to manage their digital storefront alongside their other business activities.", "img": "posa-online-shop", "alt": "POSA Online Shop setup screen"},
+      {"n": "05", "name": "Subscription", "sub": " / viewing plan information", "cap": "The subscription area brought plan information into the merchant dashboard, making it easier to view details about their plan.", "img": "posa-subscription", "alt": "POSA Subscription plans and pricing screen"}
+    ]
+  },
+  "lab": []
+}

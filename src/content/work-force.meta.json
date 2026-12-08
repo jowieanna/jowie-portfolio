@@ -1,0 +1,72 @@
+{
+ "eyebrow": "Selected work / Workforce management system · concept · 2025",
+ "h1": "Making workforce management work across locations.",
+ "lede": "A workforce management concept for organizations with teams working across offices and field locations. I designed desktop and mobile experiences for administrators and field workers, covering workforce oversight, task management, attendance and team communication.",
+ "facts": [
+  [
+   "Role",
+   "Product Designer"
+  ],
+  [
+   "Project",
+   "Product Design Concept"
+  ],
+  [
+   "Platforms",
+   "Desktop &amp; Mobile"
+  ],
+  [
+   "Tools",
+   "Figma"
+  ],
+  [
+   "Year",
+   "2025"
+  ]
+ ],
+ "rail": [
+  [
+   "challenge",
+   "The challenge"
+  ],
+  [
+   "solution",
+   "The solution"
+  ],
+  [
+   "desktop",
+   "Admin experience"
+  ],
+  [
+   "mobile",
+   "Field experience"
+  ],
+  [
+   "communication",
+   "Communication"
+  ],
+  [
+   "decisions",
+   "Design decisions"
+  ],
+  [
+   "learnings",
+   "Key learnings"
+  ]
+ ],
+ "lead_alt": "Work Force Super Admin dashboard showing concept data",
+ "lead_pair": [
+  [
+   "workforce-overview",
+   "Work Force Super Admin dashboard showing concept data"
+  ],
+  [
+   "workforce-mobile",
+   "Work Force field worker task view and communication screens"
+  ]
+ ],
+ "lead_captions": [
+  "Super Admin Dashboard",
+  "Field Worker Experience"
+ ]
+}
