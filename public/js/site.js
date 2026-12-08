@@ -63,13 +63,10 @@
     try { sessionStorage.setItem('jowie-nav', t); } catch (e) {}
     try { window.name = (window.name || '').replace(/\s*jowie-nav:\d+/g, '') + ' jowie-nav:' + t; } catch (e) {}
   }
-  on(d, 'click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented && !a.hasAttribute('data-vt')) return;
-    // a link opened in a new tab or window is a fresh homepage load there: no hand-off note
-    if (e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || (a.target && a.target !== '_self')) return;
-    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
-    if (u.origin === location.origin && !(u.pathname === location.pathname && u.hash)) noteInternal();
-  }, true);
+  // Leaving any page except the home page leaves the note, whatever the way out (link, Back, Forward, menu, map).
+  // The home page itself never leaves one, so reloading it or opening it again always plays the splash.
+  if (!isHome) on(window, 'pagehide', noteInternal);
+  // Links from the home page to another of our pages: no splash plays there anyway, nothing to note.
   window.jowieGo = function (href) { noteInternal(); window.location.href = href; };
 
   /* ------------------------------------------------ copy email (D1) */
@@ -285,7 +282,9 @@
         // (Intersection Observer v2), or at the latest 1.5 s after the page has loaded.
         var loaded = new Promise(function (res) { if (d.readyState === 'complete') res(); else on(window, 'load', res); });
         var onScreen = new Promise(function (res) {
-          if (!('IntersectionObserver' in window) || !('isVisible' in IntersectionObserverEntry.prototype)) { res(); return; }
+          // Without Intersection Observer v2 (iPhone/iPad Safari and the iOS app) there is no visibility signal:
+          // wait for the page to load, then 1.5 s for the host to show it — never start straight away.
+          if (!('IntersectionObserver' in window) || !('isVisible' in IntersectionObserverEntry.prototype)) { loaded.then(function () { setTimeout(res, 1500); }); return; }
           var probe = d.createElement('i');
           probe.setAttribute('aria-hidden', 'true');
           probe.style.cssText = 'position:fixed;left:50%;top:50%;width:2px;height:2px;z-index:2147483646;pointer-events:none';

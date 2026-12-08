@@ -87,21 +87,54 @@ async def main():
             await c.close()
         c = await ctx(b, 1440, reduced_motion='reduce'); pg = await c.new_page(); await pg.goto(B + '/'); await pg.wait_for_timeout(300)
         check('no splash under reduced motion', await pg.evaluate("!document.querySelector('.splash')"))
-        check('footer caret hidden on desktop', await pg.evaluate("getComputedStyle(document.querySelector('.sig-caret')).display==='none'"))
+        check('footer dots keep the desktop blink', await pg.evaluate("getComputedStyle(document.querySelector('.foot-wm .eye')).animationName==='none'"))  # reduced motion here
         await c.close()
 
-        # ---- mobile signature caret, underlines, pills
+        # ---- footer: no caret anywhere; the two dots blink by themselves on touch screens
         for w in PHONES:
             c = await ctx(b, w, 844, True); pg = await c.new_page(); await pg.goto(B + '/'); await pg.wait_for_timeout(300)
-            r = await pg.evaluate("""(()=>{const c=document.querySelector('.foot-wm .sig-caret'),s=getComputedStyle(c),r=c.getBoundingClientRect(),e=document.querySelector('.foot-wm .l:last-of-type').getBoundingClientRect();
-              return [s.display, s.animationName, r.width>0&&r.height>0, r.left>=e.right-1, document.documentElement.scrollWidth<=innerWidth]})()""")
-            check('caret shows and blinks @%d' % w, r[0] == 'block' and r[1] == 'sigBlink' and r[2] and r[3], r)
-            check('no overflow from caret @%d' % w, r[4])
+            r = await pg.evaluate("""(()=>{const e=[...document.querySelectorAll('.foot-wm .eye')].map(x=>getComputedStyle(x));
+              return [document.querySelectorAll('.sig-caret, .caret, .foot-wm i:not(.eye):not(.hopper):not(.pu)').length, e.map(s=>s.animationName+' '+s.animationDuration+' '+s.animationIterationCount), document.documentElement.scrollWidth<=innerWidth]})()""")
+            check('no caret after the footer wordmark @%d' % w, r[0] == 0, r)
+            check('both footer dots blink on touch @%d' % w, all(x == 'blinkTouch 3.2s infinite' for x in r[1]) and len(r[1]) == 2, r)
+            check('no overflow @%d' % w, r[2])
+            # watch a full cycle: each dot must actually close (scaleY drops) at least once within 4 s
+            closed = await pg.evaluate("""new Promise(res=>{const e=[...document.querySelectorAll('.foot-wm .eye')],seen=[false,false],t0=performance.now();
+              (function f(){e.forEach((x,i)=>{const m=new DOMMatrix(getComputedStyle(x).transform);if(m.d<0.5)seen[i]=true});
+              if(performance.now()-t0<4200)requestAnimationFrame(f);else res(seen)})()})""")
+            check('footer dots visibly close and reopen @%d' % w, all(closed), closed)
             check('no underline on About links @%d' % w, await pg.evaluate(
                 "[...document.querySelectorAll('a.lk')].every(a=>getComputedStyle(a).textDecorationLine==='none'&&getComputedStyle(a).borderBottomStyle==='none')"))
             await c.close()
+        c = await ctx(b, 1440); pg = await c.new_page(); await pg.goto(B + '/'); await pg.wait_for_timeout(300)
+        check('desktop footer dots unchanged (slow blink)', await pg.evaluate("getComputedStyle(document.querySelector('.foot-wm .eye')).animationName==='blink'"))
+        check('no caret on desktop', await pg.evaluate("document.querySelectorAll('.sig-caret').length===0"))
+        await c.close()
+        # ---- splash across repeated fresh opens, reloads, tabs and internal navigation (desktop and phone)
+        for w, touch in [(1440, False), (390, True), (375, True)]:
+            c = await ctx(b, w, 844 if touch else 900, touch)
+            shown = []
+            for k in range(5):                                        # five separate fresh opens (new tabs)
+                pg = await c.new_page(); await pg.goto(B + '/'); await pg.wait_for_timeout(250)
+                shown.append(await pg.evaluate("!!document.querySelector('.splash')")); await pg.close()
+            check('splash on 5/5 fresh opens @%d' % w, all(shown), shown)
+            pg = await c.new_page(); await pg.goto(B + '/'); await pg.wait_for_timeout(250)
+            rl = []
+            for k in range(3):
+                await pg.reload(); await pg.wait_for_timeout(250); rl.append(await pg.evaluate("!!document.querySelector('.splash')"))
+            check('splash on 3/3 reloads @%d' % w, all(rl), rl)
+            await pg.goto(B + '/work/anime-after-hours'); await pg.wait_for_timeout(200)
+            await pg.go_back(); await pg.wait_for_timeout(300)
+            check('no splash on Back from a case study @%d' % w, await pg.evaluate("!document.querySelector('.splash')"))
+            await pg.goto(B + '/lab'); await pg.wait_for_timeout(200)
+            await pg.click('.nav-wm'); await pg.wait_for_load_state(); await pg.wait_for_timeout(300)
+            check('no splash after a link home from /lab @%d' % w, await pg.evaluate("!document.querySelector('.splash')"))
+            await pg.wait_for_timeout(11000)                          # the note has expired: a reload is fresh
+            await pg.reload(); await pg.wait_for_timeout(250)
+            check('splash on reload after internal navigation @%d' % w, await pg.evaluate("!!document.querySelector('.splash')"))
+            await c.close()
         c = await ctx(b, 390, 844, True, reduced_motion='reduce'); pg = await c.new_page(); await pg.goto(B + '/')
-        check('caret static under reduced motion', await pg.evaluate("getComputedStyle(document.querySelector('.sig-caret')).animationName==='none'"))
+        check('footer dots still under reduced motion', await pg.evaluate("getComputedStyle(document.querySelector('.foot-wm .eye')).animationName==='none'"))
         await c.close()
 
         # ---- desktop interactions

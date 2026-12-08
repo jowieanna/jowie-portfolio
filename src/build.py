@@ -117,16 +117,15 @@ def head(title, desc, path, og_image=None, og_title=None, og_alt='', og_type='we
              'if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";'
              'd.classList.add("t-root","js");if(t==="dark")d.classList.add("t-dark");'
              # Splash: home only, first visit per session, never under reduced motion.
-             # Splash: every fresh arrival at the home page, never after a link inside the site (or Back/Forward
-             # within it), never under reduced motion. No "already seen" memory: a long-lived tab or preview frame
-             # can't use it up. An internal link click leaves a 10-second hand-off note that the next page consumes.
-             'var n=0,s=0;try{s=+sessionStorage.getItem("jowie-nav")||0;sessionStorage.removeItem("jowie-nav")}catch(e){}'
-             'var m=/jowie-nav:(\\d+)/.exec(window.name||"");if(m){n=+m[1];window.name=window.name.replace(m[0],"")}'
-             # window.name belongs to this tab only; sessionStorage is copied into tabs opened from it, so it only
-             # counts where window.name is unavailable (it is always set alongside it).
-             'try{if(!m&&s&&typeof window.name!=="string")n=s}catch(e){}'
+             # Splash: every fresh homepage document load (first visit, reload, new tab, reopened tab, new session).
+             # Never right after this tab was on another page of the site (a link or Back/Forward between our pages):
+             # every page leaves a short note in this tab when it is left (pagehide), and the home page skips the splash
+             # only when that note is fresh and the load is not a reload. Notes live in this tab only (window.name,
+             # sessionStorage) and expire after 10 s, so nothing can suppress a later fresh visit.
+             'var n=0;try{n=+sessionStorage.getItem("jowie-nav")||0;sessionStorage.removeItem("jowie-nav")}catch(e){}'
+             'var m=/jowie-nav:(\\d+)/.exec(window.name||"");if(m){n=Math.max(n,+m[1]);window.name=window.name.replace(m[0],"")}'
              'var nt=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type;'
-             'var internal=Date.now()-n<10000||nt==="back_forward";'
+             'var internal=nt!=="reload"&&Date.now()-n<10000;'
              'if(d.getAttribute("data-page")==="home"&&!internal&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("sp")}())</script>',
              '<link rel="stylesheet" href="/css/site.css?v=%s">' % CSS_V,
              '<script src="/js/site.js?v=%s" defer></script>' % JS_V]
@@ -179,7 +178,7 @@ def live_wm(cls, eyes=False):
         j = '<i class="dt" style="left:58%"></i>'
         i = '<i class="dt" style="left:50%"></i>'
     return ('<span class="%s"><span class="l lj">ȷ%s</span><span class="l">o</span><span class="l">w</span>'
-            '<span class="l li">ı%s</span><span class="l">e</span>%s</span>' % (cls, j, i, '<i class="sig-caret" aria-hidden="true"></i>' if eyes else ''))
+            '<span class="l li">ı%s</span><span class="l">e</span></span>' % (cls, j, i))
 
 
 def splash_template():
@@ -592,7 +591,8 @@ def guard(home_html):
         'home marked as home': 'data-page="home"' in home_html,
         'splash bootstrap in <head>': 'd.classList.add("sp")' in home_html and 'jowie-nav' in home_html,
         'splash builder in site.js': "s.className = 'splash'" in js and 'sp-wm' in js,
-        'internal-link hand-off in site.js': "'jowie-nav'" in js,
+        'internal-link hand-off in site.js': "'jowie-nav'" in js and "'pagehide'" in js,
+        'Back/Forward type alone never skips the splash': 'back_forward' not in home_html,
         'splash styles in site.css': '.sp-sheet' in css and '@keyframes sp-toNav' in css,
         'no "seen" memory for the splash': 'jowie-splash' not in home_html and 'jowie-splash' not in js,
         'automatic scroll never skips the splash': "'keydown', 'scroll']" not in js,
