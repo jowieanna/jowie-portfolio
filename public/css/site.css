@@ -678,7 +678,9 @@ html.lb-open,html.menu-open{overflow:hidden}
 }
 
 /* ---------- splash (home, first visit per session) ---------- */
-.sp body::before{content:"";position:fixed;inset:0;z-index:200;background:var(--night);animation:spFail .3s 3s forwards}
+.sp body::before{content:"";position:fixed;inset:0;z-index:200;background:var(--night);animation:spFail .3s 7.5s forwards}
+/* while the page is still loading under the cover, the cards wait; they deal in once the splash runs */
+.sp:not(.sp-live) .deal{animation:none;opacity:0}
 .sp.sp-live body::before{display:none}
 @keyframes spFail{to{opacity:0;visibility:hidden}}
 .splash{position:fixed;inset:0;z-index:200;pointer-events:none}

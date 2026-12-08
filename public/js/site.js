@@ -217,51 +217,64 @@
     /* splash: first visit per session, ≤ 2.5s, any input ends it (D5) */
     (function splash() {
       if (!root.classList.contains('sp')) { return; }
-      var s = d.createElement('div');
-      s.className = 'splash'; s.setAttribute('aria-hidden', 'true');
-      s.innerHTML = '<div class="sp-sheet"></div><div class="sp-mover"><span class="lw sp-wm"><span class="l lj">ȷ<i class="dt"></i></span><span class="l">o</span><span class="l">w</span><span class="l li">ı<i class="dt"></i></span><span class="l">e</span></span></div>';
-      body.appendChild(s); root.classList.add('sp-live');
-      if (desk) desk.style.setProperty('--deal', '2.05s');
-      var place = function () {
-        var target = $('.nav .nav-wm .wm'), wm = $('.sp-wm', s), mover = $('.sp-mover', s);
-        var jl = $('.lj', s), il = $('.li', s);
-        if (!target || !wm) return;
-        var tr = target.getBoundingClientRect(), wr = wm.getBoundingClientRect();
-        var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-        var sc = tr.height / wr.height;
-        mover.style.setProperty('--tx', (tr.left + tr.width / 2 - cx) + 'px');
-        mover.style.setProperty('--ty', (tr.top + tr.height / 2 - cy) + 'px');
-        mover.style.setProperty('--ts', sc.toFixed(4));
-        // j-dot starts above the i (it drops onto the i-dot, then hops back)
-        var jd = jl.querySelector('.dt'), id = il.querySelector('.dt');
-        var dx = id.getBoundingClientRect().left - jd.getBoundingClientRect().left;
-        wm.style.setProperty('--dx', dx + 'px');
-        $('.dt', jl).style.left = '58%'; $('.dt', il).style.left = '50%';
+      // Start only when the page can actually be seen: everything loaded (fonts and images) and painted.
+      // The splash used to start as soon as this script ran. On a slow connection the Claude viewer (and, for the
+      // fonts, the browser) only shows the page once loading has finished, so the whole splash played unseen and the
+      // visitor landed on the homepage. Until it starts, the night cover from site.css hides the page.
+      var started = false;
+      var start = function () {
+        if (started) return; started = true;
+        var s = d.createElement('div');
+        s.className = 'splash'; s.setAttribute('aria-hidden', 'true');
+        s.innerHTML = '<div class="sp-sheet"></div><div class="sp-mover"><span class="lw sp-wm"><span class="l lj">ȷ<i class="dt"></i></span><span class="l">o</span><span class="l">w</span><span class="l li">ı<i class="dt"></i></span><span class="l">e</span></span></div>';
+        body.appendChild(s); root.classList.add('sp-live');
+        if (desk) desk.style.setProperty('--deal', '2.05s');
+        var place = function () {
+          var target = $('.nav .nav-wm .wm'), wm = $('.sp-wm', s), mover = $('.sp-mover', s);
+          var jl = $('.lj', s), il = $('.li', s);
+          if (!target || !wm) return;
+          var tr = target.getBoundingClientRect(), wr = wm.getBoundingClientRect();
+          var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+          var sc = tr.height / wr.height;
+          mover.style.setProperty('--tx', (tr.left + tr.width / 2 - cx) + 'px');
+          mover.style.setProperty('--ty', (tr.top + tr.height / 2 - cy) + 'px');
+          mover.style.setProperty('--ts', sc.toFixed(4));
+          // j-dot starts above the i (it drops onto the i-dot, then hops back)
+          var jd = jl.querySelector('.dt'), id = il.querySelector('.dt');
+          var dx = id.getBoundingClientRect().left - jd.getBoundingClientRect().left;
+          wm.style.setProperty('--dx', dx + 'px');
+          $('.dt', jl).style.left = '58%'; $('.dt', il).style.left = '50%';
+        };
+        $('.lj .dt', s).style.left = '58%'; $('.li .dt', s).style.left = '50%';
+        place();
+        if (d.fonts && d.fonts.ready) d.fonts.ready.then(place);
+        var finished = false, t0 = performance.now();
+        var end = function () {
+          if (finished) return; finished = true;
+          s.classList.add('done');
+          if (desk && performance.now() - t0 < 2050) {           // deal now instead of waiting for the full splash
+            desk.style.setProperty('--deal', '0s'); desk.classList.add('no-deal'); void desk.offsetWidth; desk.classList.remove('no-deal');
+          }
+          setTimeout(function () { s.remove(); root.classList.remove('sp', 'sp-live'); }, 220);
+          ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, skip, true); });
+        };
+        // Only a person ends it early: a click/tap, wheel or key that is trusted input. A 'scroll' event is NOT a skip —
+        // browsers and preview frames fire it by themselves (scroll restoration on reload, frame resizes), which used to
+        // end the splash before anyone saw it.
+        var skip = function (e) { if (e && e.isTrusted === false) return; end(); };
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+        ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, skip, { capture: true, passive: true }); });
+        setTimeout(function () { finished = true; s.remove(); root.classList.remove('sp', 'sp-live');
+          ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, skip, true); }); }, 2500);
       };
-      $('.lj .dt', s).style.left = '58%'; $('.li .dt', s).style.left = '50%';
-      place();
-      if (d.fonts && d.fonts.ready) d.fonts.ready.then(place);
-      var finished = false, t0 = performance.now();
-      var end = function () {
-        if (finished) return; finished = true;
-        s.classList.add('done');
-        if (desk && performance.now() - t0 < 2050) {           // deal now instead of waiting for the full splash
-          desk.style.setProperty('--deal', '0s'); desk.classList.add('no-deal'); void desk.offsetWidth; desk.classList.remove('no-deal');
-        }
-        setTimeout(function () { s.remove(); root.classList.remove('sp', 'sp-live'); }, 220);
-        ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, skip, true); });
-      };
-      // Only a person ends it early: a click/tap, wheel or key that is trusted input. A 'scroll' event is NOT a skip —
-      // browsers and preview frames fire it by themselves (scroll restoration on reload, frame resizes), which used to
-      // end the splash before anyone saw it.
-      var skip = function (e) { if (e && e.isTrusted === false) return; end(); };
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      window.scrollTo(0, 0);
-      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, skip, { capture: true, passive: true }); });
-      setTimeout(function () { finished = true; s.remove(); root.classList.remove('sp', 'sp-live');
-        ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, skip, true); }); }, 2500);
+      var whenShown = function () { raf(function () { raf(start); }); };
+      var fontsReady = (d.fonts && d.fonts.ready) ? d.fonts.ready : Promise.resolve();
+      var loaded = new Promise(function (res) { if (d.readyState === 'complete') res(); else on(window, 'load', res); });
+      Promise.all([loaded, fontsReady]).then(whenShown);
+      // A connection so slow that nothing has loaded after 7 s: drop the splash rather than hold the page back.
+      setTimeout(function () { if (!started) { started = true; root.classList.remove('sp'); } }, 7000);
     }());
-    if (root.classList.contains('sp') && !$('.splash')) root.classList.remove('sp');
 
     /* teasers: hover dims the others; click scrolls to the project and highlights it */
     $$('[data-teaser]').forEach(function (a) {

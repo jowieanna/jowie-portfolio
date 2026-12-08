@@ -79,6 +79,22 @@ An intentional, scoped expansion beyond v1.2. Everything else in v1.2 is unchang
 - `src/build.py` refuses to build if the splash bootstrap, its script or styles go missing, if a "seen" memory comes back, or if scroll becomes a skip trigger again.
 - `src/tools/regression.py` is the Playwright suite (421 checks): the splash on fresh visits at desktop and 320/375/390/430, surviving an automatic scroll, no replay after internal links or Back, replay on reload, skip, cards dealt, reduced motion. Also: the mobile caret, no underlines, Get in touch, theme, active nav, /lab, gallery, lightbox, no pills, and no overflow or console errors on every page at 17 widths × 2 themes.
 
+## Splash, the actual root cause (8 Dec 2026, verified in the Claude artifact viewer)
+The previous explanation (automatic scroll, "seen" memory) was real but did not account for what Jowie saw.
+**Evidence from the rendered viewer, with font delivery slowed to match a slow connection:**
+- The gate correctly decided to show the splash (257 ms).
+- The splash was mounted (450 ms).
+- Its 2.5 s timer ended it at 2958 ms.
+- The live page was not on screen until loading finished (about 3.6 s).
+
+At normal speed the same build shows the splash at 1–2 s. So on a slow connection the whole splash played before the page was visible, and the visitor landed straight on the homepage. Jowie's MiFi makes this the normal case for her.
+
+**Fix:** the splash timeline now starts only after the page has fully loaded (window `load` and `document.fonts.ready`), plus two painted frames. Until then the night cover holds the screen and the cards wait. If nothing has loaded after 7 s, the splash is dropped and the page shows. The animation, timing, wordmark, glide and card deal are unchanged; only the start moment moved.
+
+**Verified in the viewer:** with slow fonts, the cover shows at 1–4 s, the splash at 5–6 s, and the homepage with cards dealt at 7 s. At normal speed the splash shows at 1–2 s and the homepage at 3 s.
+
+**Guards:** build.py checks that the splash waits for load. regression.py adds slow-load checks at 1440 and 390 (425 checks in total).
+
 ## Mobile signature caret (8 Dec 2026)
 On touch screens a blinking caret sits right after the footer wordmark ("jowie"). It is the same blush as the eyes, the same caret as the case-study sign-off, absolutely positioned so it never shifts layout, and static under reduced motion. Desktop is unchanged (no caret, eyes follow the pointer). The footer is always on night, so the caret reads in both themes.
 

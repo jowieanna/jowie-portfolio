@@ -58,6 +58,20 @@ async def main():
             await pg.wait_for_timeout(900)
             check('cards dealt after skip @%d' % w, await pg.evaluate("[...document.querySelectorAll('.deal')].every(e=>getComputedStyle(e).opacity==='1')"))
             await c.close()
+        # slow connection: the splash must start only once the page has loaded, so it is still on screen afterwards
+        for w, touch in [(1440, False), (390, True)]:
+            c = await ctx(b, w, 844 if touch else 900, touch)
+            async def slow(route):
+                await asyncio.sleep(3); await route.continue_()
+            await c.route('**/fonts/**', slow)
+            pg = await c.new_page(); await pg.goto(B + '/', wait_until='load')
+            await pg.wait_for_timeout(600)
+            check('slow load: splash visible after load @%d' % w, await pg.evaluate(
+                "(()=>{const s=document.querySelector('.splash .sp-sheet');return !!s&&getComputedStyle(s).backgroundColor!=='rgba(0, 0, 0, 0)'&&s.getBoundingClientRect().height>0})()"))
+            await pg.wait_for_timeout(2600)
+            check('slow load: splash ends, cards dealt @%d' % w, await pg.evaluate(
+                "!document.querySelector('.splash')&&[...document.querySelectorAll('.deal')].every(e=>getComputedStyle(e).opacity==='1')"))
+            await c.close()
         c = await ctx(b, 1440, reduced_motion='reduce'); pg = await c.new_page(); await pg.goto(B + '/'); await pg.wait_for_timeout(300)
         check('no splash under reduced motion', await pg.evaluate("!document.querySelector('.splash')"))
         check('footer caret hidden on desktop', await pg.evaluate("getComputedStyle(document.querySelector('.sig-caret')).display==='none'"))
