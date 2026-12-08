@@ -240,9 +240,8 @@ def about_html():
                 k = piece[1]
                 href = '#posa' if k == 'all' else '#' + k
                 desc = ' aria-describedby="%s-name"' % k if k != 'all' else ''
-                out.append('<a href="%s" class="s lk" data-lit="%s" data-cursor="→"%s>%s</a>'
-                           '<a href="%s" class="pill-see mono" data-pill="%s" hidden>%s</a>'
-                           % (href, k, desc, e(piece[2]), PILL[k][0], k, PILL[k][1]))
+                out.append('<a href="%s" class="s lk" data-lit="%s"%s>%s</a>'
+                           % (href, k, desc, e(piece[2])))
         ps.append('<p>%s</p>' % ''.join(out))
     tags1 = ['UX & interaction design', 'Information architecture', 'User flows', 'Visual interface design',
              'Prototyping', 'Design systems', 'Responsive experiences']
@@ -279,7 +278,8 @@ def lab_band():
             '<h2 class="lab-h">Things I\'m exploring.</h2>'
             '<p class="lab-p">A multidisciplinary playground for design, visual culture and technology. Exploring graphic design, branding, motion, 3D, interactive experiences and creative code.</p>'
             '<div class="lab-line"><p>Selected Work shows what I can do. The Lab shows what I\'m curious enough to explore.</p></div></div>'
-            '<div class="lab-field fx" aria-hidden="true" data-cursor="+" data-cursor-plain><canvas></canvas></div>'
+            '<div class="lab-field fx" aria-hidden="true" data-cursor="+" data-cursor-plain><canvas></canvas>'
+            '<p class="lab-hint mono">Touch and drag across the dots</p></div>'
             '</div></section>')
 
 

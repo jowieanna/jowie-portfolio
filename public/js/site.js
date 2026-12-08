@@ -229,11 +229,13 @@
       $('.lj .dt', s).style.left = '58%'; $('.li .dt', s).style.left = '50%';
       place();
       if (d.fonts && d.fonts.ready) d.fonts.ready.then(place);
-      var finished = false;
+      var finished = false, t0 = performance.now();
       var end = function () {
         if (finished) return; finished = true;
         s.classList.add('done');
-        if (desk) { desk.style.setProperty('--deal', '0s'); desk.classList.add('no-deal'); }
+        if (desk && performance.now() - t0 < 2050) {           // deal now instead of waiting for the full splash
+          desk.style.setProperty('--deal', '0s'); desk.classList.add('no-deal'); void desk.offsetWidth; desk.classList.remove('no-deal');
+        }
         setTimeout(function () { s.remove(); root.classList.remove('sp', 'sp-live'); }, 220);
         ['pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) { window.removeEventListener(ev, skip, true); });
       };
@@ -306,33 +308,11 @@
       placeDots();
     }
     $$('a.lk', spread).forEach(function (a) {
-      var k = a.getAttribute('data-lit');
-      var pill = $('[data-pill="' + k + '"]', spread);
-      on(a, 'mouseenter', function () { if (hoverMode()) light(k); });
-      on(a, 'mouseleave', function () { if (hoverMode()) light(null); });
-      on(a, 'focus', function () { if (hoverMode() || a.matches(':focus-visible')) light(k); });
-      on(a, 'blur', function () { if (hoverMode()) light(null); });
       on(a, 'click', function (e) {
-        if (!hoverMode() && lit !== k) {          // first tap lights the sentence and reveals the pill
-          e.preventDefault(); light(k);
-          $$('[data-pill]', spread).forEach(function (p) { p.hidden = p !== pill; });
-          return;
-        }
         e.preventDefault();
-        var t = k === 'all' ? $('#work-list') : projects[k];
+        var k = a.getAttribute('data-lit'), t = k === 'all' ? $('#work-list') : projects[k];
         lockNav('work'); scrollToEl(t, false); history.replaceState(null, '', '#' + t.id);
       });
-    });
-    $$('[data-pill]', spread).forEach(function (p) {
-      on(p, 'click', function (e) {
-        e.preventDefault(); var k = p.getAttribute('data-pill');
-        var t = k === 'all' ? $('#work-list') : projects[k];
-        lockNav('work'); scrollToEl(t, false); history.replaceState(null, '', '#' + t.id);
-        p.hidden = true; light(null);
-      });
-    });
-    on(d, 'click', function (e) {
-      if (!hoverMode() && lit && !e.target.closest('.about-body')) { light(null); $$('[data-pill]', spread).forEach(function (p) { p.hidden = true; }); }
     });
     on(window, 'scroll', function () { if (lit) placeDots(); }, { passive: true });
     on(window, 'resize', placeDots);
@@ -435,7 +415,34 @@
       on(d, 'jowie:theme', function () { setTimeout(function () { colours(); kick(); draw(); }, 20); });
       on(field, 'pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = field.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; inside = true; kick(); });
       on(field, 'pointerleave', function () { inside = false; kick(); });
-      on(field, 'pointerdown', function (e) { if (e.pointerType === 'mouse' || reduce()) return; var r = field.getBoundingClientRect(); ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); kick(); });
+      // touch: the dots follow the finger while it drags, with a ripple where it lands
+      var hint = $('.lab-hint', field), demo = null;
+      function hideHint() { if (hint) hint.classList.add('gone'); demo = null; }
+      function touchAt(e) { var r = field.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; }
+      on(field, 'pointerdown', function (e) {
+        if (e.pointerType === 'mouse') return;
+        hideHint(); touchAt(e); inside = !reduce();
+        if (!reduce()) ripples.push({ x: px, y: py, t: performance.now() });
+        try { field.setPointerCapture(e.pointerId); } catch (x) {}
+        kick();
+      });
+      on(field, 'pointermove', function (e) { if (e.pointerType === 'mouse' || !inside) return; touchAt(e); kick(); });
+      var lift = function (e) { if (e.pointerType === 'mouse') return; inside = false; kick(); };
+      on(field, 'pointerup', lift); on(field, 'pointercancel', lift);
+      // first time the grid comes into view on a touch screen: one slow sweep shows it reacts
+      if (matchMedia('(hover: none), (pointer: coarse)').matches && 'IntersectionObserver' in window) {
+        var seen = new IntersectionObserver(function (en) {
+          if (!en[0].isIntersecting) return; seen.disconnect();
+          if (reduce()) return;
+          var t0 = performance.now(); demo = true;
+          (function sweep() {
+            if (!demo) return;
+            var t = (performance.now() - t0) / 1800; if (t > 1) { inside = false; demo = null; kick(); return; }
+            px = W * (0.15 + 0.7 * t); py = H * (0.5 + 0.22 * Math.sin(t * Math.PI * 2)); inside = true; kick(); raf(sweep);
+          }());
+        }, { threshold: 0.6 });
+        seen.observe(field);
+      }
     }());
   }
 

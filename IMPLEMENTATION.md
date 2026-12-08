@@ -44,6 +44,12 @@ Redirects: `/index.html` → `/`; `/posa(.html)`, `/anime-after-hours(.html)`, `
 4. **About highlight** — now matches the approved boards: unlinked sentences carry the highlighter at rest; linked sentences are plain until lit, then take the 42% highlighter.
 5. **Cursor and Selected Work hover** — the custom pink-dot cursor, the "Read the case study ↗" pill and the plate pan now run whenever a mouse is used, at any width (they were limited to 900 px and wider).
 
+## Review corrections, round 2 (Jowie, 8 Dec 2026)
+6. **Hero** — every width from 768 up now uses the approved 1440 hero composition, scaled uniformly with its text (as the baseline canvas shows it), capped at 1440 and centred. This replaces the separate 768/1024/1280/1920 desks. Below 768 the approved mobile hero is unchanged. Because the text scales too, the desk's smallest labels drop below 11 px below about 1000 px wide; that matches the approved canvas.
+7. **Deal after the splash** — the cards deal in with the approved spring (a light overshoot) as the splash lifts. If the splash is skipped early, they deal straight away instead of being cancelled.
+8. **About** — the resting pink highlight stays. Linked sentences no longer light up or dim the page on hover or tap; they are plain links that scroll to their project.
+9. **Lab on touch screens** — the dots follow a dragging finger (the grid captures the drag, so the page doesn't scroll while a finger is on it), with a ripple where the finger lands. The first time the grid comes into view on a touch screen it does one slow sweep, and a "Touch and drag across the dots" hint shows until the first touch. Under reduced motion there is no sweep and no motion.
+
 ## QA run (local build, Chromium 1440/390 etc.)
 - **Responsive sweep:** 5 pages × 17 widths (320 … 2560, every breakpoint edge) × 2 themes — no horizontal overflow, no text under 11 px, no console errors (the 404 page logs its own expected 404).
 - **Interactions (scripted):** splash on first visit only, ended by any key; first Tab lands on "Skip to content"; theme toggle, persistence, announcement; Copy email (clipboard, "Copied ✓" 1.6 s, live region); active section Work → About → Work → Lab → none; nav clicks land on target with the dot locked; linked-sentence highlight and dimming; tap-to-light pill on touch; mobile menu open/Esc/focus return/inert page; gallery end states and counter; lightbox open, ← → Home End Esc, focus trap, inert page, focus return; rail tracking.

@@ -202,18 +202,18 @@ h1,h2,h3,p,dl,dd,figure,blockquote,ol{margin:0}
   .d-posa .shot{height:calc(var(--ph)*var(--k));border-radius:calc(10*var(--k))}
   .d-aah .shot,.d-wf .shot{height:calc(var(--th)*var(--k));border-radius:calc(10*var(--k))}
   .tz-head{margin-bottom:calc(12*var(--k))}
-  .d-posa .tz-name{font-size:max(14px,calc(24*var(--k)))}
-  .d-aah .tz-name,.d-wf .tz-name{font-size:max(14px,calc(20*var(--k)))}
-  .tz-meta{font-size:max(11px,calc(var(--tm,12)*var(--k)))}
+  .d-posa .tz-name{font-size:calc(24*var(--k))}
+  .d-aah .tz-name,.d-wf .tz-name{font-size:calc(20*var(--k))}
+  .tz-meta{font-size:calc(var(--tm,12)*var(--k))}
   .tz-cap{margin-top:calc(12*var(--k))}
-  .tz-img .chip{right:calc(10*var(--k));top:calc(10*var(--k));font-size:11px}
+  .tz-img .chip{right:calc(10*var(--k));top:calc(10*var(--k));font-size:calc(11*var(--k));padding:calc(6*var(--k)) calc(10*var(--k))}
   .intro{position:absolute;left:calc(var(--cx)*var(--k));top:calc(var(--cy)*var(--k));width:calc(var(--cw)*var(--k));padding:calc(var(--cp)*var(--k));border-radius:20px;box-shadow:0 1px 0 var(--line),0 28px 60px -28px var(--shadow)}
   .intro-wm{font-size:calc(var(--cwm)*var(--k))}
-  .intro-role{margin:calc(14*var(--k)) 0 calc(18*var(--k));font-size:max(11px,calc(12*var(--k)))}
-  .intro-p{font-size:max(15px,calc(var(--cb,18)*var(--k)))}
-  .avail{position:absolute;left:var(--m);right:var(--m);top:calc(var(--vy)*var(--k));margin:0;font-size:12px}
+  .intro-role{margin:calc(14*var(--k)) 0 calc(18*var(--k));font-size:calc(12*var(--k))}
+  .intro-p{font-size:calc(var(--cb,18)*var(--k))}
+  .avail{position:absolute;left:0;right:0;top:calc(var(--vy)*var(--k));margin:0;font-size:calc(12*var(--k))}
   .avail i{margin-right:12px;vertical-align:2px}
-  .stage{--W:768;--H:988;--px:104;--py:4;--pw:560;--ph:200;--ax:48;--wx:396;--ty:624;--tw:324;--th:160;--tm:11;--cx:64;--cy:292;--cw:420;--cp:28;--cwm:58;--cb:17;--vy:898}
+  .stage{max-width:1440px;--W:1440;--H:908;--px:440;--py:0;--pw:560;--ph:170;--ax:168;--wx:912;--ty:520;--tw:360;--th:184;--tm:12;--cx:500;--cy:238;--cw:440;--cp:32;--cwm:68;--cb:18;--vy:830}
   .deal{animation:deal .7s var(--ease-spring) backwards;animation-delay:var(--dd,0s)}
   .d-posa{--dd:calc(var(--deal,0s) + .05s);--fx:0;--fy:220}
   .d-aah{--dd:calc(var(--deal,0s) + .14s);--fx:330;--fy:-150}
@@ -221,10 +221,6 @@ h1,h2,h3,p,dl,dd,figure,blockquote,ol{margin:0}
 }
 @keyframes deal{from{transform:translate(calc(var(--fx)*var(--k)),calc(var(--fy)*var(--k))) scale(.86);opacity:0}}
 html:not(.js) .deal,.no-deal .deal{animation:none}
-@media (min-width:900px){.stage{--W:1024;--H:768;--px:282;--py:0;--pw:460;--ph:148;--ax:64;--wx:660;--ty:456;--tw:300;--th:150;--tm:11;--cx:322;--cy:208;--cw:380;--cp:28;--cwm:56;--cb:17;--vy:708}}
-@media (min-width:1200px){.stage{--W:1280;--H:848;--px:380;--py:0;--pw:520;--ph:160;--ax:120;--wx:830;--ty:492;--tw:330;--th:172;--tm:11;--cb:18;--cx:430;--cy:226;--cw:420;--cp:32;--cwm:62;--vy:778}}
-@media (min-width:1366px){.stage{max-width:1440px;--W:1440;--H:908;--px:440;--py:0;--pw:560;--ph:170;--ax:168;--wx:912;--ty:520;--tw:360;--th:184;--tm:12;--cx:500;--cy:238;--cw:440;--cp:32;--cwm:68;--vy:830}}
-@media (min-width:1680px){.stage{max-width:1920px;--W:1920;--H:988;--px:650;--py:12;--pw:620;--ph:196;--ax:300;--wx:1220;--ty:548;--tw:400;--th:212;--tm:11;--cb:19;--cx:720;--cy:260;--cw:480;--cp:32;--cwm:76;--vy:916}}
 /* hover/focus straighten (fine pointer only); others drop to 55% */
 @media (hover:hover) and (pointer:fine) and (min-width:768px){
   .desk.hov .tz{opacity:.55}
@@ -724,3 +720,8 @@ html.lb-open,html.menu-open{overflow:hidden}
   .lb-swipe{flex:1 1 auto}
   .lb-chip{right:12px;top:12px}
 }
+
+/* Lab on touch screens: the grid follows a dragging finger; a hint until the first touch */
+.lab-hint{display:none;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;margin:0;padding:6px 12px;border-radius:999px;background:var(--lab-bg);text-align:center;font-size:11px;color:var(--muted);pointer-events:none;transition:opacity .4s}
+.lab-hint.gone{opacity:0}
+@media (hover:none),(pointer:coarse){.lab-field{touch-action:none;-webkit-user-select:none;user-select:none}.lab-hint{display:block}}
