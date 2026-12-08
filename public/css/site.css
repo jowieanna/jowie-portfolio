@@ -238,7 +238,7 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 .about-body{font-size:var(--body);line-height:1.6;color:var(--text-3)}
 .about-body p{margin:0 0 18px}
 .s{transition:opacity .42s var(--ease-out),color .2s,background-size .24s var(--ease-out);background-image:linear-gradient(var(--hl),var(--hl));background-repeat:no-repeat;background-position:0 88%;background-size:0% 42%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lk{color:var(--text);text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.lk{color:var(--text);text-decoration:none}
 /* approved resting state: unlinked sentences carry the full highlighter; linked ones stay plain until lit */
 .about-body .s:not(.lk){background-size:100% 100%}
 .spread.lit .about-body .s,.spread.lit .bring{opacity:.4}
@@ -275,7 +275,6 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
   .about-in{max-width:620px}
   .about-h{margin-bottom:32px}.about .eyebrow{margin-bottom:20px}
   .about-body p{margin-bottom:20px}
-  .lk{text-decoration:none;border-bottom:1.5px dotted var(--accent)}
   .bring{margin-top:48px;padding-top:32px}
   .bring-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
   .bring p{margin-bottom:14px}
@@ -320,7 +319,7 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
   .about-body .s:not(.lk):hover{color:var(--text)}
   .plate:hover .win img.pan{transform:translateY(var(--pan,0))}
 }
-@media (hover:none),(pointer:coarse){.lk{text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:4px;border-bottom:0;color:var(--text)}}
+
 
 /* =====================================================================
    HOME · Lab band

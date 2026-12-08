@@ -325,7 +325,7 @@ def transform_sections(sec_html, slug):
         name, alt = img.group(1), img.group(2)
         cap = re.search(r'<figcaption class="cap"[^>]*>(.*?)</figcaption>', whole)
         cap_txt = html.unescape(cap.group(1)) if cap else ''
-        concept = 'class="chip"' in whole and slug != 'work-force'  # v1.3: no Concept data tag on the Work Force case study
+        concept = False  # v1.3 (Jowie): no Concept data pills anywhere
         n[0] += 1
         trig = lb_trigger(name, html.unescape(alt), '%s-fig%d' % (slug, n[0]), 0, cap_txt or html.unescape(alt),
                           concept=concept, img_cls='fig-img' + (' fig-narrow' if 'max-width:600px' in (img.group(3) or '') else ''))

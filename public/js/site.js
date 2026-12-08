@@ -208,7 +208,7 @@
       s.className = 'splash'; s.setAttribute('aria-hidden', 'true');
       s.innerHTML = '<div class="sp-sheet"></div><div class="sp-mover"><span class="lw sp-wm"><span class="l lj">ȷ<i class="dt"></i></span><span class="l">o</span><span class="l">w</span><span class="l li">ı<i class="dt"></i></span><span class="l">e</span></span></div>';
       body.appendChild(s); root.classList.add('sp-live');
-      try { sessionStorage.setItem('jowie-splash', '1'); } catch (e) {}
+      var markSeen = function () { if (d.visibilityState === 'visible') { try { sessionStorage.setItem('jowie-splash', '1'); } catch (e) {} } };
       if (desk) desk.style.setProperty('--deal', '2.05s');
       var place = function () {
         var target = $('.nav .nav-wm .wm'), wm = $('.sp-wm', s), mover = $('.sp-mover', s);
@@ -231,7 +231,7 @@
       if (d.fonts && d.fonts.ready) d.fonts.ready.then(place);
       var finished = false, t0 = performance.now();
       var end = function () {
-        if (finished) return; finished = true;
+        if (finished) return; finished = true; markSeen();
         s.classList.add('done');
         if (desk && performance.now() - t0 < 2050) {           // deal now instead of waiting for the full splash
           desk.style.setProperty('--deal', '0s'); desk.classList.add('no-deal'); void desk.offsetWidth; desk.classList.remove('no-deal');
@@ -241,7 +241,7 @@
       };
       var skip = function () { end(); };
       ['pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, skip, { capture: true, passive: true }); });
-      setTimeout(function () { finished = true; s.remove(); root.classList.remove('sp', 'sp-live');
+      setTimeout(function () { if (!finished) markSeen(); finished = true; s.remove(); root.classList.remove('sp', 'sp-live');
         ['pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) { window.removeEventListener(ev, skip, true); }); }, 2500);
     }());
     if (root.classList.contains('sp') && !$('.splash')) root.classList.remove('sp');
@@ -369,7 +369,7 @@
       var field = $('.lab-field'); if (!field) return;
       var cv = $('canvas', field), ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return;
       field.classList.add('live');
-      var W, H, dpr, pts = [], px = -9999, py = -9999, inside = false, ripples = [], running = false, colText, colAccent;
+      var W, H, dpr, pts = [], px = -9999, py = -9999, inside = false, touching = false, ripples = [], running = false, colText, colAccent;
       var GAP = 32, R = 150;
       function colours() { var cs = getComputedStyle(field); colText = cs.getPropertyValue('--text').trim() || '#1E1A1F'; colAccent = cs.getPropertyValue('--accent').trim() || '#A3436B'; }
       function hexA(hex, a) {
@@ -394,7 +394,8 @@
           var p = pts[i], tx = 0, ty = 0, ts = 1, tk = 0;
           if (inside && !reduce()) {
             var dx = px - p.x, dy = py - p.y, dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < R) { var k = 1 - dist / R, m = k * 10 / (dist || 1); tx = dx * m; ty = dy * m; ts = 1 + k * 1.6; tk = k; }
+            var RR = touching ? 190 : R;
+            if (dist < RR) { var k = 1 - dist / RR, m = k * 10 / (dist || 1); tx = dx * m; ty = dy * m; ts = 1 + k * 1.6; tk = touching ? Math.min(1, k * 1.5) : k; }
           }
           for (var j = 0; j < ripples.length; j++) {
             var rp = ripples[j], age = (now - rp.t) / 900, rad = age * 260, ddx = p.x - rp.x, ddy = p.y - rp.y, dd = Math.sqrt(ddx * ddx + ddy * ddy);
@@ -414,21 +415,20 @@
       on(window, 'resize', layout);
       on(d, 'jowie:theme', function () { setTimeout(function () { colours(); kick(); draw(); }, 20); });
       on(field, 'pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = field.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; inside = true; kick(); });
-      on(field, 'pointerleave', function () { inside = false; kick(); });
-      // touch: the dots follow the finger while it drags, with a ripple where it lands
+      on(field, 'pointerleave', function (e) { if (e.pointerType === 'mouse') { inside = false; kick(); } });
+      // touch: the dots around the finger brighten and follow it continuously while it drags
       var hint = $('.lab-hint', field), demo = null;
       function hideHint() { if (hint) hint.classList.add('gone'); demo = null; }
-      function touchAt(e) { var r = field.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; }
-      on(field, 'pointerdown', function (e) {
-        if (e.pointerType === 'mouse') return;
-        hideHint(); touchAt(e); inside = !reduce();
+      function touchAt(t) { var r = field.getBoundingClientRect(); px = t.clientX - r.left; py = t.clientY - r.top; }
+      on(field, 'touchstart', function (e) {
+        e.preventDefault();                                   // the grid owns this gesture: no page scroll while dragging on it
+        hideHint(); touching = true; touchAt(e.touches[0]); inside = !reduce();
         if (!reduce()) ripples.push({ x: px, y: py, t: performance.now() });
-        try { field.setPointerCapture(e.pointerId); } catch (x) {}
         kick();
-      });
-      on(field, 'pointermove', function (e) { if (e.pointerType === 'mouse' || !inside) return; touchAt(e); kick(); });
-      var lift = function (e) { if (e.pointerType === 'mouse') return; inside = false; kick(); };
-      on(field, 'pointerup', lift); on(field, 'pointercancel', lift);
+      }, { passive: false });
+      on(field, 'touchmove', function (e) { if (!touching) return; e.preventDefault(); touchAt(e.touches[0]); inside = !reduce(); kick(); }, { passive: false });
+      var lift = function () { touching = false; inside = false; kick(); };
+      on(field, 'touchend', lift); on(field, 'touchcancel', lift);
       // first time the grid comes into view on a touch screen: one slow sweep shows it reacts
       if (matchMedia('(hover: none), (pointer: coarse)').matches && 'IntersectionObserver' in window) {
         var seen = new IntersectionObserver(function (en) {
@@ -580,7 +580,7 @@
         '<div class="lb-top"><p class="mono lb-set"><span class="lb-setname"></span><span class="lb-count"></span></p>' +
         '<div style="display:flex;align-items:center;gap:14px"><span class="mono lb-hint">Click image to zoom</span>' +
         '<button type="button" class="lbb lb-close" aria-label="Close image viewer"><span class="mono">Close</span><span aria-hidden="true">✕</span></button></div></div>' +
-        '<div class="lb-stage"><img class="lb-img" alt=""><span class="chip mono lb-chip" hidden>Concept data</span></div>' +
+        '<div class="lb-stage"><img class="lb-img" alt=""></div>' +
         '<button type="button" class="lbb lb-prev" aria-label="Previous screen">←</button>' +
         '<button type="button" class="lbb lb-next" aria-label="Next screen">→</button>' +
         '<div class="lb-band"><div class="lb-txt" aria-live="polite"><p class="mono lb-name"></p><p class="lb-cap"></p></div>' +
@@ -589,7 +589,7 @@
         '<p class="lb-swipe">Swipe to move · Pinch or double-tap to zoom · Swipe down to close</p>' +
         '<div class="lb-mnav"><button type="button" class="lbb lb-mprev" aria-label="Previous screen">←</button><button type="button" class="lbb lb-mnext" aria-label="Next screen">→</button></div></div></div>';
       body.appendChild(lb);
-      var img = $('.lb-img', lb), stage = $('.lb-stage', lb), chipEl = $('.lb-chip', lb);
+      var img = $('.lb-img', lb), stage = $('.lb-stage', lb);
       var setName = $('.lb-setname', lb), count = $('.lb-count', lb), nameEl = $('.lb-name', lb), capEl = $('.lb-cap', lb), dotsEl = $('.lb-dots', lb), hint = $('.lb-hint', lb);
       var btnPrev = [$('.lb-prev', lb), $('.lb-mprev', lb)], btnNext = [$('.lb-next', lb), $('.lb-mnext', lb)];
       var set = [], i = 0, opener = null, zoom = 1;
@@ -613,7 +613,6 @@
         img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
         img.src = '/images/' + t.getAttribute('data-lb-img') + '.webp';
         var alt = $('img', t).getAttribute('alt'); img.alt = alt;
-        chipEl.hidden = !t.hasAttribute('data-lb-concept');
         var name = t.getAttribute('data-lb-name'), sub = t.getAttribute('data-lb-sub'), cap = t.getAttribute('data-lb-cap');
         var gallery = t.getAttribute('data-lb').indexOf('gallery') > -1;
         nameEl.innerHTML = (gallery ? '<span class="acc">' + String(i + 1).padStart(2, '0') + '</span> — ' : '') + esc(name) + (sub ? '<span class="mu">' + esc(sub) + '</span>' : '');
