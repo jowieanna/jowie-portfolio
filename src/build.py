@@ -116,7 +116,7 @@ def head(title, desc, path, og_image=None, og_title=None, og_alt='', og_type='we
              '<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("jowie-theme")}catch(e){}'
              'if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";'
              'd.classList.add("t-root","js");if(t==="dark")d.classList.add("t-dark");'
-             # Splash: home only, first visit per session, never under reduced motion.
+             # Splash: every fresh home load, never internal navigation; plays under Reduce Motion too (Jowie, 8 Dec).
              # Splash: every fresh homepage document load (first visit, reload, new tab, reopened tab, new session).
              # Never right after this tab was on another page of the site (a link or Back/Forward between our pages):
              # every page leaves a short note in this tab when it is left (pagehide), and the home page skips the splash
@@ -126,7 +126,7 @@ def head(title, desc, path, og_image=None, og_title=None, og_alt='', og_type='we
              'var m=/jowie-nav:(\\d+)/.exec(window.name||"");if(m){n=Math.max(n,+m[1]);window.name=window.name.replace(m[0],"")}'
              'var nt=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type;'
              'var internal=nt!=="reload"&&Date.now()-n<10000;'
-             'if(d.getAttribute("data-page")==="home"&&!internal&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("sp")}())</script>',
+             'if(d.getAttribute("data-page")==="home"&&!internal)d.classList.add("sp")}())</script>',
              '<link rel="stylesheet" href="/css/site.css?v=%s">' % CSS_V,
              '<script src="/js/site.js?v=%s" defer></script>' % JS_V]
     if preload_lead:

@@ -86,8 +86,11 @@ async def main():
             check('slow connection: splash ends on time @%d' % w, await pg.evaluate("!document.querySelector('.splash')"))
             await c.close()
         c = await ctx(b, 1440, reduced_motion='reduce'); pg = await c.new_page(); await pg.goto(B + '/'); await pg.wait_for_timeout(300)
-        check('no splash under reduced motion', await pg.evaluate("!document.querySelector('.splash')"))
-        check('footer dots keep the desktop blink', await pg.evaluate("getComputedStyle(document.querySelector('.foot-wm .eye')).animationName==='none'"))  # reduced motion here
+        check('splash plays under Reduce Motion (desktop)', await pg.evaluate("!!document.querySelector('.splash')&&document.documentElement.classList.contains('sp')"))
+        check('desktop footer dots blink under Reduce Motion', await pg.evaluate("getComputedStyle(document.querySelector('.foot-wm .eye')).animationName==='blink'"))
+        await pg.wait_for_timeout(3200)
+        check('splash clears and the cards show under Reduce Motion', await pg.evaluate(
+            "!document.querySelector('.splash')&&!document.documentElement.classList.contains('sp')&&[...document.querySelectorAll('.deal')].every(e=>+getComputedStyle(e).opacity>0.99)"))
         await c.close()
 
         # ---- footer: no caret anywhere; the two dots blink by themselves on touch screens
@@ -134,7 +137,10 @@ async def main():
             check('splash on reload after internal navigation @%d' % w, await pg.evaluate("!!document.querySelector('.splash')"))
             await c.close()
         c = await ctx(b, 390, 844, True, reduced_motion='reduce'); pg = await c.new_page(); await pg.goto(B + '/')
-        check('footer dots still under reduced motion', await pg.evaluate("getComputedStyle(document.querySelector('.foot-wm .eye')).animationName==='none'"))
+        await pg.wait_for_timeout(300)
+        check('splash plays under Reduce Motion (phone)', await pg.evaluate("!!document.querySelector('.splash')"))
+        check('phone footer dots blink under Reduce Motion', await pg.evaluate(
+            "[...document.querySelectorAll('.foot-wm .eye')].every(x=>getComputedStyle(x).animationName==='blinkTouch')"))
         await c.close()
 
         # ---- desktop interactions

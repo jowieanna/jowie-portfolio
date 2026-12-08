@@ -370,7 +370,7 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 .foot-toast{position:absolute;left:var(--m);bottom:calc(var(--foot-wm) + 88px);margin:0;padding:10px 14px;border-radius:999px;background:var(--night-accent);color:var(--night);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
 .foot-toast.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.foot-wm .eye,.foot-wm .hopper.hop{animation:none}.foot-wm .pu{transition:none;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.foot-wm .hopper.hop{animation:none}.foot-wm .pu{transition:none;transform:none!important}}
 @media (min-width:600px){
   .foot-in{min-height:780px;padding-top:88px}
   .foot-info{gap:26px;max-width:340px}
@@ -707,7 +707,6 @@ html.lb-open,html.menu-open{overflow:hidden}
 @keyframes sp-jostle{30%{transform:translate(.06em,.03em) scale(1.4,.6)}100%{transform:none}}
 @keyframes sp-dropJ{0%{transform:translate(var(--dx),-5em)}35%{transform:translate(var(--dx),-.19em) scale(1.25,.75)}45%{transform:translate(var(--dx),-.32em)}65%{transform:translate(calc(var(--dx) * .45),-1.5em)}85%{transform:translate(0,0) scale(1.35,.65)}93%{transform:translate(0,-.05em) scale(.92,1.08)}100%{transform:none}}
 @keyframes sp-dotInk{to{background:var(--accent)}}
-@media (prefers-reduced-motion:reduce){.splash,.sp body::before{display:none!important}}
 
 /* ---------- view transitions (page transition with cross-fade fallback) ---------- */
 @view-transition{navigation:auto}
@@ -793,4 +792,3 @@ html.lb-open,html.menu-open{overflow:hidden}
   .foot-wm .eye,.foot-wm .eye-i{animation:blinkTouch 3.2s ease-in-out .8s infinite}
 }
 @keyframes blinkTouch{0%,84%,100%{transform:scaleY(1)}88%{transform:scaleY(.08)}92%{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){.foot-wm .eye,.foot-wm .eye-i{animation:none}}
