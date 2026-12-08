@@ -228,7 +228,7 @@
         if (started) return; started = true;
         var s = d.createElement('div');
         s.className = 'splash'; s.setAttribute('aria-hidden', 'true');
-        s.innerHTML = '<div class="sp-sheet"></div><div class="sp-mover"><span class="lw sp-wm"><span class="l lj">ȷ<i class="dt"></i></span><span class="l">o</span><span class="l">w</span><span class="l li">ı<i class="dt"></i></span><span class="l">e</span></span></div>';
+        s.appendChild(d.getElementById('sp-tpl').content.cloneNode(true));
         body.appendChild(s); root.classList.add('sp-live');
         if (desk) desk.style.setProperty('--deal', '2.05s');
         var place = function () {
@@ -249,8 +249,7 @@
         };
         $('.lj .dt', s).style.left = '58%'; $('.li .dt', s).style.left = '50%';
         place();
-        if (d.fonts && d.fonts.ready) d.fonts.ready.then(place);
-        var finished = false, t0 = performance.now();
+          var finished = false, t0 = performance.now();
         var end = function () {
           if (finished) return; finished = true;
           s.classList.add('done');
@@ -271,31 +270,34 @@
           ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, skip, true); }); }, 2500);
       };
       var whenShown = function () { raf(function () { raf(start); }); };
-      var fontsReady = (d.fonts && d.fonts.ready) ? d.fonts.ready : Promise.resolve();
-      var loaded = new Promise(function (res) { if (d.readyState === 'complete') res(); else on(window, 'load', res); });
-      // Loaded is not the same as seen: a host such as the Claude viewer can keep a loaded page hidden for a few more
-      // seconds. Wait until the browser reports the page is actually on screen: Intersection Observer v2 (isVisible:
-      // painted, unobscured, fully opaque) where supported, otherwise in the viewport, and the tab in front.
-      var onScreen = new Promise(function (res) {
-        if (!('IntersectionObserver' in window)) { res(); return; }
-        var v2 = 'isVisible' in IntersectionObserverEntry.prototype, done = false, intersecting = false;
-        var probe = d.createElement('i');
-        probe.setAttribute('aria-hidden', 'true');
-        probe.style.cssText = 'position:fixed;left:50%;top:50%;width:2px;height:2px;z-index:2147483646;pointer-events:none';
-        body.appendChild(probe);
-        var finish = function () { if (done) return; done = true; io.disconnect(); probe.remove(); res(); };
-        var io = new IntersectionObserver(function (en) {
-          var e = en[en.length - 1]; intersecting = e.isIntersecting;
-          if (d.visibilityState === 'visible' && (v2 ? e.isVisible : e.isIntersecting)) finish();
-        }, v2 ? { trackVisibility: true, delay: 100 } : {});
-        io.observe(probe);
-        on(d, 'visibilitychange', function () { if (d.visibilityState === 'visible' && intersecting && !v2) finish(); });
-        // never wait forever on a host that hides nothing but still reports "not visible" (e.g. a transformed frame)
-        setTimeout(function () { if (intersecting && d.visibilityState === 'visible') finish(); }, 12000);
+      var framed = false; try { framed = window.top !== window; } catch (e) { framed = true; }
+      var tabShown = new Promise(function (res) {
+        if (d.visibilityState === 'visible') res();
+        else on(d, 'visibilitychange', function () { if (d.visibilityState === 'visible') res(); });
       });
-      Promise.all([loaded, fontsReady]).then(function () { return onScreen; }).then(whenShown);
-      // A connection so slow that nothing has loaded after 7 s: drop the splash rather than hold the page back.
-      setTimeout(function () { if (!started && d.readyState !== 'complete') { started = true; root.classList.remove('sp'); } }, 7000);
+      if (!framed) {
+        // The real site: start on first paint. The splash needs no font or image, so there is nothing to wait for
+        // except the tab being in front (a tab opened in the background starts when it is brought forward).
+        tabShown.then(whenShown);
+      } else {
+        // Inside a host frame (the Claude preview): the host keeps the page hidden until its own loading is done
+        // and sends no signal when it shows it. Start when the browser reports the frame is really on screen
+        // (Intersection Observer v2), or at the latest 1.5 s after the page has loaded.
+        var loaded = new Promise(function (res) { if (d.readyState === 'complete') res(); else on(window, 'load', res); });
+        var onScreen = new Promise(function (res) {
+          if (!('IntersectionObserver' in window) || !('isVisible' in IntersectionObserverEntry.prototype)) { res(); return; }
+          var probe = d.createElement('i');
+          probe.setAttribute('aria-hidden', 'true');
+          probe.style.cssText = 'position:fixed;left:50%;top:50%;width:2px;height:2px;z-index:2147483646;pointer-events:none';
+          body.appendChild(probe);
+          var io = new IntersectionObserver(function (en) {
+            if (en[en.length - 1].isVisible) { io.disconnect(); probe.remove(); res(); }
+          }, { trackVisibility: true, delay: 100 });
+          io.observe(probe);
+          loaded.then(function () { setTimeout(function () { io.disconnect(); probe.remove(); res(); }, 1500); });
+        });
+        Promise.all([tabShown, onScreen]).then(whenShown);
+      }
     }());
 
     /* teasers: hover dims the others; click scrolls to the project and highlights it */

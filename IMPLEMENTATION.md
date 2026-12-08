@@ -95,7 +95,13 @@ At normal speed the same build shows the splash at 1–2 s. So on a slow connect
 
 **Guards:** build.py checks that the splash waits for load. regression.py adds slow-load checks at 1440 and 390 (425 checks in total).
 
-## Splash: waits until the page is on screen (8 Dec 2026)
+## Splash: starts immediately (8 Dec 2026, Jowie: "splash should start immediately one lands on the site")
+Her device reported "started at 13.7s": the on-screen check never passed in her viewer, so the 12 s fallback started it. Waiting for fonts was the other delay.
+- **No font dependency:** the splash wordmark is now the approved outline, exported per letter from the kit's own build script (`src/content/wordmark-letters.json`). It uses the same letter boxes, dots and animation as before, so nothing downloads before it can play.
+- **Real site:** the splash starts on first paint (measured: on screen within 0.2 s with fonts and images held back 4 s). A tab opened in the background starts it when brought forward.
+- **Inside a host frame (the Claude preview):** the host hides the page until its own loading is done and sends no "shown" signal. The splash starts when the browser reports the frame visible, or at the latest 1.5 s after load. The preview's review menu has a preview-only "Replay splash" button.
+
+## Splash: waits until the page is on screen (8 Dec 2026, superseded above)
 Jowie's diagnostic on her own device read "played: started 3.0s": the splash ran as soon as loading finished, but the Claude viewer was still hiding the loaded page, so it played unseen. Loaded is not the same as visible. The splash now also waits until the browser reports the page is actually on screen: Intersection Observer v2 `isVisible` (painted, unobscured, fully opaque, which also catches a host frame kept at opacity 0.001) where supported, otherwise in the viewport with the tab in front. There is a 12 s fallback for hosts that never report visible. Verified in the viewer with the frame held hidden for 5 s after load: the splash started at the reveal and played in full.
 
 ## Splash rule, confirmed by Jowie (8 Dec 2026)

@@ -182,6 +182,23 @@ def live_wm(cls, eyes=False):
             '<span class="l li">ı%s</span><span class="l">e</span>%s</span>' % (cls, j, i, '<i class="sig-caret" aria-hidden="true"></i>' if eyes else ''))
 
 
+def splash_template():
+    """The splash wordmark as five SVG letters (kit outlines, Fraunces 800 SOFT 100 WONK 1, -0.02em tracking).
+    Same letter boxes as the live type it replaces, so the approved animation applies unchanged — but nothing
+    waits for a font download, so the splash can start on first paint."""
+    W = json.load(open(os.path.join(SRC, 'content', 'wordmark-letters.json'), encoding='utf-8'))
+    up, top = W['upm'], W['line_top']
+    out = []
+    for L in W['letters']:
+        cls = 'l lj' if L['ch'] == 'ȷ' else 'l li' if L['ch'] == 'ı' else 'l'
+        dot = '<i class="dt"></i>' if L['ch'] in 'ȷı' else ''
+        out.append('<span class="%s" style="width:%.4fem"><svg viewBox="%s %s %s %s" aria-hidden="true" focusable="false">'
+                   '<path fill="currentColor" d="%s"/></svg>%s</span>'
+                   % (cls, L['box'] / up, L['x'], -top, L['box'], up, L['d'], dot))
+    return ('<template id="sp-tpl"><div class="sp-sheet"></div><div class="sp-mover"><span class="sp-wm">%s</span></div></template>'
+            % ''.join(out))
+
+
 def footer():
     return ('<footer class="foot t-night fx-bg" data-footer>'
             '<div class="foot-in wrap"><div class="foot-info fx">'
@@ -340,7 +357,7 @@ def home():
               '<span class="gd-chip mono" hidden></span></div>'
               '<section class="work" id="work-list" aria-label="Selected work"><p class="mono eyebrow fx">Selected work · 3</p>%s</section>'
               '</div>' % (about_html(), ''.join(project_unit(p) for p in PROJECTS)))
-    inner = '<main id="main" tabindex="-1">%s%s%s</main>%s' % (desk, spread, lab_band(), footer())
+    inner = '<main id="main" tabindex="-1">%s%s%s</main>%s%s' % (desk, spread, lab_band(), footer(), splash_template())
     h = head(pg['title'], pg['description'], '/', pg['og_image'], pg['og_title'], OG_ALT['home'], preload_lead='posa-dashboard')
     return page(h, 'home', inner, current='work', section_nav=True)
 
@@ -579,7 +596,8 @@ def guard(home_html):
         'splash styles in site.css': '.sp-sheet' in css and '@keyframes sp-toNav' in css,
         'no "seen" memory for the splash': 'jowie-splash' not in home_html and 'jowie-splash' not in js,
         'automatic scroll never skips the splash': "'keydown', 'scroll']" not in js,
-        'splash waits for the page to load and be on screen': "then(function () { return onScreen; }).then(whenShown)" in js and 'trackVisibility' in js,
+        'splash template in the home page': 'id="sp-tpl"' in home_html and '<svg viewBox=' in home_html.split('id="sp-tpl"')[1],
+        'splash starts on first paint on the real site': 'framed' in js and "getElementById('sp-tpl')" in js,
     }
     bad = [k for k, ok in checks.items() if not ok]
     if bad:
