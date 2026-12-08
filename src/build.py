@@ -589,4 +589,8 @@ if __name__ == '__main__':
     for p in PROJECTS:
         write('work/%s.html' % p['slug'], case_study(p))
     write('lab.html', lab_page())
+    routes = ['/', '/work/posa', '/work/anime-after-hours', '/work/work-force', '/lab']
+    write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + ''.join('  <url><loc>%s%s</loc></url>\n' % (SITE['origin'], r if r != '/' else '/') for r in routes) + '</urlset>\n')
+    write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE['origin'])
     write('404.html', not_found())
