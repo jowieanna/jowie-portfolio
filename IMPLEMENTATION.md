@@ -1,0 +1,54 @@
+# Jowie 2.0 — Implementation record
+
+Source of truth: **Approved Design Baseline v1.2** (8 Dec 2026), design manifest digest
+`1b092bc41983b981ea0487324f0f4e2a38605986ce2a65386fb05dc0e4578849`, read with Engineering Handoff v1.0
+and the v1.1/v1.2 Change Record (the addendum wins where they differ). v1.1 and v1.0 stay frozen.
+
+Branch: `jowie-2-implementation`. Nothing is deployed. `main` and the live site are untouched.
+
+## Inputs verified before use
+- 51/51 v1.2 design files match their sha256 manifest.
+- 66/66 engineering-kit assets match `asset-manifest.json` (digest `5b29359b…6f667`).
+- Fonts, wordmark path, icons, share images and image renditions are copied from the kit unchanged.
+
+## Structure
+| Path | What |
+| --- | --- |
+| `src/build.py` | Static generator, Python 3 standard library only. Run `python3 src/build.py`. |
+| `src/content/site.json` | Content collections: `site`, `projects` (exactly three, in order), `gallery`, `lab` (empty at launch). |
+| `src/content/*.sections.html`, `*.meta.json` | Case-study copy extracted word for word from the approved boards by `src/tools/extract_case_studies.py`. |
+| `public/` | The site Vercel serves: HTML per route, `css/site.css`, `js/site.js` (12 KB gzipped), fonts, images, `og/`, icons, manifest. |
+| `src/tools/serve.py` | Local preview server mirroring `vercel.json` (clean URLs, redirects, real 404). `python3 src/tools/serve.py 8080`. |
+| `vercel.json` | `outputDirectory: public`, clean URLs, 301s from the 1.0 routes, cache headers; automatic deployments disabled for this branch. |
+| `_legacy-1.0/` | Jowie 1.0 pages and original PNGs, moved, not deleted. Excluded from deployment by `.vercelignore` and the output directory. |
+
+Routes: `/`, `/work/posa`, `/work/anime-after-hours`, `/work/work-force`, `404.html` (served with HTTP 404 for unknown routes, including under `/work/`).
+Redirects: `/index.html` → `/`; `/posa(.html)`, `/anime-after-hours(.html)`, `/workforce(.html)` → their `/work/` pages (301).
+
+## Engineering decisions (no design change)
+1. **WOFF, not WOFF2.** Package installs are blocked here, so the kit's WOFF subsets ship (every current browser supports them). To switch: `pip install fonttools brotli && python3 make_webfonts.py woff2`, copy the `.woff2` files into `public/fonts/` and change the four `@font-face` URLs and two preloads. No substitute fonts were used.
+2. **Wordmark.** Static marks (nav, intro h1, menu) use the kit's verified SVG outline via one inline `<symbol>`, with the two tittles as separate circles (the j-dot hops on copy). Path coordinates are rounded to 0.1 font unit (at most 0.015 px at 300 px) to cut 7 KB per page. The splash and footer eyes animate letter by letter, which one outline can't do, so they use live type with the same font build — the kit's verification shows live type and SVG agree within 1 px / 0.6 px.
+3. **Desk compositions.** Each D8 range uses its own approved board coordinates (768, 1024, 1280, 1440, 1920), scaled to the width with container-query units. From 1440 to 1679 the 1440 desk stays at 1440 and centres. Mono labels never drop below 11 px; card body never below 15 px.
+4. **`/lab`.** No Lab page is designed and the handoff keeps it unlaunched, so `/lab` redirects temporarily (307) to `/#lab`. `og-lab.png` ships for when the page exists.
+5. **Section bar below 1200.** Implemented from the R-Breakpoints rule (section name, progress line, "Sections ▾" list) at every width below 1200, stacked under the persistent nav per N1.
+6. **Lightbox.** Gallery screens form one set; each lead image and in-text figure is its own set (Work Force's lead pair is a set of two). Single-image sets hide arrows, counter and dots. The dialog loads the WebP rendition. Below 900 the dialog stacks top bar / image / caption band so long captions never overlap the image.
+7. **`og:image:alt`.** ID-Meta specifies POSA's only; the others follow the same pattern ("… case study by Jowie: …").
+8. **Active section (N2).** The "first project title" is the first project's name row. Clicking About measures the About statement's natural position (the column is sticky).
+9. **Page transitions.** Cross-document View Transitions (`@view-transition`) give the 240 ms cross-fade and the plate-to-hero morph where supported (Chromium, Safari 18.2+). Firefox navigates normally — no extra script was added for a fallback.
+10. **Custom cursor and hover effects** run only with `(hover:hover) and (pointer:fine)`; the cursor also needs ≥ 900 px.
+
+## QA run (local build, Chromium 1440/390 etc.)
+- **Responsive sweep:** 5 pages × 17 widths (320 … 2560, every breakpoint edge) × 2 themes — no horizontal overflow, no text under 11 px, no console errors (the 404 page logs its own expected 404).
+- **Interactions (scripted):** splash on first visit only, ended by any key; first Tab lands on "Skip to content"; theme toggle, persistence, announcement; Copy email (clipboard, "Copied ✓" 1.6 s, live region); active section Work → About → Work → Lab → none; nav clicks land on target with the dot locked; linked-sentence highlight and dimming; tap-to-light pill on touch; mobile menu open/Esc/focus return/inert page; gallery end states and counter; lightbox open, ← → Home End Esc, focus trap, inert page, focus return; rail tracking.
+- **Reduced motion:** no splash, no fade-in arming. **No JavaScript:** all content visible, links work.
+- **Performance (emulated 4G, 4× CPU):** LCP 0.7–0.9 s, CLS ≤ 0.004. JS 12 KB gz, CSS 14 KB gz.
+
+## Not verified here (needs real devices / a deploy)
+- Safari and Firefox rendering (only Chromium is available in this workspace).
+- VoiceOver (iOS, macOS) and NVDA passes; real touch gestures (swipe, pinch, swipe-to-close).
+- Lighthouse scores (tool not installable here).
+- Post-deployment: link-preview debuggers for the five share images; favicon / app icons in Chrome, Safari, Firefox, iOS and Android, light and dark, maskable preview; DNS, HTTPS and hosting for jowie.xyz; the 301 redirects on Vercel.
+
+## Before merging to main
+- Remove the `git.deploymentEnabled` entry for this branch from `vercel.json` if branch previews become wanted.
+- Merging changes the Vercel output directory to `public/` — that is the production switch, and needs Jowie's explicit approval.

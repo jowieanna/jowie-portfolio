@@ -1,19 +1,9 @@
-# Jowie Portfolio — first build
+# Jowie 2.0 portfolio
 
-## Files
-- `index.html` — responsive portfolio homepage
-- `posa.html` — POSA case study page
-- `assets/` — recovered original POSA screenshots
+Static site built from the approved Design Baseline v1.2. See IMPLEMENTATION.md for decisions and QA.
 
-## Preview
-Open `index.html` in a browser. Keep the `assets` folder beside it so the POSA screenshots load.
+- Build: `python3 src/build.py` (writes `public/`)
+- Preview: `python3 src/tools/serve.py 8080` then open http://127.0.0.1:8080
+- Hosting: Vercel serves `public/` (see `vercel.json`)
 
-## Before publishing
-- Replace `hello@jowie.design` with your preferred public email if needed.
-- Add real LinkedIn / other social links when ready.
-- Review dates and project details before publishing.
-- Add One & Done Media and Sterling Bank case studies when their visuals and content are ready.
-- Add actual links/screenshots to AI-assisted builds in The Lab as they become portfolio-ready.
-- Consider setting up a custom domain and hosting after final review.
-
-This is a static HTML/CSS/JS prototype. No framework or build step is required.
+Jowie 1.0 is preserved in `_legacy-1.0/`.

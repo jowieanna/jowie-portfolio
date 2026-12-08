@@ -21,7 +21,10 @@
   }
   function scrollToEl(el, focus) {
     if (!el) return;
+    var sticky = el.closest('.about'), prev;
+    if (sticky) { prev = sticky.style.position; sticky.style.position = 'static'; } // measure the natural (unstuck) position
     var y = el.getBoundingClientRect().top + window.scrollY - navH() - 24;
+    if (sticky) sticky.style.position = prev;
     window.scrollTo({ top: Math.max(0, y), behavior: reduce() ? 'auto' : 'smooth' });
     if (focus) { if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
   }
@@ -307,7 +310,7 @@
       var pill = $('[data-pill="' + k + '"]', spread);
       on(a, 'mouseenter', function () { if (hoverMode()) light(k); });
       on(a, 'mouseleave', function () { if (hoverMode()) light(null); });
-      on(a, 'focus', function () { light(k); });
+      on(a, 'focus', function () { if (hoverMode() || a.matches(':focus-visible')) light(k); });
       on(a, 'blur', function () { if (hoverMode()) light(null); });
       on(a, 'click', function (e) {
         if (!hoverMode() && lit !== k) {          // first tap lights the sentence and reveals the pill
@@ -337,7 +340,7 @@
     /* N2 active section: reading line 30% down the space below the nav */
     (function activeSection() {
       var links = $$('.nav-links a[data-nav]'), mlinks = $$('[data-menu-link]');
-      var lab = $('#lab'), foot = $('footer.foot'), about = $('#about-col'), aboutH = $('#about'), firstTitle = $('.pj .plate');
+      var lab = $('#lab'), foot = $('footer.foot'), about = $('#about-col'), aboutH = $('#about'), firstTitle = $('.pj .pj-row');
       var current = 'work', locked = false, lockT, lastY = window.scrollY;
       function set(k) {
         if (k === current) return; current = k;
@@ -523,8 +526,8 @@
       function step() { var s = slides[0]; return s.getBoundingClientRect().width + parseFloat(getComputedStyle(gal).columnGap || 24); }
       function index() { var st = step(); return Math.max(0, Math.min(slides.length - 1, Math.round(gal.scrollLeft / st))); }
       function state() {
-        var max = gal.scrollWidth - gal.clientWidth - 2;
-        prev.setAttribute('aria-disabled', gal.scrollLeft <= 2 ? 'true' : 'false');
+        var max = gal.scrollWidth - gal.clientWidth - 8;
+        prev.setAttribute('aria-disabled', gal.scrollLeft <= 8 ? 'true' : 'false');
         next.setAttribute('aria-disabled', gal.scrollLeft >= max ? 'true' : 'false');
         var i = gal.scrollLeft >= max ? slides.length - 1 : index();
         cnt.textContent = i + 1;
