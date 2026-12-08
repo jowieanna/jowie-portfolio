@@ -39,11 +39,6 @@
       "source": "/workforce",
       "destination": "/work/work-force",
       "permanent": true
-    },
-    {
-      "source": "/lab",
-      "destination": "/#lab",
-      "permanent": false
     }
   ],
   "headers": [

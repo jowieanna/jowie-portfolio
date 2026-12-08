@@ -68,10 +68,10 @@
     announce('copy-status', 'Email address copied');
     $$('[data-copy]').forEach(function (b) {
       clearTimeout(b._ct);
-      if (b.classList.contains('nav-copy')) { b.textContent = 'Copied ✓'; b.classList.add('copied'); }
-      var lab = $('[data-copy-label]', b); if (lab) lab.textContent = 'Copied ✓';
+      if (b.classList.contains('nav-copy')) { b.textContent = 'Email copied'; b.classList.add('copied'); }
+      var lab = $('[data-copy-label]', b); if (lab) lab.textContent = 'Email copied';
       b._ct = setTimeout(function () {
-        if (b.classList.contains('nav-copy')) { b.textContent = 'Copy email'; b.classList.remove('copied'); }
+        if (b.classList.contains('nav-copy')) { b.textContent = 'Get in touch'; b.classList.remove('copied'); }
         if (lab) lab.textContent = 'Copy';
       }, 1600);
     });
@@ -355,6 +355,7 @@
       lockNav = function (k) { set(k); locked = true; clearTimeout(lockT); lockT = setTimeout(function () { locked = false; check(); }, 900); };
       links.forEach(function (a) {
         on(a, 'click', function (e) {
+          if ((a.getAttribute('href') || '').indexOf('/#') !== 0) return;   // /lab is its own page
           var k = a.getAttribute('data-nav');
           var t = k === 'about' ? aboutH : d.getElementById(k);
           if (!t) return;
@@ -364,87 +365,173 @@
       check();
     }());
 
-    /* Lab dot field: swell toward the pointer (desktop), ripple from taps (touch) */
-    (function labField() {
-      var field = $('.lab-field'); if (!field) return;
-      var cv = $('canvas', field), ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return;
-      field.classList.add('live');
-      var W, H, dpr, pts = [], px = -9999, py = -9999, inside = false, touching = false, ripples = [], running = false, colText, colAccent;
-      var GAP = 32, R = 150;
-      function colours() { var cs = getComputedStyle(field); colText = cs.getPropertyValue('--text').trim() || '#1E1A1F'; colAccent = cs.getPropertyValue('--accent').trim() || '#A3436B'; }
-      function hexA(hex, a) {
-        var m = /^#?([0-9a-f]{6})$/i.exec(hex);
-        if (!m) return hex; var n = parseInt(m[1], 16);
-        return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')';
-      }
-      function layout() {
-        var r = field.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
-        W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-        pts = [];
-        var cols = Math.floor((W - 20) / GAP) + 1, rows = Math.floor((H - 26) / GAP) + 1;
-        var ox = (W - (cols - 1) * GAP) / 2, oy = (H - (rows - 1) * GAP) / 2;
-        for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) pts.push({ x: ox + x * GAP, y: oy + y * GAP, dx: 0, dy: 0, s: 1, k: 0 });
-        draw();
-      }
-      function draw() {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-        var moving = false, now = performance.now();
-        ripples = ripples.filter(function (rp) { return now - rp.t < 900; });
-        for (var i = 0; i < pts.length; i++) {
-          var p = pts[i], tx = 0, ty = 0, ts = 1, tk = 0;
-          if (inside && !reduce()) {
-            var dx = px - p.x, dy = py - p.y, dist = Math.sqrt(dx * dx + dy * dy);
-            var RR = touching ? 190 : R;
-            if (dist < RR) { var k = 1 - dist / RR, m = k * 10 / (dist || 1); tx = dx * m; ty = dy * m; ts = 1 + k * 1.6; tk = touching ? Math.min(1, k * 1.5) : k; }
-          }
-          for (var j = 0; j < ripples.length; j++) {
-            var rp = ripples[j], age = (now - rp.t) / 900, rad = age * 260, ddx = p.x - rp.x, ddy = p.y - rp.y, dd = Math.sqrt(ddx * ddx + ddy * ddy);
-            var band = 1 - Math.min(1, Math.abs(dd - rad) / 28);
-            if (band > 0) { var f = band * (1 - age); tx += ddx / (dd || 1) * 6 * f; ty += ddy / (dd || 1) * 6 * f; ts += f * 0.9; tk = Math.max(tk, f * 0.8); }
-          }
-          var ease = 1 - Math.pow(0.0001, 1 / 26);   // settles in about 420ms at 60fps
-          p.dx += (tx - p.dx) * ease; p.dy += (ty - p.dy) * ease; p.s += (ts - p.s) * ease; p.k += (tk - p.k) * ease;
-          if (Math.abs(tx - p.dx) > .05 || Math.abs(ts - p.s) > .005) moving = true;
-          ctx.fillStyle = p.k > .55 ? colAccent : hexA(colText, .16 + p.k * .5);
-          ctx.beginPath(); ctx.arc(p.x + p.dx, p.y + p.dy, 3 * p.s, 0, 6.2832); ctx.fill();
-        }
-        if (moving || ripples.length) raf(draw); else running = false;
-      }
-      function kick() { if (!running) { running = true; raf(draw); } }
-      colours(); layout();
-      on(window, 'resize', layout);
-      on(d, 'jowie:theme', function () { setTimeout(function () { colours(); kick(); draw(); }, 20); });
-      on(field, 'pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = field.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; inside = true; kick(); });
-      on(field, 'pointerleave', function (e) { if (e.pointerType === 'mouse') { inside = false; kick(); } });
-      // touch: the dots around the finger brighten and follow it continuously while it drags
-      var hint = $('.lab-hint', field), demo = null;
-      function hideHint() { if (hint) hint.classList.add('gone'); demo = null; }
-      function touchAt(t) { var r = field.getBoundingClientRect(); px = t.clientX - r.left; py = t.clientY - r.top; }
-      on(field, 'touchstart', function (e) {
-        e.preventDefault();                                   // the grid owns this gesture: no page scroll while dragging on it
-        hideHint(); touching = true; touchAt(e.touches[0]); inside = !reduce();
-        if (!reduce()) ripples.push({ x: px, y: py, t: performance.now() });
-        kick();
-      }, { passive: false });
-      on(field, 'touchmove', function (e) { if (!touching) return; e.preventDefault(); touchAt(e.touches[0]); inside = !reduce(); kick(); }, { passive: false });
-      var lift = function () { touching = false; inside = false; kick(); };
-      on(field, 'touchend', lift); on(field, 'touchcancel', lift);
-      // first time the grid comes into view on a touch screen: one slow sweep shows it reacts
-      if (matchMedia('(hover: none), (pointer: coarse)').matches && 'IntersectionObserver' in window) {
-        var seen = new IntersectionObserver(function (en) {
-          if (!en[0].isIntersecting) return; seen.disconnect();
-          if (reduce()) return;
-          var t0 = performance.now(); demo = true;
-          (function sweep() {
-            if (!demo) return;
-            var t = (performance.now() - t0) / 1800; if (t > 1) { inside = false; demo = null; kick(); return; }
-            px = W * (0.15 + 0.7 * t); py = H * (0.5 + 0.22 * Math.sin(t * Math.PI * 2)); inside = true; kick(); raf(sweep);
-          }());
-        }, { threshold: 0.6 });
-        seen.observe(field);
-      }
-    }());
   }
+
+  /* ------------------------------------------------ Lab experiment map (home preview and /lab)
+     Every dot is the Lab's grid. Each published experiment owns one active dot: hover (mouse) or tap (touch)
+     shows its title and category, selecting it opens it. Pointer swell, touch-drag glow and ripples as before. */
+  $$('[data-lab-map]').forEach(function (field) {
+    var cv = $('canvas', field), ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return;
+    var tip = $('.lab-tip', field), data = [];
+    try { data = JSON.parse(($('.lab-data', field) || {}).textContent || '[]'); } catch (e) { data = []; }
+    var warm = field.classList.contains('lp-warm');
+    field.classList.add('live');
+    var W, H, dpr, pts = [], px = -9999, py = -9999, inside = false, touching = false, ripples = [], running = false, colText, colAccent;
+    var GAP = 32, R = 150, active = [], hot = null, shown = null, t0 = performance.now();
+    function colours() { var cs = getComputedStyle(field); colText = cs.getPropertyValue('--text').trim() || '#1E1A1F'; colAccent = cs.getPropertyValue('--accent').trim() || '#A3436B'; }
+    function hexA(hex, a) {
+      var m = /^#?([0-9a-f]{6})$/i.exec(hex); if (!m) return hex; var n = parseInt(m[1], 16);
+      return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')';
+    }
+    function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+    function layout() {
+      var r = field.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      pts = [];
+      var cols = Math.floor((W - 20) / GAP) + 1, rows = Math.floor((H - 26) / GAP) + 1;
+      var ox = (W - (cols - 1) * GAP) / 2, oy = (H - (rows - 1) * GAP) / 2;
+      for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) pts.push({ x: ox + x * GAP, y: oy + y * GAP, dx: 0, dy: 0, s: 1, k: 0, c: x, r: y, exp: null });
+      // place each experiment on its own dot: stable per slug, away from the edges, never two on one dot
+      active = [];
+      var inner = pts.filter(function (p) { return p.c > 0 && p.r > 0 && p.c < cols - 1 && p.r < rows - 1; });
+      if (!inner.length) inner = pts;
+      data.forEach(function (x) {
+        if (active.length >= inner.length) return;
+        var i = hash(x.slug) % inner.length;
+        while (inner[i].exp) i = (i + 7) % inner.length;
+        inner[i].exp = x; active.push(inner[i]);
+      });
+      draw();
+    }
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      var moving = false, now = performance.now(), calm = reduce();
+      ripples = ripples.filter(function (rp) { return now - rp.t < 900; });
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i], tx = 0, ty = 0, ts = 1, tk = 0;
+        if (inside && !calm) {
+          var dx = px - p.x, dy = py - p.y, dist = Math.sqrt(dx * dx + dy * dy), RR = touching ? 190 : R;
+          if (dist < RR) { var k = 1 - dist / RR, m = k * 10 / (dist || 1); tx = dx * m; ty = dy * m; ts = 1 + k * 1.6; tk = touching ? Math.min(1, k * 1.5) : k; }
+        }
+        for (var j = 0; j < ripples.length; j++) {
+          var rp = ripples[j], age = (now - rp.t) / 900, rad = age * 260, ddx = p.x - rp.x, ddy = p.y - rp.y, dd = Math.sqrt(ddx * ddx + ddy * ddy);
+          var band = 1 - Math.min(1, Math.abs(dd - rad) / 28);
+          if (band > 0) { var f = band * (1 - age); tx += ddx / (dd || 1) * 6 * f; ty += ddy / (dd || 1) * 6 * f; ts += f * 0.9; tk = Math.max(tk, f * 0.8); }
+        }
+        if (warm && !calm) {                        // empty Lab: a slow wave keeps the grid quietly alive
+          var w = Math.sin((p.x + p.y) / 90 - (now - t0) / 900);
+          ts += Math.max(0, w) * 0.35; tk = Math.max(tk, Math.max(0, w - 0.55) * 0.9);
+          moving = true;
+        }
+        var ease = 1 - Math.pow(0.0001, 1 / 26);
+        p.dx += (tx - p.dx) * ease; p.dy += (ty - p.dy) * ease; p.s += (ts - p.s) * ease; p.k += (tk - p.k) * ease;
+        if (Math.abs(tx - p.dx) > .05 || Math.abs(ts - p.s) > .005) moving = true;
+        if (p.exp) continue;
+        ctx.fillStyle = p.k > .55 ? colAccent : hexA(colText, .16 + p.k * .5);
+        ctx.beginPath(); ctx.arc(p.x + p.dx, p.y + p.dy, 3 * p.s, 0, 6.2832); ctx.fill();
+      }
+      // active dots: accent, a touch larger, with a slow breathing ring (still under reduced motion)
+      for (var a = 0; a < active.length; a++) {
+        var q = active[a], on = q === hot || q === shown, br = calm ? 0.5 : (Math.sin((now - t0) / 700 + a) + 1) / 2;
+        ctx.fillStyle = colAccent;
+        ctx.beginPath(); ctx.arc(q.x + q.dx, q.y + q.dy, (on ? 6 : 4.5) * Math.max(1, q.s * .8), 0, 6.2832); ctx.fill();
+        ctx.strokeStyle = hexA(colAccent.length === 7 ? colAccent : '#A3436B', on ? .6 : .18 + br * .22);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(q.x + q.dx, q.y + q.dy, on ? 13 : 9 + br * 3, 0, 6.2832); ctx.stroke();
+      }
+      if (active.length && !calm) moving = true;
+      if (moving || ripples.length) raf(draw); else running = false;
+    }
+    function kick() { if (!running) { running = true; raf(draw); } }
+    function nearest(x, y, within) {
+      var best = null, bd = within;
+      active.forEach(function (q) { var d2 = Math.hypot(q.x - x, q.y - y); if (d2 < bd) { bd = d2; best = q; } });
+      return best;
+    }
+    function showTip(q) {
+      shown = q;
+      if (!q) { tip.hidden = true; field.classList.remove('has-tip'); return; }
+      tip.innerHTML = '';
+      var a = d.createElement('a'); a.href = q.exp.href; a.className = 'lab-tip-in';
+      var c = d.createElement('span'); c.className = 'mono'; c.textContent = q.exp.category;
+      var t = d.createElement('span'); t.className = 'lab-tip-t'; t.textContent = q.exp.title;
+      var g = d.createElement('span'); g.className = 'lab-tip-go'; g.setAttribute('aria-hidden', 'true'); g.textContent = '→';
+      a.appendChild(c); a.appendChild(t); a.appendChild(g); tip.appendChild(a);
+      tip.hidden = false; field.classList.add('has-tip');
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      var left = Math.max(8, Math.min(W - tw - 8, q.x - tw / 2)), top = q.y - th - 18;
+      if (top < 8) top = q.y + 18;
+      tip.style.left = left + 'px'; tip.style.top = top + 'px';
+      kick();
+    }
+    colours(); layout();
+    on(window, 'resize', function () { layout(); showTip(null); });
+    on(d, 'jowie:theme', function () { setTimeout(function () { colours(); kick(); draw(); }, 20); });
+    // mouse: swell toward the pointer; an active dot under it shows its label, click opens it
+    on(field, 'pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = field.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; inside = true;
+      if (e.target.closest && e.target.closest('.lab-tip')) { kick(); return; }
+      var q = nearest(px, py, 16);
+      if (q !== hot) { hot = q; showTip(q); field.style.cursor = q ? 'pointer' : ''; field.classList.toggle('on-exp', !!q); }
+      kick();
+    });
+    on(field, 'pointerleave', function (e) { if (e.pointerType === 'mouse') { inside = false; hot = null; showTip(null); field.classList.remove('on-exp'); kick(); } });
+    on(field, 'click', function (e) {
+      if (e.target.closest && e.target.closest('.lab-tip')) return;      // the label's own link handles it
+      if (hot && hot.exp) window.location.href = hot.exp.href;
+    });
+    // touch: glow follows a dragging finger; a tap on an active dot shows its label (tap the label to open)
+    var start = null;
+    function touchAt(t) { var r = field.getBoundingClientRect(); px = t.clientX - r.left; py = t.clientY - r.top; }
+    on(field, 'touchstart', function (e) {
+      if (e.target.closest && e.target.closest('.lab-tip')) return;      // let the label be tapped normally
+      e.preventDefault();
+      touching = true; touchAt(e.touches[0]); inside = !reduce(); start = { x: px, y: py, t: Date.now() };
+      if (!reduce()) ripples.push({ x: px, y: py, t: performance.now() });
+      kick();
+    }, { passive: false });
+    on(field, 'touchmove', function (e) { if (!touching) return; e.preventDefault(); touchAt(e.touches[0]); inside = !reduce(); kick(); }, { passive: false });
+    var lift = function () {
+      if (touching && start && Math.hypot(px - start.x, py - start.y) < 12 && Date.now() - start.t < 500) {
+        showTip(nearest(px, py, 28));                 // a tap: show (or clear) the nearest experiment
+      }
+      touching = false; inside = false; start = null; kick();
+    };
+    on(field, 'touchend', lift); on(field, 'touchcancel', lift);
+    on(d, 'touchstart', function (e) { if (shown && !field.contains(e.target)) showTip(null); }, { passive: true });
+    on(field, 'keydown', function (e) { if (e.key === 'Escape') showTip(null); });
+    // first time the grid comes into view on a touch screen: one slow sweep shows it reacts
+    if (matchMedia('(hover: none), (pointer: coarse)').matches && 'IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return; seen.disconnect();
+        if (reduce()) return;
+        var s0 = performance.now();
+        (function sweep() {
+          if (touching) return;
+          var t = (performance.now() - s0) / 1800; if (t > 1) { inside = false; kick(); return; }
+          px = W * (0.15 + 0.7 * t); py = H * (0.5 + 0.22 * Math.sin(t * Math.PI * 2)); inside = true; kick(); raf(sweep);
+        }());
+      }, { threshold: 0.6 });
+      seen.observe(field);
+    }
+    if (warm || active.length) kick();
+  });
+
+  /* ------------------------------------------------ /lab: land on a linked experiment once fonts and layout settle */
+  if (body.classList.contains('labpage') && location.hash.length > 1) {
+    var landOn = function () { var t = d.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - navH() - 24; window.scrollTo(0, Math.max(0, y)); } };
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { raf(landOn); }); else on(window, 'load', landOn);
+  }
+
+  /* ------------------------------------------------ /lab: category filter (appears once there are 2+ categories) */
+  $$('[data-filter]').forEach(function (b) {
+    on(b, 'click', function () {
+      var f = b.getAttribute('data-filter');
+      $$('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $$('.lx').forEach(function (x) { x.hidden = !!f && x.getAttribute('data-cat') !== f; });
+    });
+  });
 
   /* ------------------------------------------------ footer eyes */
   (function eyes() {

@@ -23,6 +23,10 @@ C = json.load(open(os.path.join(SRC, 'content', 'site.json'), encoding='utf-8'))
 SITE = C['site']
 PROJECTS = C['projects']
 BY_ID = {p['id']: p for p in PROJECTS}
+LAB_FILE = os.environ.get('JOWIE_LAB_FILE', os.path.join(SRC, 'content', 'lab.json'))
+LAB = json.load(open(LAB_FILE, encoding='utf-8'))
+PUB = os.environ.get('JOWIE_OUT', PUB)
+EXPERIMENTS = [x for x in LAB['experiments'] if x.get('published', True)]
 WM_PATH = open(os.path.join(SRC, 'content', 'wordmark-path.txt')).read().strip()
 CSS_V = JS_V = '1'
 
@@ -121,24 +125,24 @@ def head(title, desc, path, og_image=None, og_title=None, og_alt='', og_type='we
     return '\n'.join(m for m in meta if m)
 
 
-def nav(current=None, back=None):
+def nav(current=None, back=None, current_is_section=False):
     """N1 persistent nav. current: 'work' | 'about' | 'lab' | None. back: project id for '← Work'."""
     def link(key, label, href):
-        cur = ' aria-current="%s"' % ('page' if back else 'location') if current == key else ''
+        cur = ' aria-current="%s"' % ('location' if current_is_section else 'page') if current == key else ''
         return '<a href="%s" data-nav="%s"%s>%s<i aria-hidden="true"></i></a>' % (href, key, cur, label)
     back_link = ('<a class="nav-back mono" href="/#%s">← Work</a>' % back) if back else ''
     return ('<header class="nav" data-nav-bar><div class="nav-in wrap">'
             '<div class="nav-l"><a class="nav-wm" href="/" aria-label="jowie, home">%s</a>%s</div>'
             '<div class="nav-r"><nav class="nav-links" aria-label="Main">%s%s%s</nav>%s'
-            '<button class="pill mono nav-copy" type="button" data-copy aria-describedby="copy-status">Copy email</button>'
+            '<button class="pill mono nav-copy" type="button" data-copy aria-describedby="copy-status">Get in touch</button>'
             '<button class="pill mono nav-menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">Menu</button>'
             '</div></div></header>'
             % (wordmark(), back_link, link('work', 'Work', '/#work'), link('about', 'About', '/#about'),
-               link('lab', 'Lab', '/#lab'), TOGGLE))
+               link('lab', 'Lab', '/lab'), TOGGLE))
 
 
 def menu_sheet(current=None):
-    items = [('work', '01', 'Work', '/#work'), ('about', '02', 'About', '/#about'), ('lab', '03', '<em>Lab</em>', '/#lab')]
+    items = [('work', '01', 'Work', '/#work'), ('about', '02', 'About', '/#about'), ('lab', '03', '<em>Lab</em>', '/lab')]
     links = ''.join('<a href="%s" class="m-big" data-menu-link="%s"%s><span class="mono">%s</span>%s<i aria-hidden="true"></i></a>'
                     % (h, k, ' aria-current="page"' if k == current else '', n, lab) for k, n, lab, h in items)
     return ('<div class="menu t-night" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>'
@@ -183,7 +187,7 @@ def footer():
                live_wm('lw', eyes=True)))
 
 
-def page(head_html, body_cls, inner, current=None, back=None):
+def page(head_html, body_cls, inner, current=None, back=None, section_nav=False):
     proj = ' data-project="%s"' % e(BY_ID[back]['name']) if back else ''
     hp = ' data-page="home"' if body_cls == 'home' else ''
     return ('<!doctype html>\n<html lang="en"%s>\n<head>\n%s\n</head>\n<body class="%s"%s>\n%s\n'
@@ -191,7 +195,7 @@ def page(head_html, body_cls, inner, current=None, back=None):
             '<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>\n'
             '<p id="theme-status" class="sr-only" role="status" aria-live="polite"></p>\n'
             '<div class="cursor" aria-hidden="true"><span></span></div>\n</body>\n</html>\n'
-            % (hp, head_html, body_cls, proj, SPRITE, nav(current, back), inner, menu_sheet(current)))
+            % (hp, head_html, body_cls, proj, SPRITE, nav(current, back, section_nav), inner, menu_sheet(current)))
 
 
 # ---------------------------------------------------------------- home
@@ -272,15 +276,42 @@ def project_unit(p):
                e(p['title']), e(p['summary']), tags, href))
 
 
+def lab_data():
+    """The experiment map's data: one active dot per published experiment."""
+    items = [{'slug': x['slug'], 'title': x['title'], 'category': x['category'],
+              'href': x.get('url') or '/lab#' + x['slug']} for x in EXPERIMENTS]
+    return ('<script type="application/json" class="lab-data">%s</script>'
+            % json.dumps(items, ensure_ascii=False).replace('</', '<\\/'))
+
+
+def lab_links(cls='sr-only'):
+    if not EXPERIMENTS:
+        return ''
+    return ('<ul class="%s" aria-label="Lab experiments">%s</ul>'
+            % (cls, ''.join('<li><a href="%s">%s · %s</a></li>' % (e(x.get('url') or '/lab#' + x['slug']), e(x['title']), e(x['category']))
+                           for x in EXPERIMENTS)))
+
+
+def lab_field(cls=''):
+    return ('<div class="lab-field %s" data-lab-map data-cursor="+" data-cursor-plain>'
+            '<canvas aria-hidden="true"></canvas><div class="lab-tip" role="status" hidden></div>%s%s</div>'
+            % (cls, lab_data(), lab_links()))
+
+
 def lab_band():
+    featured = [x for x in EXPERIMENTS if x.get('featured')][:3]
+    feat = ''
+    if featured:
+        feat = ('<ul class="lab-feat">%s</ul>' % ''.join(
+            '<li><a href="%s"><span class="mono">%s</span><span class="lab-feat-t">%s</span></a></li>'
+            % (e(x.get('url') or '/lab#' + x['slug']), e(x['category']), e(x['title'])) for x in featured))
     return ('<section class="lab fx-bg" id="lab" aria-label="The Lab"><div class="lab-in wrap">'
             '<div class="lab-intro fx"><p class="mono eyebrow">The Lab</p>'
             '<h2 class="lab-h">Things I\'m exploring.</h2>'
             '<p class="lab-p">A multidisciplinary playground for design, visual culture and technology. Exploring graphic design, branding, motion, 3D, interactive experiences and creative code.</p>'
-            '<div class="lab-line"><p>Selected Work shows what I can do. The Lab shows what I\'m curious enough to explore.</p></div></div>'
-            '<div class="lab-field fx" aria-hidden="true" data-cursor="+" data-cursor-plain><canvas></canvas>'
-            '<p class="lab-hint mono">Touch and drag across the dots</p></div>'
-            '</div></section>')
+            '<div class="lab-line"><p>Selected Work shows what I can do. The Lab shows what I\'m curious enough to explore.</p></div>'
+            '%s<a class="lab-cta" href="/lab">Explore the Lab →</a></div>'
+            '%s</div></section>' % (feat, lab_field('fx')))
 
 
 def home():
@@ -301,7 +332,7 @@ def home():
               '</div>' % (about_html(), ''.join(project_unit(p) for p in PROJECTS)))
     inner = '<main id="main" tabindex="-1">%s%s%s</main>%s' % (desk, spread, lab_band(), footer())
     h = head(pg['title'], pg['description'], '/', pg['og_image'], pg['og_title'], OG_ALT['home'], preload_lead='posa-dashboard')
-    return page(h, 'home', inner, current='work')
+    return page(h, 'home', inner, current='work', section_nav=True)
 
 
 # ---------------------------------------------------------------- case studies
@@ -454,6 +485,57 @@ def case_study(p):
     return page(h, 'case', inner, current='work', back=p['id'])
 
 
+# ---------------------------------------------------------------- /lab
+
+def lab_entry(x, i):
+    c = x.get('cover') or {}
+    href = x.get('url')
+    img = ''
+    if c.get('src'):
+        img = ('<img src="%s" alt="%s" width="%s" height="%s" loading="%s" decoding="async">'
+               % (e(c['src']), e(c.get('alt', '')), c.get('width', ''), c.get('height', ''), 'eager' if i < 2 else 'lazy'))
+    title = e(x['title'])
+    if href:
+        ext = href.startswith('http')
+        title = '<a href="%s"%s>%s%s</a>' % (e(href), ' rel="noopener"' if ext else '', title, ' ↗' if ext else '')
+    meta = ' · '.join(e(v) for v in (x['category'], x.get('format', ''), str(x.get('year', ''))) if v)
+    return ('<article class="lx lx-%s fx" id="%s" data-cat="%s"><figure class="lx-fig">%s</figure>'
+            '<div class="lx-txt"><p class="mono lx-meta">%s</p><h2 class="lx-t">%s</h2><p class="lx-sum">%s</p></div></article>'
+            % (e(x.get('size', 'm')), e(x['slug']), e(x['category']), img, meta, title, e(x.get('summary', ''))))
+
+
+def lab_page():
+    pg = C['pages']['lab']
+    head_block = ('<header class="lp-head wrap"><div class="lp-intro">'
+                  '<p class="mono eyebrow">%s</p><h1 class="lp-h">%s</h1><p class="lp-p">%s</p>%s</div>'
+                  '%s</header>')
+    if EXPERIMENTS:
+        cats = [c for c in LAB['categories'] if any(x['category'] == c for x in EXPERIMENTS)]
+        filters = ''
+        if len(cats) > 1:
+            filters = ('<div class="lp-filters" role="group" aria-label="Filter by category">'
+                       '<button type="button" class="tag" data-filter="" aria-pressed="true">All</button>%s</div>'
+                       % ''.join('<button type="button" class="tag" data-filter="%s" aria-pressed="false">%s</button>' % (e(c), e(c)) for c in cats))
+        top = head_block % ('The Lab · %d experiment%s' % (len(EXPERIMENTS), '' if len(EXPERIMENTS) == 1 else 's'),
+                            'Things I\'m exploring.',
+                            'A multidisciplinary playground for design, visual culture and technology. Exploring graphic design, branding, motion, 3D, interactive experiences and creative code.',
+                            filters, lab_field('lp-map'))
+        body = '<section class="lp-grid wrap" aria-label="Experiments">%s</section>' % ''.join(lab_entry(x, i) for i, x in enumerate(EXPERIMENTS))
+    else:
+        cats = ''.join('<li class="tag">%s</li>' % e(c) for c in LAB['categories'])
+        top = head_block % ('<i class="status-dot" aria-hidden="true"></i>The Lab is warming up',
+                            'Something interesting is taking shape.',
+                            'This is where experiments, unexpected ideas and creative explorations will live. I\'m currently putting the first collection together.',
+                            '<div class="lp-soon"><p class="mono eyebrow">On the workbench</p><ul class="tags lp-cats">%s</ul>'
+                            '<p class="lp-close">Come back soon. The interesting stuff is on its way.</p>'
+                            '<a class="text-link" href="/#work">Meanwhile, see selected work</a></div>' % cats,
+                            lab_field('lp-map lp-warm'))
+        body = ''
+    inner = '<main id="main" tabindex="-1" class="lp%s">%s%s</main>%s' % ('' if EXPERIMENTS else ' lp-empty', top, body, footer())
+    h = head(pg['title'], pg['description'], '/lab', pg['og_image'], 'The Lab · Things I\'m exploring', 'The Lab by Jowie')
+    return page(h, 'labpage', inner, current='lab')
+
+
 # ---------------------------------------------------------------- 404
 
 def not_found():
@@ -479,4 +561,5 @@ if __name__ == '__main__':
     write('index.html', home())
     for p in PROJECTS:
         write('work/%s.html' % p['slug'], case_study(p))
+    write('lab.html', lab_page())
     write('404.html', not_found())

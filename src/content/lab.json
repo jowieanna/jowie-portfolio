@@ -1,0 +1,14 @@
+{
+  "_readme": "Lab experiments. Add one object per experiment to 'experiments', then run: python3 src/build.py. Nothing else to change. Fields: slug (unique, a-z0-9-), title, category (one of 'categories'), year, summary (1-2 sentences), cover {src: '/images/lab/<file>.webp', alt, width, height}, optional: format (e.g. 'Poster series', 'Loop', 'WebGL piece'), url (own page or external link; default opens the entry on /lab), featured (true = shown on the homepage preview, max 3), published (false hides it), size ('s' | 'm' | 'l', default 'm').",
+  "categories": [
+    "Graphic design",
+    "Branding & visual identity",
+    "Motion design",
+    "3D",
+    "Interactive experiences",
+    "Creative coding",
+    "AR & VR",
+    "Experimental digital"
+  ],
+  "experiments": []
+}

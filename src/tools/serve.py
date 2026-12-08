@@ -3,7 +3,7 @@
 Usage: python3 src/tools/serve.py [port]"""
 import http.server, json, os, sys, urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PUB = os.path.join(ROOT, 'public')
+PUB = os.environ.get('JOWIE_PUB', os.path.join(ROOT, 'public'))
 CFG = json.load(open(os.path.join(ROOT, 'vercel.json')))
 REDIRECTS = {r['source']: (r['destination'], 308 if r['permanent'] else 307) for r in CFG['redirects']}
 
