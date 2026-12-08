@@ -131,8 +131,10 @@ On touch screens a blinking caret sits right after the footer wordmark ("jowie")
 - A reopened tab (navigation type `back_forward`) was treated as internal navigation and skipped the splash. Now only a fresh note written on `pagehide` by another page of this site (under 10 s old, and not a reload) skips it. Reload, a new tab, a reopened tab and a new session always show it.
 - Inside a host frame (the Claude preview), a 1.5 s safety cap let the splash play while the viewer was still hiding the page on a slow or cold open. Browsers that report frame visibility (Intersection Observer v2) now start the splash when the page is revealed, with an 8 s cap. Browsers without that signal (iOS) start 1.5 s after load.
 - The live site (not framed) is unchanged: it starts on first paint once the tab is in front.
-- Reduce Motion still turns the splash off, as approved.
+- ~~Reduce Motion still turns the splash off.~~ Superseded below.
 
 **Mobile footer**
 - The pink caret after the "e" was removed from the markup and the styles. No replacement mark.
-- On touch screens the two dots blink by themselves (`blinkTouch`, 3.2 s cycle). The desktop blink is unchanged. Both stay still under Reduce Motion.
+- On touch screens the two dots blink by themselves (`blinkTouch`, 3.2 s cycle). The desktop blink is unchanged.
+
+**Reduce Motion (Jowie's decision, 8 Dec 2026, build 160e838)**: the splash and the footer's two-dot blink are part of the experience, so they now play whether Reduce Motion is on or off, on desktop and mobile. All other reduced-motion behaviour stays as it was, including the card deal after the splash (the cards simply appear) and the footer hop.
