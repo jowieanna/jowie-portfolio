@@ -507,6 +507,8 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 @media (min-width:900px){.cs-aah article[style*="grid-template-columns:140px"]{grid-template-columns:140px 1fr 1fr!important;gap:32px!important;padding:36px 0!important}.cs-aah article[style*="grid-template-columns:140px"] span[style*="font-size:64px"]{font-size:64px!important}.cs-aah article[style*="grid-template-columns:140px"] h3{font-size:34px!important}}
 .cs-aah figure.card[aria-label]{padding:24px!important}
 .cs-aah figure.card[aria-label] span[style*="font-size:24px"]{font-size:16px!important}
+/* engagement loop: 2×2 below 400 px so the four labels never touch (Jowie, 9 Dec); unchanged from 400 px up */
+@media (max-width:399px){.cs-aah figure[aria-label^="Discover"]>div>div{flex-wrap:wrap;row-gap:28px}.cs-aah figure[aria-label^="Discover"]>div>div>div{flex:0 0 50%!important}.cs-aah figure[aria-label^="Discover"]>div>div>i{display:none}}
 @media (min-width:600px){.cs-aah figure.card[aria-label]{padding:40px!important}.cs-aah figure.card[aria-label] span[style*="font-size:24px"]{font-size:24px!important}}
 .sec p[style*="font-size:64px"]{font-size:48px!important}
 @media (min-width:900px){.sec p[style*="font-size:64px"]{font-size:64px!important}}
