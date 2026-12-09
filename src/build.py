@@ -334,8 +334,8 @@ def lab_band():
     return ('<section class="lab fx-bg" id="lab" aria-label="The Lab"><div class="lab-in wrap">'
             '<div class="lab-intro fx"><p class="mono eyebrow">The Lab</p>'
             '<h2 class="lab-h">Things I\'m exploring.</h2>'
-            '<p class="lab-p">A multidisciplinary playground for design, visual culture and technology. Exploring graphic design, branding, motion, 3D, interactive experiences and creative code.</p>'
-            '<div class="lab-line"><p>Selected Work shows what I can do. The Lab shows what I\'m curious enough to explore.</p></div>'
+            '<p class="lab-p">A creative space for curious ideas, visual experiments and explorations across design and technology.</p>'
+            '<div class="lab-line"><p>Selected Work shows what I can do. The Lab shows what I\'m curious enough to discover.</p></div>'
             '%s<a class="lab-cta" href="/lab">Explore the Lab →</a></div>'
             '%s</div></section>' % (feat, lab_field('fx')))
 
@@ -551,7 +551,7 @@ def lab_page():
         top = head_block % ('<i class="status-dot" aria-hidden="true"></i>The Lab is warming up',
                             'Something interesting is taking shape.',
                             'This is where experiments, unexpected ideas and creative explorations will live. I\'m currently putting the first collection together.',
-                            '<div class="lp-soon"><p class="mono eyebrow">On the workbench</p><ul class="tags lp-cats">%s</ul>'
+                            '<div class="lp-soon"><p class="mono eyebrow">On my radar</p><p class="lp-sub">Creative interests, emerging ideas and areas I\'m curious to explore.</p><ul class="tags lp-cats">%s</ul>'
                             '<p class="lp-close">Come back soon. The interesting stuff is on its way.</p>'
                             '<a class="text-link" href="/#work">Meanwhile, see selected work</a></div>' % cats,
                             lab_field('lp-map lp-warm'))
