@@ -82,7 +82,8 @@
       "og_title": "Anime After Hours · Product experiment",
       "description": "Anime After Hours — a social discovery and entertainment experience for anime fans, designed and built as an independent product experiment.",
       "og_image": "/og/og-anime-after-hours.png",
-      "lead_img": "aah-home"
+      "lead_img": "aah-home",
+      "live_url": "https://aah.jowie.xyz"
     },
     {
       "id": "wf",
