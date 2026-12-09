@@ -68,6 +68,10 @@
   if (!isHome) on(window, 'pagehide', noteInternal);
   // Links from the home page to another of our pages: no splash plays there anyway, nothing to note.
   window.jowieGo = function (href) { noteInternal(); window.location.href = href; };
+  // A plain click on a link to the home page from the home page itself (the wordmark) is internal navigation as well.
+  if (isHome) $$('a[href="/"]').forEach(function (a) {
+    on(a, 'click', function (e) { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) noteInternal(); });
+  });
 
   /* ------------------------------------------------ copy email (D1) */
   function hopJ() {
@@ -213,9 +217,26 @@
   if (isHome) {
     var desk = $('[data-desk]'), spread = $('[data-spread]');
 
+    // Once the cards have dealt, they stay put: crossing the 768 px desk breakpoint (a phone turned to landscape,
+    // a window resized) must not replay the deal, which waited out the splash delay with the cards hidden.
+    var settleDeal = function () {
+      if (!desk) return;
+      var done = false, last = $('.d-wf', desk);
+      var f = function () { if (done) return; done = true; desk.style.setProperty('--deal', '0s'); desk.classList.add('no-deal'); };
+      if (!last || getComputedStyle(last).animationName === 'none') { f(); return; }   // no deal running (phones, Reduce Motion)
+      on(last, 'animationend', f);
+      setTimeout(f, 3500);
+    };
+    // After the splash: a link to a homepage section (/#posa) lands on that section; the splash had held the page at the top.
+    var afterSplash = function () {
+      settleDeal();
+      var id = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : '', t = id && d.getElementById(id);
+      if (t) scrollToEl(t, false);
+    };
+
     /* splash: first visit per session, ≤ 2.5s, any input ends it (D5) */
     (function splash() {
-      if (!root.classList.contains('sp')) { return; }
+      if (!root.classList.contains('sp')) { settleDeal(); return; }
       // Start only when the page can actually be seen: everything loaded (fonts and images) and painted.
       // The splash used to start as soon as this script ran. On a slow connection the Claude viewer (and, for the
       // fonts, the browser) only shows the page once loading has finished, so the whole splash played unseen and the
@@ -253,7 +274,7 @@
           if (desk && performance.now() - t0 < 2050) {           // deal now instead of waiting for the full splash
             desk.style.setProperty('--deal', '0s'); desk.classList.add('no-deal'); void desk.offsetWidth; desk.classList.remove('no-deal');
           }
-          setTimeout(function () { s.remove(); root.classList.remove('sp', 'sp-live'); }, 220);
+          setTimeout(function () { s.remove(); root.classList.remove('sp', 'sp-live'); afterSplash(); }, 220);
           ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, skip, true); });
         };
         // Only a person ends it early: a click/tap, wheel or key that is trusted input. A 'scroll' event is NOT a skip —
@@ -263,7 +284,7 @@
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         window.scrollTo(0, 0);
         ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, skip, { capture: true, passive: true }); });
-        setTimeout(function () { finished = true; s.remove(); root.classList.remove('sp', 'sp-live');
+        setTimeout(function () { if (finished) return; finished = true; s.remove(); root.classList.remove('sp', 'sp-live'); afterSplash();
           ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, skip, true); }); }, 2500);
       };
       var whenShown = function () { raf(function () { raf(start); }); };
@@ -726,8 +747,8 @@
         '<button type="button" class="lbb lb-next" aria-label="Next screen">→</button>' +
         '<div class="lb-band"><div class="lb-txt" aria-live="polite"><p class="mono lb-name"></p><p class="lb-cap"></p></div>' +
         '<div class="lb-side"><div class="lb-dots" aria-hidden="true"></div>' +
-        '<p class="lb-keys"><span class="kbd">←</span><span class="kbd">→</span> move <span class="kbd" style="margin-left:8px">Esc</span> close</p>' +
-        '<p class="lb-swipe">Swipe to move · Pinch or double-tap to zoom · Swipe down to close</p>' +
+        '<p class="lb-keys"><span class="kbd lb-mv">←</span><span class="kbd lb-mv">→</span><span class="lb-mv">move</span> <span class="kbd" style="margin-left:8px">Esc</span> close</p>' +
+        '<p class="lb-swipe"><span class="lb-mv">Swipe to move · </span>Pinch or double-tap to zoom · Swipe down to close</p>' +
         '<div class="lb-mnav"><button type="button" class="lbb lb-mprev" aria-label="Previous screen">←</button><button type="button" class="lbb lb-mnext" aria-label="Next screen">→</button></div></div></div>';
       body.appendChild(lb);
       var img = $('.lb-img', lb), stage = $('.lb-stage', lb);

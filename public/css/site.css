@@ -465,6 +465,7 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 @media (min-width:600px){.sec{margin-bottom:112px}.sec h2{margin-bottom:24px;line-height:1.15}.sec h3{font-size:22px}}
 @media (min-width:1200px){.sec{margin-bottom:120px}}
 .note{margin:28px 0 0;padding:4px 0 4px 16px;border-left:2px solid var(--accent);font-size:15px;line-height:1.6;color:var(--muted)}
+.sec p.note{margin-top:28px}
 .note b{display:block;margin-bottom:4px;font-family:"DM Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 @media (min-width:600px){.note{padding-left:20px;font-size:16px}}
 .sec .note b{color:var(--accent)}
@@ -566,7 +567,7 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 .lb-swipe{font-size:11px;color:#A69BA3;margin:0}
 .lb-mnav{display:flex;gap:10px}
 .lb .lb-prev,.lb .lb-next{display:none}
-.lb.single .lb-prev,.lb.single .lb-next,.lb.single .lb-mnav,.lb.single .lb-dots,.lb.single .lb-count{display:none!important}
+.lb.single .lb-prev,.lb.single .lb-next,.lb.single .lb-mnav,.lb.single .lb-dots,.lb.single .lb-count,.lb.single .lb-mv{display:none!important}
 @media (min-width:900px){
   .lb-top{left:40px;right:40px;height:88px;top:0}
   .lb-hint{display:inline}
