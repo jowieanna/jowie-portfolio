@@ -543,7 +543,7 @@ def lab_page():
                        % ''.join('<button type="button" class="tag" data-filter="%s" aria-pressed="false">%s</button>' % (e(c), e(c)) for c in cats))
         top = head_block % ('The Lab · %d experiment%s' % (len(EXPERIMENTS), '' if len(EXPERIMENTS) == 1 else 's'),
                             'Things I\'m exploring.',
-                            'A multidisciplinary playground for design, visual culture and technology. Exploring graphic design, branding, motion, 3D, interactive experiences and creative code.',
+                            'A creative space for curious ideas, visual experiments and explorations across design and technology.',
                             filters, lab_field('lp-map'))
         body = '<section class="lp-grid wrap" aria-label="Experiments">%s</section>' % ''.join(lab_entry(x, i) for i, x in enumerate(EXPERIMENTS))
     else:
