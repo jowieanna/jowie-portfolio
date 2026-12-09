@@ -297,9 +297,10 @@ def project_unit(p):
             '<a href="%s" class="plate" data-cursor="Read the case study ↗" data-vt aria-label="%s, read the case study"><span class="win">%s</span>%s</a>'
             '<div class="pj-row"><span class="pj-name" id="%s-name">%s</span><span class="mono pj-meta">%s</span></div>'
             '<h3 class="pj-title">%s</h3><p class="pj-sum">%s</p><div class="tags">%s</div>'
-            '<a href="%s" class="pj-read">Read the case study ↗</a></article>'
+            '<a href="%s" class="pj-read">Read the case study ↗</a>%s</article>'
             % (p['id'], p['id'], href, e(p['name']), img, chip, p['id'], e(p['name']), e(p['meta']),
-               e(p['title']), e(p['summary']), tags, href))
+               e(p['title']), e(p['summary']), tags, href,
+               ('<a href="%s" class="pj-read" target="_blank" rel="noopener">Visit live experience ↗</a>' % e(p['live_url'])) if p.get('live_url') else ''))
 
 
 def lab_data():
@@ -503,8 +504,12 @@ def case_study(p):
                 % (rail(meta), parts[0], gallery(p), *re.match(r'<b[^>]*>(.*?)</b>(.*)', meta['after_gallery'], re.S).groups(), parts[1]))
     else:
         body = '<div class="cs-cols wrap">%s<div class="cs-text">%s</div></div>' % (rail(meta), secs)
+    case_header = cs_header(meta)
+    if p.get('live_url'):
+        case_header += ('<div class="wrap"><a href="%s" class="pj-read" target="_blank" rel="noopener">Visit live experience ↗</a></div>'
+                        % e(p['live_url']))
     inner = ('<main id="main" tabindex="-1" class="cs cs-%s">%s%s%s%s</main>%s'
-             % (p['id'], cs_header(meta), lead, section_bar(meta), body, ending(p)))
+             % (p['id'], case_header, lead, section_bar(meta), body, ending(p)))
     h = head(p['page_title'], p['description'], '/work/' + slug, p['og_image'], p['og_title'], OG_ALT[p['id']],
              og_type='article', preload_lead=p['lead_img'])
     return page(h, 'case', inner, current='work', back=p['id'])
