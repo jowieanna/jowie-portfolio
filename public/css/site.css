@@ -555,7 +555,7 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 .lb-stage.zoomed .lb-img{max-width:none;max-height:none;cursor:zoom-out;animation:none}
 @keyframes lbGrow{from{transform:scale(.86);opacity:0}}
 .lb-chip{position:absolute;right:24px;top:12px}
-.lb-prev,.lb-next{position:absolute;top:calc(50% - 66px)}
+.lb-prev,.lb-next{position:absolute;top:calc(50% - 66px);z-index:2;pointer-events:auto}
 .lb-prev{left:40px}.lb-next{right:40px}
 .lb-band{position:absolute;left:16px;right:16px;bottom:0;height:176px;padding:16px 0 calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;border-top:1px solid #2A242C;display:flex;flex-direction:column;gap:12px}
 .lb-name{margin:0 0 6px}.lb-name .acc{color:#F4A9C4}.lb-name .mu{color:#A69BA3}
