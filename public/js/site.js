@@ -705,8 +705,9 @@
       on(prev, 'click', function () { if (prev.getAttribute('aria-disabled') !== 'true') go(-1); });
       on(next, 'click', function () { if (next.getAttribute('aria-disabled') !== 'true') go(1); });
       on(gal, 'scroll', function () { raf(state); }, { passive: true });
-      on(gal, 'keydown', function (e) {
-        if (e.target !== gal && !e.target.matches('.zi')) return;
+      // Keep the gallery keyboard-operable after its previous/next controls receive focus.
+      on(wrap, 'keydown', function (e) {
+        if (!e.target.matches('.gal, .zi, [data-gal-prev], [data-gal-next]')) return;
         if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
       });
