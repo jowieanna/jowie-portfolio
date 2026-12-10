@@ -747,13 +747,13 @@
         '<button type="button" class="lbb lb-next" aria-label="Next screen">→</button>' +
         '<div class="lb-band"><div class="lb-txt" aria-live="polite"><p class="mono lb-name"></p><p class="lb-cap"></p></div>' +
         '<div class="lb-side"><div class="lb-dots" aria-hidden="true"></div>' +
-        '<p class="lb-keys"><span class="kbd lb-mv">←</span><span class="kbd lb-mv">→</span><span class="lb-mv">move</span> <span class="kbd" style="margin-left:8px">Esc</span> close</p>' +
+        '<div class="lb-keys"><button type="button" class="kbd lb-key-prev" aria-label="Previous screen">←</button><button type="button" class="kbd lb-key-next" aria-label="Next screen">→</button><span class="lb-mv">move</span> <span class="kbd lb-esc" style="margin-left:8px">Esc</span><span>close</span></div>' +
         '<p class="lb-swipe"><span class="lb-mv">Swipe to move · </span>Pinch or double-tap to zoom · Swipe down to close</p>' +
         '<div class="lb-mnav"><button type="button" class="lbb lb-mprev" aria-label="Previous screen">←</button><button type="button" class="lbb lb-mnext" aria-label="Next screen">→</button></div></div></div>';
       body.appendChild(lb);
       var img = $('.lb-img', lb), stage = $('.lb-stage', lb);
       var setName = $('.lb-setname', lb), count = $('.lb-count', lb), nameEl = $('.lb-name', lb), capEl = $('.lb-cap', lb), dotsEl = $('.lb-dots', lb), hint = $('.lb-hint', lb);
-      var btnPrev = [$('.lb-prev', lb), $('.lb-mprev', lb)], btnNext = [$('.lb-next', lb), $('.lb-mnext', lb)];
+      var btnPrev = [$('.lb-prev', lb), $('.lb-mprev', lb), $('.lb-key-prev', lb)], btnNext = [$('.lb-next', lb), $('.lb-mnext', lb), $('.lb-key-next', lb)];
       var set = [], i = 0, opener = null, zoom = 1;
       function items(id) { return triggers.filter(function (t) { return t.getAttribute('data-lb') === id; }).sort(function (a, b) { return a.getAttribute('data-lb-i') - b.getAttribute('data-lb-i'); }); }
       function esc(s) { var x = d.createElement('span'); x.textContent = s; return x.innerHTML; }
@@ -813,13 +813,15 @@
       on($('.lb-close', lb), 'click', close);
       btnPrev.forEach(function (b) { on(b, 'click', function () { go(-1); }); });
       btnNext.forEach(function (b) { on(b, 'click', function () { go(1); }); });
-      on(lb, 'keydown', function (e) {
+      // Listen at document level so navigation works even if focus moves off the image viewer.
+      on(d, 'keydown', function (e) {
+        if (lb.hidden) return;
         if (e.key === 'Escape') { e.preventDefault(); close(); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
         else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
         else if (e.key === 'Home') { e.preventDefault(); i = 0; show(); }
         else if (e.key === 'End') { e.preventDefault(); i = set.length - 1; show(); }
-        else trap(lb, e);
+        else if (e.key === 'Tab') trap(lb, e);
       });
       // desktop: click toggles fit and 1.7×
       on(img, 'click', function (e) {
