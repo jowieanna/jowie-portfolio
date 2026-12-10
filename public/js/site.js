@@ -813,13 +813,15 @@
       on($('.lb-close', lb), 'click', close);
       btnPrev.forEach(function (b) { on(b, 'click', function () { go(-1); }); });
       btnNext.forEach(function (b) { on(b, 'click', function () { go(1); }); });
-      on(lb, 'keydown', function (e) {
+      on(lb, 'keydown', function (e) { if (e.key === 'Tab') trap(lb, e); });
+      // Keep navigation active even if the browser moves focus away from the dialog controls.
+      on(d, 'keydown', function (e) {
+        if (lb.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
         if (e.key === 'Escape') { e.preventDefault(); close(); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
         else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
         else if (e.key === 'Home') { e.preventDefault(); i = 0; show(); }
         else if (e.key === 'End') { e.preventDefault(); i = set.length - 1; show(); }
-        else trap(lb, e);
       });
       // desktop: click toggles fit and 1.7×
       on(img, 'click', function (e) {
