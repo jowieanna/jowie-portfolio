@@ -566,6 +566,9 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 .lb-dots i.on{background:#F4A9C4;border:0}
 .lb-keys{margin:0;display:none;gap:8px;align-items:center;font-size:13px;color:#A69BA3}
 .kbd{display:inline-block;min-width:18px;padding:2px 6px;border:1px solid #3A333E;border-radius:6px;font:500 11px "DM Mono",monospace;text-align:center;color:#C4BAC0}
+.lb-keys button{appearance:none;background:transparent;cursor:pointer;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
+.lb-keys button:hover{background:#2A242C;border-color:#F4A9C4;color:#F4A9C4}
+.lb-keys button:focus-visible{outline:2px solid #F4A9C4;outline-offset:3px}
 .lb-swipe{font-size:11px;color:#A69BA3;margin:0}
 .lb-mnav{display:flex;gap:10px}
 .lb .lb-prev,.lb .lb-next{display:none}
