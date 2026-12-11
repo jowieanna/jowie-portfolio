@@ -804,9 +804,13 @@ html.lb-open,html.menu-open{overflow:hidden}
     display:block;
     padding:16px var(--m) 24px;
   }
-  .stage>.deal,
-  .stage>.avail{
+  .stage>.deal{
     display:none;
+  }
+  .stage>.avail{
+    display:block;
+    position:static;
+    margin:16px 0 0;
   }
   .stage>.intro{
     width:100%;
