@@ -15,6 +15,33 @@
   var navH = function () { return navBar ? navBar.getBoundingClientRect().height : 0; };
   var isHome = body.classList.contains('home');
 
+  /* External GitHub links open separately across every screen. */
+  function setGitHubLinks(scope) {
+    var links = scope.querySelectorAll ? scope.querySelectorAll('a[href]') : [];
+    Array.prototype.forEach.call(links, function (a) {
+      try {
+        var u = new URL(a.href, window.location.href);
+        if (u.hostname === 'github.com' || u.hostname === 'www.github.com') {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+      } catch (e) {}
+    });
+  }
+  setGitHubLinks(d);
+  if ('MutationObserver' in window) {
+    new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        Array.prototype.forEach.call(record.addedNodes, function (node) {
+          if (node.nodeType === 1) {
+            if (node.matches && node.matches('a[href]')) setGitHubLinks(node.parentNode || d);
+            else setGitHubLinks(node);
+          }
+        });
+      });
+    }).observe(body, { childList: true, subtree: true });
+  }
+
   function announce(id, text) {
     var el = d.getElementById(id); if (!el) return;
     el.textContent = ''; setTimeout(function () { el.textContent = text; }, 30);
