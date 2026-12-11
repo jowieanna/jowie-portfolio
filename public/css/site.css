@@ -796,3 +796,20 @@ html.lb-open,html.menu-open{overflow:hidden}
   .foot-wm .eye,.foot-wm .eye-i{animation:blinkTouch 3.2s ease-in-out .8s infinite}
 }
 @keyframes blinkTouch{0%,84%,100%{transform:scaleY(1)}88%{transform:scaleY(.08)}92%{transform:scaleY(1)}}
+
+
+/* Mobile home: keep the introduction card; let the work begin immediately below. */
+@media (max-width:767.98px){
+  .stage{
+    display:block;
+    padding:16px var(--m) 24px;
+  }
+  .stage>.deal,
+  .stage>.avail{
+    display:none;
+  }
+  .stage>.intro{
+    width:100%;
+    margin:0;
+  }
+}
