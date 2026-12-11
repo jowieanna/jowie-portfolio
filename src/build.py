@@ -28,7 +28,7 @@ LAB = json.load(open(LAB_FILE, encoding='utf-8'))
 PUB = os.environ.get('JOWIE_OUT', PUB)
 EXPERIMENTS = [x for x in LAB['experiments'] if x.get('published', True)]
 WM_PATH = open(os.path.join(SRC, 'content', 'wordmark-path.txt')).read().strip()
-CSS_V = '2'
+CSS_V = '3'
 JS_V = '1'
 
 # Intrinsic sizes of the supplied renditions (asset-manifest.json).
