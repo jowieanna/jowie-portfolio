@@ -17,7 +17,7 @@
 html:not(.t-root){--bg:#F6F1EC;--surface:#FBF8F5;--plate:#ECE3DD;--line:#E2D8D3;--text:#1E1A1F;--text-2:#3A3338;--text-3:#4A4248;--muted:#6B6168;--accent:#A3436B;--on-accent:#F6F1EC;--hl:#F4A9C4;--lab-bg:#F1EBE5;--lab-line:#DCD1CB;--grid-dot:rgba(30,26,31,.09);--press:#E4D9D2;--shadow:rgba(30,26,31,.35);--hair:rgba(30,26,31,.06);--night:#1E1A1F;--night-text:#F6F1EC;--night-muted:#A89DA4;--night-accent:#F4A9C4;--night-line:#3A3338;--night-press:#2A2429;--chip-bg:#1E1A1F;--chip-text:#F6F1EC}
 
 /* ---------- motion tokens ---------- */
-:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-glide:cubic-bezier(.55,0,.45,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-inout:cubic-bezier(.65,0,.35,1);
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-inout:cubic-bezier(.65,0,.35,1);
   --navh:92px;--m:24px;
   /* type steps (D8): mobile values here, raised per range below */
   --h1cs:40px;--h2cs:30px;--lede:19px;--body:17px;--about-h2:28px;--pj-title:26px;--lab-h:44px;--lab-line:22px;--end:36px;--foot-wm:min(112px,33vw);
@@ -687,35 +687,28 @@ html.lb-open,html.menu-open{overflow:hidden}
 .sp.sp-live body::before{display:none}
 @keyframes spFail{to{opacity:0;visibility:hidden}}
 .splash{position:fixed;inset:0;z-index:200;pointer-events:none}
-.sp-sheet{position:absolute;inset:0;background:var(--night);will-change:transform;animation:sp-lift .5s var(--ease-glide) 1.8s both}
-.sp-mover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);will-change:transform;animation:sp-toNav .6s var(--ease-glide) 1.8s both}
-/* One wordmark at a time: the nav wordmark stays hidden while the splash runs and the mover lands exactly on it
-   (same box, same colours at 2.4s), so removing the splash swaps one for the other with no overlap or fade.
-   A skip fades the splash out, so the nav wordmark shows again as soon as that fade starts. */
-.sp-live .nav .nav-wm .wm{visibility:hidden}.sp-live:has(.splash.done) .nav .nav-wm .wm{visibility:visible}
-.sp-wm{font-size:96px;line-height:1;white-space:nowrap;display:inline-block;color:var(--night-text);animation:sp-ink .6s 1.8s both}
+.sp-sheet{position:absolute;inset:0;background:var(--night);animation:sp-lift .5s var(--ease-inout) 1.95s both}
+.sp-mover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:sp-toNav .45s var(--ease-inout) 1.95s both,sp-out .1s linear 2.4s both}
+.sp-wm{font-size:96px;line-height:1;white-space:nowrap;display:inline-block;color:var(--night-text);animation:sp-ink .45s 1.95s both}
 .sp-wm .l{position:relative;display:inline-block;height:1em;vertical-align:top}
 .sp-wm .l svg{display:block;width:100%;height:1em;overflow:visible}
-.sp-wm .dt{position:absolute;top:.1em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;transform-origin:50% 100%;will-change:transform}
+.sp-wm .dt{position:absolute;top:.1em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%}
 .sp-wm .l{animation:sp-rise .6s var(--ease-out) both}
 .sp-wm .l:nth-child(1){animation-delay:.15s}.sp-wm .l:nth-child(2){animation:sp-rise .6s var(--ease-out) .21s both,sp-wob .45s ease-in-out 1.6s}.sp-wm .l:nth-child(3){animation-delay:.27s}.sp-wm .l:nth-child(4){animation-delay:.33s}.sp-wm .l:nth-child(5){animation-delay:.39s}
 .sp-wm .dt{background:var(--night-accent)}
-.sp-wm .li .dt{animation:sp-dropI .45s linear .6s both,sp-jostle .35s ease-out 1.13s,sp-dotInk .6s 1.8s both}
-.sp-wm .lj .dt{animation:sp-dropJ 1s linear .8s both,sp-hopX 1s linear .8s both,sp-dotInk .6s 1.8s both}
+.sp-wm .li .dt{animation:sp-dropI .4s cubic-bezier(.3,0,.6,1) .6s both,sp-jostle .35s ease-out 1.15s,sp-dotInk .45s 1.95s both}
+.sp-wm .lj .dt{animation:sp-dropJ 1s cubic-bezier(.3,0,.5,1) .8s both,sp-dotInk .45s 1.95s both}
 .splash.done{opacity:0;transition:opacity .2s}
 @media (min-width:768px){.sp-wm{font-size:220px}}
 @keyframes sp-lift{to{transform:translateY(-100%)}}
 @keyframes sp-toNav{to{transform:translate(-50%,-50%) translate(var(--tx),var(--ty)) scale(var(--ts))}}
+@keyframes sp-out{to{opacity:0}}
 @keyframes sp-ink{to{color:var(--text)}}
 @keyframes sp-rise{from{transform:translateY(.35em);opacity:0}}
 @keyframes sp-wob{30%{transform:rotate(-9deg)}65%{transform:rotate(6deg)}100%{transform:none}}
-/* Dots move like a ball under gravity: speeding up as they fall, slowing to the top of a hop, squashing on contact.
-   Each keyframe carries its own easing, so the dot never stops mid-air between keyframes. The sideways part of
-   the j-dot's hop is a separate, steady `translate` (sp-hopX), so its path is a smooth arc instead of a zigzag. */
-@keyframes sp-dropI{0%{transform:translateY(-5em) scale(.85,1.15);animation-timing-function:cubic-bezier(.4,0,.75,.55)}66%{transform:translateY(0) scale(.85,1.15);animation-timing-function:cubic-bezier(.2,0,.4,1)}80%{transform:translateY(0) scale(1.35,.65);animation-timing-function:cubic-bezier(.3,0,.3,1)}100%{transform:translateY(0) scale(1,1)}}
-@keyframes sp-jostle{30%{transform:translate(.06em,.03em) scale(1.4,.6)}100%{transform:translate(0,0) scale(1,1)}}
-@keyframes sp-dropJ{0%{transform:translateY(-5em) scale(.85,1.15);animation-timing-function:cubic-bezier(.4,0,.75,.55)}33%{transform:translateY(-.19em) scale(.85,1.15);animation-timing-function:cubic-bezier(.2,0,.4,1)}37%{transform:translateY(-.19em) scale(1.25,.75);animation-timing-function:cubic-bezier(.3,0,.3,1)}41%{transform:translateY(-.19em) scale(.94,1.06);animation-timing-function:cubic-bezier(.33,.66,.66,1)}62%{transform:translateY(-1.5em) scale(1,1);animation-timing-function:cubic-bezier(.33,0,.67,.33)}83%{transform:translateY(0) scale(.88,1.12);animation-timing-function:cubic-bezier(.2,0,.4,1)}88%{transform:translateY(0) scale(1.35,.65);animation-timing-function:cubic-bezier(.3,0,.3,1)}95%{transform:translateY(0) scale(.94,1.06)}100%{transform:translateY(0) scale(1,1)}}
-@keyframes sp-hopX{0%,41%{translate:var(--dx) 0}83%,100%{translate:0 0}}
+@keyframes sp-dropI{0%{transform:translateY(-5em)}75%{transform:translateY(0) scale(1.35,.65)}100%{transform:none}}
+@keyframes sp-jostle{30%{transform:translate(.06em,.03em) scale(1.4,.6)}100%{transform:none}}
+@keyframes sp-dropJ{0%{transform:translate(var(--dx),-5em)}35%{transform:translate(var(--dx),-.19em) scale(1.25,.75)}45%{transform:translate(var(--dx),-.32em)}65%{transform:translate(calc(var(--dx) * .45),-1.5em)}85%{transform:translate(0,0) scale(1.35,.65)}93%{transform:translate(0,-.05em) scale(.92,1.08)}100%{transform:none}}
 @keyframes sp-dotInk{to{background:var(--accent)}}
 
 /* ---------- view transitions (page transition with cross-fade fallback) ---------- */
