@@ -281,7 +281,9 @@
           var jl = $('.lj', s), il = $('.li', s);
           if (!target || !wm) return;
           var tr = target.getBoundingClientRect(), wr = wm.getBoundingClientRect();
-          var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+          // Centre of the splash's own box, not the window: window.innerWidth includes a classic (Windows) scrollbar,
+          // which the fixed splash does not cover, so the wordmark used to land half a scrollbar (~8px) left of the nav one.
+          var sr = s.getBoundingClientRect(), cx = sr.left + sr.width / 2, cy = sr.top + sr.height / 2;
           var sc = tr.height / wr.height;
           mover.style.setProperty('--tx', (tr.left + tr.width / 2 - cx) + 'px');
           mover.style.setProperty('--ty', (tr.top + tr.height / 2 - cy) + 'px');
