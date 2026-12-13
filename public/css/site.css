@@ -688,7 +688,10 @@ html.lb-open,html.menu-open{overflow:hidden}
 @keyframes spFail{to{opacity:0;visibility:hidden}}
 .splash{position:fixed;inset:0;z-index:200;pointer-events:none}
 .sp-sheet{position:absolute;inset:0;background:var(--night);animation:sp-lift .5s var(--ease-inout) 1.95s both}
-.sp-mover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:sp-toNav .45s var(--ease-inout) 1.95s both,sp-out .1s linear 2.4s both}
+.sp-mover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:sp-toNav .45s var(--ease-inout) 1.95s both}
+/* One wordmark at a time: the nav wordmark stays hidden while the splash runs; the splash wordmark lands exactly on it
+   at 2.4s and the two swap when the splash is removed. A skip fades the splash out, so the nav wordmark shows then. */
+.sp-live .nav .nav-wm .wm{visibility:hidden}.sp-live:has(.splash.done) .nav .nav-wm .wm{visibility:visible}
 .sp-wm{font-size:96px;line-height:1;white-space:nowrap;display:inline-block;color:var(--night-text);animation:sp-ink .45s 1.95s both}
 .sp-wm .l{position:relative;display:inline-block;height:1em;vertical-align:top}
 .sp-wm .l svg{display:block;width:100%;height:1em;overflow:visible}
@@ -702,7 +705,6 @@ html.lb-open,html.menu-open{overflow:hidden}
 @media (min-width:768px){.sp-wm{font-size:220px}}
 @keyframes sp-lift{to{transform:translateY(-100%)}}
 @keyframes sp-toNav{to{transform:translate(-50%,-50%) translate(var(--tx),var(--ty)) scale(var(--ts))}}
-@keyframes sp-out{to{opacity:0}}
 @keyframes sp-ink{to{color:var(--text)}}
 @keyframes sp-rise{from{transform:translateY(.35em);opacity:0}}
 @keyframes sp-wob{30%{transform:rotate(-9deg)}65%{transform:rotate(6deg)}100%{transform:none}}
