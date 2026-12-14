@@ -235,12 +235,9 @@ def page(head_html, body_cls, inner, current=None, back=None, section_nav=False)
 def teaser(p, cls):
     chip = '<span class="chip mono">Concept data</span>' if p['concept'] else ''
     img = pic(p['teaser_img'], p['teaser_alt'], 'shot', loading='eager')
-    if p['id'] in ('posa', 'rp'):  # the two top cards of the desk: name and meta above the shot
-        body = ('<span class="tz-head"><span class="tz-name">%s</span><span class="mono tz-meta">%s</span></span>%s'
-                % (e(p['name']), e(p['teaser_meta']), img))
-    else:
-        body = ('<span class="tz-img">%s%s</span><span class="tz-cap"><span class="tz-name">%s</span>'
-                '<span class="mono tz-meta">%s</span></span>' % (img, chip, e(p['name']), e(p['teaser_meta'])))
+    # All four desk cards share one style (RiderPass added, Dec 2026).
+    body = ('<span class="tz-img">%s%s</span><span class="tz-cap"><span class="tz-name">%s</span>'
+            '<span class="mono tz-meta">%s</span></span>' % (img, chip, e(p['name']), e(p['teaser_meta'])))
     return ('<div class="deal %s"><a href="#%s" class="tz" data-teaser="%s" data-cursor="See %s ↓" aria-label="%s, jump to project">%s</a></div>'
             % (cls, p['id'], p['id'], e(p['name']), e(p['name']), body))
 

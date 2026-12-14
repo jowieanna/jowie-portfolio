@@ -812,22 +812,21 @@ html.cur .vid-frame,html.cur .vid-frame video{cursor:auto}
 .vid-fallback{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#F6F7F2}
 .vid-fallback a,.vid .cap a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .vid .cap a:hover{color:var(--accent)}
-/* Hero desk with RiderPass (Dec 2026): RiderPass and POSA share the top of the desk as a pair.
-   Same card style as POSA; AAH, Work Force, the intro card and the availability line keep their approved places. */
+/* Hero desk with RiderPass (Dec 2026): four cards, one in each corner around the intro card.
+   RiderPass and POSA take the top corners in the same card style, size and tilt as AAH and Work Force below. */
 @media (max-width:767.98px){
   .d-rp,.d-posa{grid-column:auto;position:relative;z-index:1;order:1}
-  .d-rp .tz,.d-posa .tz{display:flex;flex-direction:column;padding:12px 12px 24px;height:100%}
-  .d-rp .shot,.d-posa .shot{margin-top:auto}
-  .d-rp .tz>.tz-head,.d-posa .tz>.tz-head{padding:0}
-  .d-rp .tz-head,.d-posa .tz-head{flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:10px}
-  .d-rp .tz-name,.d-posa .tz-name{font-size:16px;font-variation-settings:"opsz" 36,"SOFT" 50}
+  .d-rp .tz,.d-posa .tz{display:block;padding:12px 12px 24px;height:100%}
   .d-rp .shot,.d-posa .shot{height:100px}
+  .d-rp .tz-name,.d-posa .tz-name{font-size:16px;font-variation-settings:"opsz" 36,"SOFT" 50}
 }
 @media (min-width:768px){
-  .stage{--rx:236;--px:744;--py:16;--pw:460;--ph:150}
-  .d-rp{left:calc(var(--rx)*var(--k));top:calc(var(--py)*var(--k));width:calc(var(--pw)*var(--k));--dd:calc(var(--deal,0s) + .02s);--fx:200;--fy:220}
-  .d-rp .tz{padding:calc(20*var(--k));transform:rotate(2deg)}
-  .d-rp .shot{height:calc(var(--ph)*var(--k));border-radius:calc(10*var(--k))}
-  .d-rp .tz-name{font-size:calc(24*var(--k))}
-  .d-posa{--dd:calc(var(--deal,0s) + .08s);--fx:-200}
+  .stage{--ax:120;--wx:960;--ry:16;--cy:252}
+  .d-rp{left:calc(var(--ax)*var(--k));top:calc(var(--ry)*var(--k));width:calc(var(--tw)*var(--k));--dd:calc(var(--deal,0s) + .02s);--fx:330;--fy:220}
+  .d-posa{left:calc(var(--wx)*var(--k));top:calc(var(--ry)*var(--k));width:calc(var(--tw)*var(--k));--fx:-330;--fy:220}
+  .d-rp .tz{padding:calc(16*var(--k));transform:rotate(-3deg)}
+  .d-posa .tz{padding:calc(16*var(--k));transform:rotate(3deg)}
+  .d-rp .shot,.d-posa .shot{height:calc(var(--th)*var(--k));border-radius:calc(10*var(--k))}
+  .d-rp .tz-name,.d-posa .tz-name{font-size:calc(20*var(--k))}
 }
+.d-rp .shot{object-position:center 40%}
