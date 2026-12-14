@@ -28,7 +28,8 @@ LAB = json.load(open(LAB_FILE, encoding='utf-8'))
 PUB = os.environ.get('JOWIE_OUT', PUB)
 EXPERIMENTS = [x for x in LAB['experiments'] if x.get('published', True)]
 WM_PATH = open(os.path.join(SRC, 'content', 'wordmark-path.txt')).read().strip()
-CSS_V = JS_V = '1'
+CSS_V = '4'
+JS_V = '1'
 
 # Intrinsic sizes of the supplied renditions (asset-manifest.json).
 IMG = {
@@ -238,8 +239,8 @@ def teaser(p, cls):
     # All four desk cards share one style (RiderPass added, Dec 2026).
     body = ('<span class="tz-img">%s%s</span><span class="tz-cap"><span class="tz-name">%s</span>'
             '<span class="mono tz-meta">%s</span></span>' % (img, chip, e(p['name']), e(p['teaser_meta'])))
-    return ('<div class="deal %s"><a href="#%s" class="tz" data-teaser="%s" data-cursor="See %s ↓" aria-label="%s, jump to project">%s</a></div>'
-            % (cls, p['id'], p['id'], e(p['name']), e(p['name']), body))
+    return ('<div class="deal %s"><a href="#%s" class="tz" data-teaser="%s" data-cursor="See %s ↓">%s</a></div>'
+            % (cls, p['id'], p['id'], e(p['name']), body))
 
 
 ABOUT = [
@@ -337,8 +338,8 @@ def lab_band():
     return ('<section class="lab fx-bg" id="lab" aria-label="The Lab"><div class="lab-in wrap">'
             '<div class="lab-intro fx"><p class="mono eyebrow">The Lab</p>'
             '<h2 class="lab-h">Things I\'m exploring.</h2>'
-            '<p class="lab-p">A multidisciplinary playground for design, visual culture and technology. Exploring graphic design, branding, motion, 3D, interactive experiences and creative code.</p>'
-            '<div class="lab-line"><p>Selected Work shows what I can do. The Lab shows what I\'m curious enough to explore.</p></div>'
+            '<p class="lab-p">A creative space for curious ideas, visual experiments and explorations across design and technology.</p>'
+            '<div class="lab-line"><p>Selected Work shows what I can do. The Lab shows what I\'m curious enough to discover.</p></div>'
             '%s<a class="lab-cta" href="/lab">Explore the Lab →</a></div>'
             '%s</div></section>' % (feat, lab_field('fx')))
 
@@ -469,22 +470,21 @@ def ending(p):
 
     def edge(q, side):
         lab = '← Previous' if side == 'prev' else 'Next →'
-        return ('<a href="/work/%s" class="edge edge-%s" data-edge="%s" data-cursor="%s" aria-label="%s case study: %s">'
+        return ('<a href="/work/%s" class="edge edge-%s" data-edge="%s" data-cursor="%s">'
                 '<span class="mono e-lab">%s</span><span class="e-name">%s</span><span class="mono e-desc">%s</span></a>'
-                % (q['slug'], side, side, '←' if side == 'prev' else '→', 'Previous' if side == 'prev' else 'Next',
-                   e(q['name']), lab, e(q['name']), e(q['descriptor'])))
+                % (q['slug'], side, side, '←' if side == 'prev' else '→', lab, e(q['name']), e(q['descriptor'])))
 
     def mcard(q, side):
         chip = '<span class="chip mono">Concept data</span>' if q['concept'] else ''
         lab = '← Previous' if side == 'prev' else 'Next →'
-        return ('<a href="/work/%s" class="m-card m-%s" aria-label="%s case study: %s"><span class="m-thumb">%s%s</span>'
+        return ('<a href="/work/%s" class="m-card m-%s"><span class="m-thumb">%s%s</span>'
                 '<span class="m-txt"><span class="mono m-lab">%s</span><span class="m-name">%s</span><span class="mono m-desc">%s</span></span></a>'
-                % (q['slug'], side, 'Previous' if side == 'prev' else 'Next', e(q['name']),
+                % (q['slug'], side,
                    pic(q['teaser_img'], '', 'm-img'), chip, lab, e(q['name']), e(q['descriptor'])))
 
     dots = ''.join('<i class="%s" title="%s"></i>' % ('on' if q is p else '', e(q['name'])) for q in PROJECTS)
     return ('<section class="ending t-night" aria-label="End of case study" data-ending>'
-            '<div class="e-lines"><p class="big" aria-label="Curious by nature."><span aria-hidden="true">Cur<span class="l">ı<i class="glance"></i></span>ous by nature.</span></p>'
+            '<div class="e-lines"><p class="big"><span class="sr-only">Curious by nature.</span><span aria-hidden="true">Cur<span class="l">ı<i class="glance"></i></span>ous by nature.</span></p>'
             '<p class="big">Always building.<i class="caret" aria-hidden="true"></i></p>'
             '<p class="e-thanks">Thanks for spending time with this project.</p></div>'
             '<div class="e-edges">%s%s</div>'
@@ -563,7 +563,7 @@ def lab_page():
                        % ''.join('<button type="button" class="tag" data-filter="%s" aria-pressed="false">%s</button>' % (e(c), e(c)) for c in cats))
         top = head_block % ('The Lab · %d experiment%s' % (len(EXPERIMENTS), '' if len(EXPERIMENTS) == 1 else 's'),
                             'Things I\'m exploring.',
-                            'A multidisciplinary playground for design, visual culture and technology. Exploring graphic design, branding, motion, 3D, interactive experiences and creative code.',
+                            'A creative space for curious ideas, visual experiments and explorations across design and technology.',
                             filters, lab_field('lp-map'))
         body = '<section class="lp-grid wrap" aria-label="Experiments">%s</section>' % ''.join(lab_entry(x, i) for i, x in enumerate(EXPERIMENTS))
     else:
@@ -571,7 +571,7 @@ def lab_page():
         top = head_block % ('<i class="status-dot" aria-hidden="true"></i>The Lab is warming up',
                             'Something interesting is taking shape.',
                             'This is where experiments, unexpected ideas and creative explorations will live. I\'m currently putting the first collection together.',
-                            '<div class="lp-soon"><p class="mono eyebrow">On the workbench</p><ul class="tags lp-cats">%s</ul>'
+                            '<div class="lp-soon"><p class="mono eyebrow">On my radar</p><p class="lp-sub">Creative interests, emerging ideas and areas I\'m curious to explore.</p><ul class="tags lp-cats">%s</ul>'
                             '<p class="lp-close">Come back soon. The interesting stuff is on its way.</p>'
                             '<a class="text-link" href="/#work">Meanwhile, see selected work</a></div>' % cats,
                             lab_field('lp-map lp-warm'))

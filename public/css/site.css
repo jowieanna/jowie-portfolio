@@ -465,6 +465,7 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 @media (min-width:600px){.sec{margin-bottom:112px}.sec h2{margin-bottom:24px;line-height:1.15}.sec h3{font-size:22px}}
 @media (min-width:1200px){.sec{margin-bottom:120px}}
 .note{margin:28px 0 0;padding:4px 0 4px 16px;border-left:2px solid var(--accent);font-size:15px;line-height:1.6;color:var(--muted)}
+.sec p.note{margin-top:28px}
 .note b{display:block;margin-bottom:4px;font-family:"DM Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 @media (min-width:600px){.note{padding-left:20px;font-size:16px}}
 .sec .note b{color:var(--accent)}
@@ -506,6 +507,8 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 @media (min-width:900px){.cs-aah article[style*="grid-template-columns:140px"]{grid-template-columns:140px 1fr 1fr!important;gap:32px!important;padding:36px 0!important}.cs-aah article[style*="grid-template-columns:140px"] span[style*="font-size:64px"]{font-size:64px!important}.cs-aah article[style*="grid-template-columns:140px"] h3{font-size:34px!important}}
 .cs-aah figure.card[aria-label]{padding:24px!important}
 .cs-aah figure.card[aria-label] span[style*="font-size:24px"]{font-size:16px!important}
+/* engagement loop: 2×2 below 400 px so the four labels never touch (Jowie, 9 Dec); unchanged from 400 px up */
+@media (max-width:399px){.cs-aah figure[aria-label^="Discover"]>div>div{flex-wrap:wrap;row-gap:28px}.cs-aah figure[aria-label^="Discover"]>div>div>div{flex:0 0 50%!important}.cs-aah figure[aria-label^="Discover"]>div>div>i{display:none}}
 @media (min-width:600px){.cs-aah figure.card[aria-label]{padding:40px!important}.cs-aah figure.card[aria-label] span[style*="font-size:24px"]{font-size:24px!important}}
 .sec p[style*="font-size:64px"]{font-size:48px!important}
 @media (min-width:900px){.sec p[style*="font-size:64px"]{font-size:64px!important}}
@@ -552,7 +555,7 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 .lb-stage.zoomed .lb-img{max-width:none;max-height:none;cursor:zoom-out;animation:none}
 @keyframes lbGrow{from{transform:scale(.86);opacity:0}}
 .lb-chip{position:absolute;right:24px;top:12px}
-.lb-prev,.lb-next{position:absolute;top:calc(50% - 66px)}
+.lb-prev,.lb-next{position:absolute;top:calc(50% - 66px);z-index:2;pointer-events:auto}
 .lb-prev{left:40px}.lb-next{right:40px}
 .lb-band{position:absolute;left:16px;right:16px;bottom:0;height:176px;padding:16px 0 calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;border-top:1px solid #2A242C;display:flex;flex-direction:column;gap:12px}
 .lb-name{margin:0 0 6px}.lb-name .acc{color:#F4A9C4}.lb-name .mu{color:#A69BA3}
@@ -566,7 +569,7 @@ html:not(.js) .deal,.no-deal .deal{animation:none}
 .lb-swipe{font-size:11px;color:#A69BA3;margin:0}
 .lb-mnav{display:flex;gap:10px}
 .lb .lb-prev,.lb .lb-next{display:none}
-.lb.single .lb-prev,.lb.single .lb-next,.lb.single .lb-mnav,.lb.single .lb-dots,.lb.single .lb-count{display:none!important}
+.lb.single .lb-prev,.lb.single .lb-next,.lb.single .lb-mnav,.lb.single .lb-dots,.lb.single .lb-count,.lb.single .lb-mv{display:none!important}
 @media (min-width:900px){
   .lb-top{left:40px;right:40px;height:88px;top:0}
   .lb-hint{display:inline}
@@ -685,7 +688,10 @@ html.lb-open,html.menu-open{overflow:hidden}
 @keyframes spFail{to{opacity:0;visibility:hidden}}
 .splash{position:fixed;inset:0;z-index:200;pointer-events:none}
 .sp-sheet{position:absolute;inset:0;background:var(--night);animation:sp-lift .5s var(--ease-inout) 1.95s both}
-.sp-mover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:sp-toNav .45s var(--ease-inout) 1.95s both,sp-out .1s linear 2.4s both}
+.sp-mover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:sp-toNav .45s var(--ease-inout) 1.95s both}
+/* One wordmark at a time: the nav wordmark stays hidden while the splash runs; the splash wordmark lands exactly on it
+   at 2.4s and the two swap when the splash is removed. A skip fades the splash out, so the nav wordmark shows then. */
+.sp-live .nav .nav-wm .wm{visibility:hidden}.sp-live:has(.splash.done) .nav .nav-wm .wm{visibility:visible}
 .sp-wm{font-size:96px;line-height:1;white-space:nowrap;display:inline-block;color:var(--night-text);animation:sp-ink .45s 1.95s both}
 .sp-wm .l{position:relative;display:inline-block;height:1em;vertical-align:top}
 .sp-wm .l svg{display:block;width:100%;height:1em;overflow:visible}
@@ -699,7 +705,6 @@ html.lb-open,html.menu-open{overflow:hidden}
 @media (min-width:768px){.sp-wm{font-size:220px}}
 @keyframes sp-lift{to{transform:translateY(-100%)}}
 @keyframes sp-toNav{to{transform:translate(-50%,-50%) translate(var(--tx),var(--ty)) scale(var(--ts))}}
-@keyframes sp-out{to{opacity:0}}
 @keyframes sp-ink{to{color:var(--text)}}
 @keyframes sp-rise{from{transform:translateY(.35em);opacity:0}}
 @keyframes sp-wob{30%{transform:rotate(-9deg)}65%{transform:rotate(6deg)}100%{transform:none}}
@@ -753,6 +758,7 @@ html.lb-open,html.menu-open{overflow:hidden}
 .lp-map{height:320px;margin:0;border-radius:20px;background-color:var(--lab-bg)}
 .lp-soon{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .lp-soon .eyebrow{margin:0 0 14px}
+.lp-sub{margin:0 0 20px;color:var(--text-2);max-width:620px}
 .lp-cats{list-style:none;margin:0 0 28px;padding:0}
 .lp-close{font-family:Fraunces,serif;font-style:italic;font-size:var(--lab-line);line-height:1.35;font-variation-settings:"opsz" 72,"SOFT" 50;margin:0 0 20px}
 .lp-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
@@ -812,14 +818,9 @@ html.cur .vid-frame,html.cur .vid-frame video{cursor:auto}
 .vid-fallback{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#F6F7F2}
 .vid-fallback a,.vid .cap a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .vid .cap a:hover{color:var(--accent)}
-/* Hero desk with RiderPass (Dec 2026): four cards, one in each corner around the intro card.
-   RiderPass and POSA take the top corners in the same card style, size and tilt as AAH and Work Force below. */
-@media (max-width:767.98px){
-  .d-rp,.d-posa{grid-column:auto;position:relative;z-index:1;order:1}
-  .d-rp .tz,.d-posa .tz{display:block;padding:12px 12px 24px;height:100%}
-  .d-rp .shot,.d-posa .shot{height:100px}
-  .d-rp .tz-name,.d-posa .tz-name{font-size:16px;font-variation-settings:"opsz" 36,"SOFT" 50}
-}
+/* Hero desk with RiderPass (Dec 2026): four cards, one in each corner around the intro card (768 px and up).
+   RiderPass and POSA take the top corners in the same card style, size and tilt as AAH and Work Force below.
+   On phones the desk cards stay hidden (intro-only mobile hero, below). */
 @media (min-width:768px){
   .stage{--ax:120;--wx:960;--ry:16;--cy:252}
   .d-rp{left:calc(var(--ax)*var(--k));top:calc(var(--ry)*var(--k));width:calc(var(--tw)*var(--k));--dd:calc(var(--deal,0s) + .02s);--fx:330;--fy:220}
@@ -830,3 +831,23 @@ html.cur .vid-frame,html.cur .vid-frame video{cursor:auto}
   .d-rp .tz-name,.d-posa .tz-name{font-size:calc(20*var(--k))}
 }
 .d-rp .shot{object-position:center 40%}
+
+/* Mobile home: keep the introduction card; let the work begin immediately below. */
+@media (max-width:767.98px){
+  .stage{
+    display:block;
+    padding:16px var(--m) 24px;
+  }
+  .stage>.deal{
+    display:none;
+  }
+  .stage>.avail{
+    display:block;
+    position:static;
+    margin:16px 0 0;
+  }
+  .stage>.intro{
+    width:100%;
+    margin:0;
+  }
+}
