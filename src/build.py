@@ -152,12 +152,12 @@ def nav(current=None, back=None, current_is_section=False):
             '<button class="pill mono nav-copy" type="button" data-copy aria-describedby="copy-status">Get in touch</button>'
             '<button class="pill mono nav-menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">Menu</button>'
             '</div></div></header>'
-            % (wordmark(), back_link, link('work', 'Work', '/#work'), link('about', 'About', '/#about'),
+            % (wordmark(), back_link, link('work', 'Work', '/work/' + PROJECTS[0]['slug']), link('about', 'About', '/#about'),
                link('lab', 'Lab', '/lab'), TOGGLE))
 
 
 def menu_sheet(current=None):
-    items = [('work', '01', 'Work', '/#work'), ('about', '02', 'About', '/#about'), ('lab', '03', '<em>Lab</em>', '/lab')]
+    items = [('work', '01', 'Work', '/work/' + PROJECTS[0]['slug']), ('about', '02', 'About', '/#about'), ('lab', '03', '<em>Lab</em>', '/lab')]
     links = ''.join('<a href="%s" class="m-big" data-menu-link="%s"%s><span class="mono">%s</span>%s<i aria-hidden="true"></i></a>'
                     % (h, k, ' aria-current="page"' if k == current else '', n, lab) for k, n, lab, h in items)
     return ('<div class="menu t-night" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>'
@@ -235,9 +235,9 @@ def page(head_html, body_cls, inner, current=None, back=None, section_nav=False)
 def teaser(p, cls):
     chip = '<span class="chip mono">Concept data</span>' if p['concept'] else ''
     img = pic(p['teaser_img'], p['teaser_alt'], 'shot', loading='eager')
-    if p['id'] == 'posa':
-        body = ('<span class="tz-head"><span class="tz-name">POSA</span><span class="mono tz-meta">%s</span></span>%s'
-                % (e(p['teaser_meta']), img))
+    if p['id'] in ('posa', 'rp'):  # the two top cards of the desk: name and meta above the shot
+        body = ('<span class="tz-head"><span class="tz-name">%s</span><span class="mono tz-meta">%s</span></span>%s'
+                % (e(p['name']), e(p['teaser_meta']), img))
     else:
         body = ('<span class="tz-img">%s%s</span><span class="tz-cap"><span class="tz-name">%s</span>'
                 '<span class="mono tz-meta">%s</span></span>' % (img, chip, e(p['name']), e(p['teaser_meta'])))
@@ -355,7 +355,7 @@ def home():
             '<p class="mono intro-role">Product Designer</p><p class="intro-p">%s</p></section>'
             '<p class="mono avail"><i aria-hidden="true"></i>%s</p>'
             '</div></section>'
-            % (teaser(P['posa'], 'd-posa'), teaser(P['aah'], 'd-aah'), teaser(P['wf'], 'd-wf'),
+            % (teaser(P['rp'], 'd-rp') + teaser(P['posa'], 'd-posa'), teaser(P['aah'], 'd-aah'), teaser(P['wf'], 'd-wf'),
                wordmark('wm', label='jowie'), e(SITE['intro']), e(SITE['availability'])))
     spread = ('<div class="spread wrap" data-spread>%s'
               '<div class="gutter" aria-hidden="true"><i class="gd"></i><i class="gd"></i><i class="gd"></i>'
@@ -363,7 +363,7 @@ def home():
               '<section class="work" id="work-list" aria-label="Selected work"><p class="mono eyebrow fx">Selected work · %d</p>%s</section>'
               '</div>' % (about_html(), len(PROJECTS), ''.join(project_unit(p) for p in PROJECTS)))
     inner = '<main id="main" tabindex="-1">%s%s%s</main>%s%s' % (desk, spread, lab_band(), footer(), splash_template())
-    h = head(pg['title'], pg['description'], '/', pg['og_image'], pg['og_title'], OG_ALT['home'], preload_lead='posa-dashboard')
+    h = head(pg['title'], pg['description'], '/', pg['og_image'], pg['og_title'], OG_ALT['home'], preload_lead='rp-cover')
     return page(h, 'home', inner, current='work', section_nav=True)
 
 
