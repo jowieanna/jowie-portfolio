@@ -138,3 +138,12 @@ On touch screens a blinking caret sits right after the footer wordmark ("jowie")
 - On touch screens the two dots blink by themselves (`blinkTouch`, 3.2 s cycle). The desktop blink is unchanged.
 
 **Reduce Motion (Jowie's decision, 8 Dec 2026, build 160e838)**: the splash and the footer's two-dot blink are part of the experience, so they now play whether Reduce Motion is on or off, on desktop and mobile. All other reduced-motion behaviour stays as it was, including the card deal after the splash (the cards simply appear) and the footer hop.
+
+## RiderPass, the fourth project (Jowie, 14 Dec 2026)
+A targeted addition. The homepage hero desk, About, navigation, Lab, palette, type and the other case studies' content are unchanged.
+- **Work list:** RiderPass comes first (`src/content/site.json`, id `rp`); the eyebrow reads "Selected work · 4" and the other cards are renumbered 02–04. The hero desk keeps its three approved cards.
+- **Case study:** `/work/riderpass` from `src/content/riderpass.meta.json` and `riderpass.sections.html`, copy as Jowie supplied it. Facts follow the AAH pattern (Role, Contribution incl. AI-assisted development, Platform, Status, Year).
+- **Endings:** prev/next and "n / 4" now follow the project list, so POSA's previous and Work Force's next are RiderPass.
+- **Images:** from the RiderPass project files, converted to WebP + AVIF (`rp-*`). The card cover is the two phones from the RiderPass hero on its own forest background. Phone screens sit three to a figure (`.scr-row`), one lightbox set per figure; below 600 px they scroll sideways.
+- **Walkthrough video:** `public/media/riderpass-walkthrough.mp4` is the original file, not re-encoded (H.264 High 1920×1080 30 fps, AAC, 68.8 s, 7.8 MB, moov at the front). Native controls, no autoplay, `preload="none"`, `playsinline`, a poster frame taken from the video at 35 s, and a direct link to the file. The vertical cut is kept in the project files only.
+- **Local preview:** `serve.py` now answers byte-range requests, as Vercel does, so the video can seek locally.

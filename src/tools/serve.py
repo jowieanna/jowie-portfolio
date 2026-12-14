@@ -27,6 +27,19 @@ class H(http.server.SimpleHTTPRequestHandler):
                 body = open(os.path.join(PUB, '404.html'), 'rb').read()
                 self.send_response(404); self.send_header('Content-Type', 'text/html; charset=utf-8')
                 self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body); return
+        rng = self.headers.get('Range', '')
+        if rng.startswith('bytes=') and os.path.isfile(fs):
+            # Byte ranges, as Vercel serves them, so the video can seek in the local preview.
+            size = os.path.getsize(fs)
+            a, _, b = rng[6:].split(',')[0].partition('-')
+            start = int(a) if a else max(0, size - int(b))
+            end = min(int(b), size - 1) if a and b else size - 1
+            with open(fs, 'rb') as f:
+                f.seek(start); body = f.read(end - start + 1)
+            self.send_response(206); self.send_header('Content-Type', self.guess_type(fs))
+            self.send_header('Content-Range', 'bytes %d-%d/%d' % (start, end, size))
+            self.send_header('Accept-Ranges', 'bytes'); self.send_header('Content-Length', str(len(body)))
+            self.end_headers(); self.wfile.write(body); return
         return super().do_GET()
     def guess_type(self, p):
         if p.endswith('.webmanifest'): return 'application/manifest+json'

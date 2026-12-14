@@ -1,0 +1,99 @@
+<section id="overview" class="sec txt">
+<p class="mono lbl">01 / Overview</p>
+<h2>One place for the documents riders need.</h2>
+<p>RiderPass is a document wallet designed around the everyday needs of dispatch riders.</p>
+<p>Documents come from different issuers, contain different details and have different expiry dates. Keeping track of them can become inconvenient, especially when riders need to access them quickly.</p>
+<p>I explored how a mobile product could bring these documents together, make expiry dates easier to manage and provide a quicker way to access saved copies.</p>
+<p>The current version is an MVP prototype. It demonstrates the product direction and its main flows, but it has not been launched or tested with riders. There is still room to learn and improve it.</p>
+</section>
+<section id="challenge" class="sec txt">
+<p class="mono lbl">02 / The challenge</p>
+<h2>Making document management less of a hassle.</h2>
+<p>The idea came from a conversation with a Lagos dispatch rider who described being stopped during roadside inspections and having to produce different documents.</p>
+<p>That conversation got me thinking about how riders currently manage their documents, where they keep digital copies and how they remember expiry dates.</p>
+<p>One conversation is not enough to establish that every rider has the same problem or that an app is the answer. I treated it as a starting point for exploration rather than a validated product opportunity.</p>
+<p>Trust was also an important consideration. A photo of a document is not the same as official verification, and having a digital copy does not automatically mean the original is no longer needed.</p>
+</section>
+<section id="role" class="sec txt">
+<p class="mono lbl">03 / My role</p>
+<h2>Taking the idea from a problem to a working prototype.</h2>
+<p>This was an independent project, so I worked across the product and design process.</p>
+<p>My work included:</p>
+<ol style="margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)">
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">01</span><span>Exploring the problem and researching relevant Nigerian document requirements.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">02</span><span>Reviewing existing digital wallets and identity products.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">03</span><span>Defining the product direction, core features and MVP scope.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">04</span><span>Mapping the information architecture, user journeys and flows.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">05</span><span>Developing the brand identity and reusable design system.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">06</span><span>Designing the mobile experience and its interaction states.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">07</span><span>Taking the designs into a working prototype and reviewing the main flows.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">08</span><span>Documenting product decisions, limitations and areas that need validation.</span></li>
+</ol>
+<p class="note"><b>Note</b>The initial direction was informed by desk research, available documentation and the original conversation. I have not yet conducted primary research with dispatch riders or fleet managers.</p>
+</section>
+<section id="decisions" class="sec txt">
+<p class="mono lbl">04 / Product decisions</p>
+<h2>Keeping the experience focused on what matters.</h2>
+<p>I wanted the first version to solve a clear problem without making the product unnecessarily complicated.</p>
+<p><b>Quick Access first.</b> Riders should be able to reach their saved documents without having to move through several screens. This informed the home dashboard and document-access flow.</p>
+<p><b>Document management.</b> Each document has its own details and expiry date, making it easier to see what is available and what needs attention.</p>
+<p><b>Clear verification states.</b> Uploading a document does not mean it has been verified. RiderPass distinguishes between Uploaded, Employer verified, Issuer verified and Needs attention. The employer and issuer verification states are not connected to real services in this MVP.</p>
+<p><b>Offline access.</b> Saved documents should remain accessible when connectivity is unreliable. This is an important part of the product direction, although real-world device and offline behaviour still needs further testing.</p>
+<p><b>Privacy.</b> Documents are sensitive, so privacy controls, an optional app lock and the ability to manage or delete data are part of the experience.</p>
+<p><b>What I left out.</b> I deferred features such as an employer portal, QR verification and government integrations. These would require legitimate partnerships, reliable verification processes and further research.</p>
+<figure class="wide fig screens"><img src="@img:rp-quick-access" alt="Quick Access screen listing six saved documents with their expiry dates and verification labels, and a warning that one document has expired" data-name="Quick Access"><img src="@img:rp-verification" alt="Verification screen explaining what Uploaded, Employer verified, Issuer verified and Needs attention mean" data-name="Verification labels"><img src="@img:rp-offline" alt="A saved vehicle licence opened for presentation while the phone is offline, marked Uploaded and not independently verified" data-name="A saved copy, offline"><figcaption class="cap">Quick Access · What each verification label means · A saved copy opened offline</figcaption></figure>
+</section>
+<section id="experience" class="sec txt">
+<p class="mono lbl">05 / The experience</p>
+<h2>Working through the rider experience.</h2>
+<p>I structured the experience around the things riders would need to do most often: get started, add documents, check their status and access them when needed.</p>
+<p>The main areas include:</p>
+<ol style="margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)">
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">01</span><span><b>Onboarding:</b> Introducing the product and helping riders get started.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">02</span><span><b>Adding documents:</b> Providing a way to add document details and saved copies.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">03</span><span><b>Home dashboard:</b> Showing an overview of documents and items that need attention.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">04</span><span><b>Document wallet:</b> Bringing saved documents together in one place.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">05</span><span><b>Quick Access:</b> Making important saved documents easier to open.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">06</span><span><b>Rider ID:</b> Providing a central view of the rider's profile information.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">07</span><span><b>Activity and reminders:</b> Showing relevant activity and helping riders keep track of expiry dates.</span></li>
+<li style="display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--accent);padding-top:5px">08</span><span><b>Privacy and settings:</b> Giving riders control over their account and document-related settings.</span></li>
+</ol>
+<p style="margin-top:28px">I also considered states such as an empty wallet, expired documents, denied camera permissions and offline use.</p>
+<figure class="wide fig"><img src="@img:rp-overview" alt="Six RiderPass screens side by side: Welcome, Home, Documents, Quick Access, a document opened for presentation, and Rider ID"><figcaption class="cap">Six screens from the prototype, from the welcome screen to Rider ID</figcaption></figure>
+<figure class="wide fig screens"><img src="@img:rp-checklist" alt="Onboarding checklist asking the rider to add their core documents: driver's licence, vehicle licence, insurance certificate, proof of ownership and roadworthiness certificate" data-name="Adding core documents"><img src="@img:rp-expired" alt="An expired insurance certificate marked Needs attention, with a prompt to renew it and replace the copy" data-name="An expired document"><img src="@img:rp-reminders" alt="Expiry reminder settings with reminders 30, 7 and 1 day before a document expires, and the reminders coming up" data-name="Expiry reminders"><figcaption class="cap">Adding core documents · An expired document · Expiry reminders</figcaption></figure>
+<p class="note"><b>Sample data</b>The prototype uses fictional sample data. Phone verification and employer or issuer verification are simulated, not connected to real services.</p>
+</section>
+<section id="walkthrough" class="sec txt">
+<p class="mono lbl">06 / Explore the prototype</p>
+<h2>See how RiderPass works.</h2>
+<p>I put together a video walkthrough to show the main parts of the RiderPass experience, from onboarding and adding documents to managing saved documents and accessing them through Quick Access.</p>
+<p>The video gives a closer look at how the different screens and flows fit together.</p>
+<figure class="wide fig vid fx" aria-labelledby="walkthrough-cap"><div class="vid-frame" data-cursor-hide><video controls playsinline preload="none" width="1920" height="1080" poster="/media/riderpass-walkthrough-poster.jpg" aria-describedby="walkthrough-cap"><source src="/media/riderpass-walkthrough.mp4" type="video/mp4"><p class="vid-fallback">This browser can't play the video here. <a href="/media/riderpass-walkthrough.mp4">Open the RiderPass walkthrough (MP4, 7.8 MB)</a>.</p></video></div><figcaption class="cap" id="walkthrough-cap">Recorded product walkthrough · 1:09 · With music · <a href="/media/riderpass-walkthrough.mp4" target="_blank" rel="noopener">Open the video file (MP4, 7.8 MB)</a></figcaption></figure>
+<p class="note"><b>Prototype note</b>RiderPass is currently an MVP prototype. Some interactions and verification states are simulated and are not connected to external verification services. The prototype has not yet been validated with actual dispatch riders.</p>
+</section>
+<section id="system" class="sec txt">
+<p class="mono lbl">07 / Design system</p>
+<h2>Creating a consistent experience.</h2>
+<p>I wanted the visual direction to feel practical and dependable rather than like another finance app.</p>
+<p>The interface uses deep forest green, bright lime and warm neutral colours to create a clear visual hierarchy. I developed reusable styles and components for typography, spacing, buttons, form fields, document cards, status indicators and navigation.</p>
+<p>The system was designed to keep the experience consistent and make important information easy to recognise.</p>
+<figure class="wide fig"><img src="@img:rp-design-system" alt="RiderPass foundations: colour palette, Manrope type scale, verification state labels, 4-point spacing scale, corner radii and buttons"><figcaption class="cap">Foundations: colour, type, verification states, spacing, radius and buttons</figcaption></figure>
+</section>
+<section id="prototype" class="sec txt">
+<p class="mono lbl">08 / From design to prototype</p>
+<h2>Making the main flows work.</h2>
+<p>After defining the experience and designing the screens, I took the work into a functioning Android-first prototype.</p>
+<p>I focused on the main flows: getting started, adding and managing documents, viewing saved copies, tracking expiry information and accessing documents.</p>
+<p>I also considered error states and situations where the experience might not go as expected.</p>
+<p>Some functionality is simulated. For example, OTP does not send a real SMS, and employer or issuer verification does not connect to external services.</p>
+<p>I reviewed the main flows and used automated tests where applicable. The prototype has not yet been tested on physical Android hardware, so device behaviour and hardware-dependent features still need further testing.</p>
+</section>
+<section id="reflection" class="sec txt" style="margin-bottom:0">
+<p class="mono lbl">09 / Reflection</p>
+<h2>A starting point, not the finished product.</h2>
+<p>Working on RiderPass made me think more carefully about the difference between making information easy to access and making it trustworthy.</p>
+<p>A document wallet can help organise saved copies, but it cannot independently confirm whether a document is valid. That distinction influenced the product decisions and the way verification is presented.</p>
+<p>The next step would be to speak with dispatch riders and fleet managers, test the Quick Access and reminder flows, try the experience on affordable Android devices and investigate the practical and legal limitations around digital document copies.</p>
+<p>RiderPass is an MVP, not a finished or validated product. The current version gives me something concrete to test, learn from and improve.</p>
+<p class="note"><b>Disclaimer</b>RiderPass is an independent product concept and prototype. It is not affiliated with FRSC, LASTMA, VIO, NIID, NAICOM or any delivery company. It does not replace original documents or provide official document verification. All sample data is fictional.</p>
+</section>
