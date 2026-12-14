@@ -1,0 +1,25 @@
+{
+ "eyebrow": "Selected work / Independent product concept · 2026",
+ "h1": "Helping dispatch riders keep their documents organised and accessible.",
+ "lede": "RiderPass is a mobile product concept for Lagos dispatch riders. It gives riders a place to store their essential documents, keep track of expiry dates and access saved copies when they need them.",
+ "lede_more": "The project started with a conversation about the difficulty of keeping track of different documents while working on the road. I explored how a simple mobile experience could make that process easier.",
+ "facts": [
+  ["Role", "Product Designer"],
+  ["Contribution", "Product direction, UX/UI design &amp; AI-assisted development"],
+  ["Platform", "Android-first mobile app"],
+  ["Status", "MVP prototype"],
+  ["Year", "2026"]
+ ],
+ "rail": [
+  ["overview", "Overview"],
+  ["challenge", "The challenge"],
+  ["role", "My role"],
+  ["decisions", "Product decisions"],
+  ["experience", "The experience"],
+  ["walkthrough", "Explore the prototype"],
+  ["system", "Design system"],
+  ["prototype", "From design to prototype"],
+  ["reflection", "Reflection"]
+ ],
+ "lead_alt": "RiderPass: the home screen with Quick Access and items that need attention, next to a saved driver's licence opened for presentation. All data is fictional."
+}

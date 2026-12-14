@@ -11,7 +11,7 @@ import asyncio, json, sys
 from playwright.async_api import async_playwright
 
 B = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8080'
-PAGES = ['/', '/work/posa', '/work/anime-after-hours', '/work/work-force', '/lab']
+PAGES = ['/', '/work/riderpass', '/work/posa', '/work/anime-after-hours', '/work/work-force', '/lab']
 PHONES = [320, 375, 390, 430]
 WIDTHS = [320, 360, 390, 599, 600, 767, 768, 899, 900, 1199, 1200, 1365, 1366, 1679, 1680, 1920, 2560]
 fails, passes = [], [0]

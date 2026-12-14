@@ -799,6 +799,38 @@ html.lb-open,html.menu-open{overflow:hidden}
 }
 @keyframes blinkTouch{0%,84%,100%{transform:scaleY(1)}88%{transform:scaleY(.08)}92%{transform:scaleY(1)}}
 
+/* RiderPass case study (Dec 2026): a second intro paragraph, rows of phone screens, the walkthrough video.
+   Built from the existing figure styles (.fig plate, .zi lightbox trigger, .cap) so it reads as the same system. */
+.cs-lede.cs-lede-a{margin-bottom:16px}
+.scr-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.scr-row .zi{border-radius:18px}
+.scr-img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px var(--hair),0 10px 24px -18px var(--shadow)}
+@media (max-width:599.98px){
+  .scr-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:64%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+  .scr-row::-webkit-scrollbar{display:none}
+  .scr-row .zi{scroll-snap-align:center}
+  .scr-img{border-radius:14px}
+}
+@media (min-width:900px){.scr-row{gap:24px}.scr-row .zi,.scr-img{border-radius:22px}}
+.vid-frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#172820}
+.vid-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#172820}
+html.cur .vid-frame,html.cur .vid-frame video{cursor:auto}
+.vid-fallback{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#F6F7F2}
+.vid-fallback a,.vid .cap a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.vid .cap a:hover{color:var(--accent)}
+/* Hero desk with RiderPass (Dec 2026): four cards, one in each corner around the intro card (768 px and up).
+   RiderPass and POSA take the top corners in the same card style, size and tilt as AAH and Work Force below.
+   On phones the desk cards stay hidden (intro-only mobile hero, below). */
+@media (min-width:768px){
+  .stage{--ax:120;--wx:960;--ry:16;--cy:252}
+  .d-rp{left:calc(var(--ax)*var(--k));top:calc(var(--ry)*var(--k));width:calc(var(--tw)*var(--k));--dd:calc(var(--deal,0s) + .02s);--fx:330;--fy:220}
+  .d-posa{left:calc(var(--wx)*var(--k));top:calc(var(--ry)*var(--k));width:calc(var(--tw)*var(--k));--fx:-330;--fy:220}
+  .d-rp .tz{padding:calc(16*var(--k));transform:rotate(-3deg)}
+  .d-posa .tz{padding:calc(16*var(--k));transform:rotate(3deg)}
+  .d-rp .shot,.d-posa .shot{height:calc(var(--th)*var(--k));border-radius:calc(10*var(--k))}
+  .d-rp .tz-name,.d-posa .tz-name{font-size:calc(20*var(--k))}
+}
+.d-rp .shot{object-position:center 40%}
 
 /* Mobile home: keep the introduction card; let the work begin immediately below. */
 @media (max-width:767.98px){

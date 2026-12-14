@@ -28,7 +28,7 @@ LAB = json.load(open(LAB_FILE, encoding='utf-8'))
 PUB = os.environ.get('JOWIE_OUT', PUB)
 EXPERIMENTS = [x for x in LAB['experiments'] if x.get('published', True)]
 WM_PATH = open(os.path.join(SRC, 'content', 'wordmark-path.txt')).read().strip()
-CSS_V = '3'
+CSS_V = '4'
 JS_V = '1'
 
 # Intrinsic sizes of the supplied renditions (asset-manifest.json).
@@ -38,12 +38,18 @@ IMG = {
     'posa-take-order': (1440, 1024), 'posa-all-products': (1440, 1068),
     'posa-all-categories': (1440, 1068), 'posa-online-shop': (1440, 1481),
     'posa-subscription': (1440, 1916),
+    # RiderPass (project files, converted for the web by the same WebP + AVIF pair)
+    'rp-hero': (1600, 1000), 'rp-cover': (1380, 920), 'rp-overview': (2000, 1040),
+    'rp-design-system': (1763, 1100), 'rp-quick-access': (720, 1599), 'rp-verification': (720, 1599),
+    'rp-offline': (720, 1599), 'rp-checklist': (720, 1599), 'rp-expired': (720, 1599),
+    'rp-reminders': (720, 1599),
 }
 OG_ALT = {
     'home': 'The jowie wordmark',
     'posa': 'POSA case study by Jowie: merchant dashboard',
     'aah': 'Anime After Hours case study by Jowie: home screen',
     'wf': 'Work Force case study by Jowie: admin dashboard with concept data',
+    'rp': 'RiderPass case study by Jowie: home screen and a saved driver\'s licence',
 }
 
 e = html.escape
@@ -147,12 +153,12 @@ def nav(current=None, back=None, current_is_section=False):
             '<button class="pill mono nav-copy" type="button" data-copy aria-describedby="copy-status">Get in touch</button>'
             '<button class="pill mono nav-menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">Menu</button>'
             '</div></div></header>'
-            % (wordmark(), back_link, link('work', 'Work', '/#work'), link('about', 'About', '/#about'),
+            % (wordmark(), back_link, link('work', 'Work', '/work/' + PROJECTS[0]['slug']), link('about', 'About', '/#about'),
                link('lab', 'Lab', '/lab'), TOGGLE))
 
 
 def menu_sheet(current=None):
-    items = [('work', '01', 'Work', '/#work'), ('about', '02', 'About', '/#about'), ('lab', '03', '<em>Lab</em>', '/lab')]
+    items = [('work', '01', 'Work', '/work/' + PROJECTS[0]['slug']), ('about', '02', 'About', '/#about'), ('lab', '03', '<em>Lab</em>', '/lab')]
     links = ''.join('<a href="%s" class="m-big" data-menu-link="%s"%s><span class="mono">%s</span>%s<i aria-hidden="true"></i></a>'
                     % (h, k, ' aria-current="page"' if k == current else '', n, lab) for k, n, lab, h in items)
     return ('<div class="menu t-night" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>'
@@ -230,12 +236,9 @@ def page(head_html, body_cls, inner, current=None, back=None, section_nav=False)
 def teaser(p, cls):
     chip = '<span class="chip mono">Concept data</span>' if p['concept'] else ''
     img = pic(p['teaser_img'], p['teaser_alt'], 'shot', loading='eager')
-    if p['id'] == 'posa':
-        body = ('<span class="tz-head"><span class="tz-name">POSA</span><span class="mono tz-meta">%s</span></span>%s'
-                % (e(p['teaser_meta']), img))
-    else:
-        body = ('<span class="tz-img">%s%s</span><span class="tz-cap"><span class="tz-name">%s</span>'
-                '<span class="mono tz-meta">%s</span></span>' % (img, chip, e(p['name']), e(p['teaser_meta'])))
+    # All four desk cards share one style (RiderPass added, Dec 2026).
+    body = ('<span class="tz-img">%s%s</span><span class="tz-cap"><span class="tz-name">%s</span>'
+            '<span class="mono tz-meta">%s</span></span>' % (img, chip, e(p['name']), e(p['teaser_meta'])))
     return ('<div class="deal %s"><a href="#%s" class="tz" data-teaser="%s" data-cursor="See %s ↓">%s</a></div>'
             % (cls, p['id'], p['id'], e(p['name']), body))
 
@@ -350,15 +353,15 @@ def home():
             '<p class="mono intro-role">Product Designer</p><p class="intro-p">%s</p></section>'
             '<p class="mono avail"><i aria-hidden="true"></i>%s</p>'
             '</div></section>'
-            % (teaser(P['posa'], 'd-posa'), teaser(P['aah'], 'd-aah'), teaser(P['wf'], 'd-wf'),
+            % (teaser(P['rp'], 'd-rp') + teaser(P['posa'], 'd-posa'), teaser(P['aah'], 'd-aah'), teaser(P['wf'], 'd-wf'),
                wordmark('wm', label='jowie'), e(SITE['intro']), e(SITE['availability'])))
     spread = ('<div class="spread wrap" data-spread>%s'
               '<div class="gutter" aria-hidden="true"><i class="gd"></i><i class="gd"></i><i class="gd"></i>'
               '<span class="gd-chip mono" hidden></span></div>'
-              '<section class="work" id="work-list" aria-label="Selected work"><p class="mono eyebrow fx">Selected work · 3</p>%s</section>'
-              '</div>' % (about_html(), ''.join(project_unit(p) for p in PROJECTS)))
+              '<section class="work" id="work-list" aria-label="Selected work"><p class="mono eyebrow fx">Selected work · %d</p>%s</section>'
+              '</div>' % (about_html(), len(PROJECTS), ''.join(project_unit(p) for p in PROJECTS)))
     inner = '<main id="main" tabindex="-1">%s%s%s</main>%s%s' % (desk, spread, lab_band(), footer(), splash_template())
-    h = head(pg['title'], pg['description'], '/', pg['og_image'], pg['og_title'], OG_ALT['home'], preload_lead='posa-dashboard')
+    h = head(pg['title'], pg['description'], '/', pg['og_image'], pg['og_title'], OG_ALT['home'], preload_lead='rp-cover')
     return page(h, 'home', inner, current='work', section_nav=True)
 
 
@@ -390,6 +393,18 @@ def transform_sections(sec_html, slug):
         caption = '<figcaption class="cap">%s</figcaption>' % cap.group(1) if cap else ''
         return '<figure class="wide fig fx">%s%s</figure>' % (trig, caption)
 
+    def screens(m):
+        whole = m.group(0)
+        n[0] += 1
+        set_id = '%s-fig%d' % (slug, n[0])
+        imgs = re.findall(r'<img src="@img:([\w-]+)" alt="([^"]*)" data-name="([^"]*)">', whole)
+        cap = re.search(r'<figcaption class="cap"[^>]*>(.*?)</figcaption>', whole)
+        trigs = ''.join(lb_trigger(name, html.unescape(alt), set_id, i, html.unescape(label), img_cls='scr-img')
+                        for i, (name, alt, label) in enumerate(imgs))
+        caption = '<figcaption class="cap">%s</figcaption>' % cap.group(1) if cap else ''
+        return '<figure class="wide fig screens fx"><div class="scr-row">%s</div>%s</figure>' % (trigs, caption)
+
+    sec_html = re.sub(r'<figure class="wide fig screens">.*?</figure>', screens, sec_html, flags=re.S)
     out = re.sub(r'<figure class="wide fig">.*?</figure>', fig, sec_html, flags=re.S)
     # remaining in-copy images (none expected) would fail loudly:
     assert '@img:' not in out, 'unhandled image in ' + slug
@@ -399,9 +414,12 @@ def transform_sections(sec_html, slug):
 
 def cs_header(meta):
     facts = ''.join('<div><dt class="mono">%s</dt><dd>%s</dd></div>' % (dt, dd) for dt, dd in meta['facts'])
+    lede = '<p class="cs-lede">%s</p>' % meta['lede']
+    if meta.get('lede_more'):  # a second intro paragraph (RiderPass)
+        lede = '<p class="cs-lede cs-lede-a">%s</p><p class="cs-lede">%s</p>' % (meta['lede'], meta['lede_more'])
     return ('<header class="cs-head wrap"><p class="mono eyebrow">%s</p><h1 class="cs-h1">%s</h1>'
-            '<p class="cs-lede">%s</p><dl class="facts f%d">%s</dl></header>'
-            % (meta['eyebrow'], meta['h1'], meta['lede'], len(meta['facts']), facts))
+            '%s<dl class="facts f%d">%s</dl></header>'
+            % (meta['eyebrow'], meta['h1'], lede, len(meta['facts']), facts))
 
 
 def rail(meta):
@@ -441,8 +459,9 @@ def gallery(p):
 
 def ending(p):
     i = PROJECTS.index(p)
-    prev = PROJECTS[(i - 1) % 3]
-    nxt = PROJECTS[(i + 1) % 3]
+    total = len(PROJECTS)
+    prev = PROJECTS[(i - 1) % total]
+    nxt = PROJECTS[(i + 1) % total]
 
     def card(q, side):
         chip = '<span class="chip mono">Concept data</span>' if q['concept'] else ''
@@ -472,11 +491,11 @@ def ending(p):
             '<div class="e-cards">%s%s</div>'
             '<div class="e-mcards">%s%s</div>'
             '<div class="e-bar wrap"><a href="/#%s" class="mono e-back">Back to all work</a>'
-            '<div class="e-dots" role="img" aria-label="Case study %d of 3">%s<span class="mono">%d / 3 · %s</span></div>'
+            '<div class="e-dots" role="img" aria-label="Case study %d of %d">%s<span class="mono">%d / %d · %s</span></div>'
             '<a href="#main" class="mono e-top" data-top>Back to top ↑</a></div>'
             '</section>'
             % (edge(prev, 'prev'), edge(nxt, 'next'), card(prev, 'prev'), card(nxt, 'next'),
-               mcard(nxt, 'next'), mcard(prev, 'prev'), p['id'], p['n'], dots, p['n'], e(p['name'])))
+               mcard(nxt, 'next'), mcard(prev, 'prev'), p['id'], p['n'], total, dots, p['n'], total, e(p['name'])))
 
 
 def case_study(p):
@@ -611,7 +630,7 @@ if __name__ == '__main__':
     for p in PROJECTS:
         write('work/%s.html' % p['slug'], case_study(p))
     write('lab.html', lab_page())
-    routes = ['/', '/work/posa', '/work/anime-after-hours', '/work/work-force', '/lab']
+    routes = ['/'] + ['/work/' + p['slug'] for p in PROJECTS] + ['/lab']
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join('  <url><loc>%s%s</loc></url>\n' % (SITE['origin'], r if r != '/' else '/') for r in routes) + '</urlset>\n')
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE['origin'])
