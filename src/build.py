@@ -247,9 +247,10 @@ ABOUT = [
     # (paragraph pieces) — word for word from the approved Spread board.
     [('t', "I'm a Product Designer interested in how people use technology and how businesses build products around their needs."),
      ('sp', ' '),
-     ('t', "I enjoy getting into the details of a problem, "),
+     ('t', "I enjoy getting into the details of a problem"),
+     ('plain', ", "),
      ('l', 'wf', "untangling complicated workflows and figuring out how to make an experience clearer"),
-     ('t', '.')],
+     ('plain', '.')],
     [('t', 'My work goes beyond designing screens.'), ('sp', ' '),
      ('l', 'posa', "I've worked with product requirements, explored feature ideas, identified gaps in user flows and collaborated with developers through implementation and testing."),
      ('sp', ' '),
@@ -268,6 +269,8 @@ def about_html():
         for piece in para:
             if piece[0] == 't':
                 out.append('<span class="s">%s</span>' % e(piece[1]))
+            elif piece[0] == 'plain':
+                out.append(e(piece[1]))
             elif piece[0] == 'sp':
                 out.append(' ')
             else:
